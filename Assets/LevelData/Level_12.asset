@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7279ce6f9d4a3243aeeaad41f9994ae, type: 3}
+  m_Name: Level_12
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  schemaVersion: 1
+  generatorVersion: 0
+  generatorSeed: 0
+  isLegacyRandomMode: 0
+  status: 1
+  levelNumber: 12
+  levelName: Level 12
+  mode: 0
+  gridWidth: 13
+  gridLength: 21
+  mazeDataString: '1111111111111
+
+    1100004000011
+
+    1101111111011
+
+    1101111111011
+
+    1101000001011
+
+    1101010101011
+
+    1101010101011
+
+    1100300030011
+
+    1101010101011
+
+    1101010101011
+
+    1101010101011
+
+    1101010101011
+
+    1101010101011
+
+    1100300030011
+
+    1101010101011
+
+    1101010101011
+
+    1101008001011
+
+    1101111111011
+
+    1101111111011
+
+    1100000000011
+
+    1111111111111'
+  minerals:
+  - type: 1
+    count: 10
+  - type: 3
+    count: 10
+  mineralsPerWave: 5
+  fixedWaves:
+  - placements:
+    - x: 10
+      z: 2
+      type: 1
+    - x: 10
+      z: 3
+      type: 1
+    - x: 10
+      z: 4
+      type: 1
+    - x: 10
+      z: 5
+      type: 1
+    - x: 10
+      z: 6
+      type: 1
+    - x: 10
+      z: 7
+      type: 1
+    - x: 10
+      z: 8
+      type: 1
+    - x: 10
+      z: 9
+      type: 1
+    - x: 10
+      z: 10
+      type: 3
+    - x: 10
+      z: 11
+      type: 3
+    - x: 5
+      z: 7
+      type: 3
+  - placements:
+    - x: 2
+      z: 2
+      type: 3
+    - x: 2
+      z: 3
+      type: 3
+    - x: 2
+      z: 4
+      type: 3
+    - x: 2
+      z: 5
+      type: 3
+    - x: 2
+      z: 6
+      type: 3
+    - x: 2
+      z: 7
+      type: 3
+    - x: 2
+      z: 8
+      type: 3
+    - x: 2
+      z: 9
+      type: 3
+    - x: 2
+      z: 10
+      type: 1
+    - x: 2
+      z: 11
+      type: 1
+    - x: 10
+      z: 14
+      type: 3
+  authoredCoreSolution: 
+  boatQueues:
+  - x: 6
+    z: 1
+    rotationY: 0
+    boatSequence: 0100000003000000
+    dockStyle: 0
+    boatSpawnOffset: {x: 0, y: 0, z: 3}
+    waterHoleSize: {x: 1, y: 1}
+    boatFloatHeight: -0.5
+  trainStartYRotation: 0
+  bridges:
+  - x: 4
+    z: 7
+    rotationY: 0
+  - x: 8
+    z: 7
+    rotationY: 0
+  - x: 4
+    z: 13
+    rotationY: 0
+  - x: 8
+    z: 13
+    rotationY: 0
+  gates: []
+  teleports: []
+  shovelUses: 1
+  shovelExits: []
+  boomerangUses: 1
+  undoUses: 3
+  magnetDurationMoves: 3
+  magnetRadiusTiles: 2
+  certifiedGameplayFingerprint: f2af444098dadf308cc2c580ddec8be007a37a15377b3fe99998c24ef175cef1
+  certifiedRulesVersion: 3
+  certifiedCoreSolution: 0300000002000000010000000000000003000000010000000100000002000000020000000000000000000000

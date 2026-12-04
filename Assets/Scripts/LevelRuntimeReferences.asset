@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12862a0b849dbfe42bd8fb83ad6084cc, type: 3}
+  m_Name: LevelRuntimeReferences
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRuntimeReferences
+  woodTilePrefab: {fileID: 4403833779919223951, guid: b9236b22208397c44903ad365562a866, type: 3}
+  railPrefab: {fileID: 4587705420114036211, guid: 107aefee2b4beee46862c88a6e155316, type: 3}
+  bridgePrefab: {fileID: 7369426838435002553, guid: 5e5a433f5fad9b4479f5cab7ee36af5e, type: 3}
+  stationGroupPrefab: {fileID: 46081432132572009, guid: a75c224aeb221cc4693c08717031df65, type: 3}
+  boatPrefab: {fileID: 4392473813013567902, guid: cbcbdb019482bf246ba64fca957e3847, type: 3}
+  trainPrefab: {fileID: 6216558425798849143, guid: 5891c3c840200c5428aaf025c6186ffe, type: 3}
+  wagonPrefab: {fileID: 4240907790298100870, guid: 8e5ec00fb03e5ea4dbd29ba15ac686a3, type: 3}
+  mineralPrefab: {fileID: 912461107350145264, guid: b82a331ca0becc64fb558adbc62fdbe3, type: 3}
+  mineGatePrefab: {fileID: 5198605422287629174, guid: 75e7954093b2e4a44821f0b0b0262a10, type: 3}
+  waterPrefab: {fileID: 1507636620937791836, guid: 7097ba7ba649e1f41bba232312bdcbd8, type: 3}
+  waterMaterial: {fileID: 2100000, guid: d39abd734ac18854aa67c1339a36fe55, type: 2}

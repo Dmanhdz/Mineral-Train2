@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08ac9bf2552356143b42ee2d3a68f3bd, type: 3}
+  m_Name: LayeredTerrainSettings
+  m_EditorClassIdentifier: Game.Runtime::LayeredTerrainSettings
+  baseTopMaterial: {fileID: 2100000, guid: 32268ab73e59bd24099880f6760dae6f, type: 2}
+  baseSideMaterial: {fileID: 2100000, guid: 2d28c595887c34d4695599d794fe67b3, type: 2}
+  raisedTopMaterial: {fileID: 2100000, guid: a48115d94246c734b9e8f8e3a4fb54ed, type: 2}
+  raisedSideMaterial: {fileID: 2100000, guid: 6a6962d365f73124fb21c5cb8c11a048, type: 2}
+  pathTopY: 0
+  baseBottomY: -0.2
+  raisedTopY: 0.35
+  generateCollider: 0

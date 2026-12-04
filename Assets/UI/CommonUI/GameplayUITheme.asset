@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74267ed7bdc0b4b9987c36948091f0, type: 3}
+  m_Name: GameplayUITheme
+  m_EditorClassIdentifier: Game.Runtime::GameplayUITheme
+  uiFont: {fileID: 11400000, guid: 418e13fcfb1e7524da3e98b07e66ee14, type: 2}
+  displayFont: {fileID: 11400000, guid: 7092d5f755100a4479d92f00e7a5c2c9, type: 2}
+  gameOverIcon: {fileID: 21300000, guid: 06ddae0cfeca8db4086db9889dd0abb0, type: 3}
+  levelBadgeBg: {fileID: 21300000, guid: cf537b1dc767f0043be42effbcc30701, type: 3}
+  progressBg: {fileID: 21300000, guid: 1657d6e9f244109439f3fa580ac0446e, type: 3}
+  progressFill: {fileID: 21300000, guid: dbf68f1db2f9c6646b21932e7ce5a77a, type: 3}
+  menuButton: {fileID: 21300000, guid: 42e7bd7be26c46b4a88bf9287f4024e7, type: 3}
+  boostButtonBg: {fileID: 21300000, guid: dc15bba5ad4fc6543b977717c04712b0, type: 3}
+  boostButtonDisabledBg: {fileID: 21300000, guid: 6eccf7d21a0792044bfcaa0d9f8a37c7, type: 3}
+  shovelBoostIcon: {fileID: 21300000, guid: e351860a52beef34f8769026b86eb493, type: 3}
+  boomerangBoostIcon: {fileID: 21300000, guid: bce89266758a87244a329f39d0178e04, type: 3}
+  undoBoostIcon: {fileID: 21300000, guid: 674b61f9c921c5c49abcc7ef8aed2587, type: 3}
+  magnetBoostIcon: {fileID: 21300000, guid: f527d27cfc140f148b2fb594f6390948, type: 3}
+  boostLockOverlay: {fileID: 21300000, guid: ad6c1e277949f3148a84bac8f3b34c52, type: 3}
+  boostCountBadgeBg: {fileID: 21300000, guid: 79b9771d27b34d345bf21bff187695fd, type: 3}
+  victoryHeader: {fileID: 21300000, guid: b2909ab6588c5b144a5969361d376612, type: 3}
+  boostMessageTextColor: {r: 0.22, g: 0.08, b: 0.32, a: 1}
+  shovelTargetPrimary: {r: 1, g: 0.62, b: 0.08, a: 1}
+  shovelTargetSecondary: {r: 1, g: 0.91, b: 0.45, a: 1}
+  boomerangTargetPrimary: {r: 0.08, g: 0.78, b: 0.96, a: 1}
+  boomerangTargetSecondary: {r: 1, g: 0.67, b: 0.16, a: 1}
+  tunnelOpeningColor: {r: 0.12, g: 0.075, b: 0.055, a: 1}
+  tunnelRimColor: {r: 0.65, g: 0.3, b: 0.12, a: 1}
+  tunnelGlowColor: {r: 1, g: 0.4, b: 0.08, a: 0.35}
+  settingsPrimaryTextColor: {r: 0.23, g: 0.14, b: 0.31, a: 1}
+  settingsSelectorTextColor: {r: 0.1, g: 0.23, b: 0.38, a: 1}
+  settingsMutedTextColor: {r: 0.3, g: 0.24, b: 0.36, a: 0.85}
+  panelYellow: {fileID: 21300000, guid: e844ea0d44ad7b04997629fecee346be, type: 3}
+  panelPurple: {fileID: 21300000, guid: ffaf76dbb8ae72549b86d5704c5650ab, type: 3}
+  headerYellow: {fileID: 21300000, guid: c8f6ed5ce372e7e4ba5f82d9110e7ecd, type: 3}
+  headerPurple: {fileID: 21300000, guid: e72dbb5af41951c4aa5165a5c5b209d1, type: 3}
+  insideYellow: {fileID: 21300000, guid: 04e55d183db81af4a9b88bda3383b04d, type: 3}
+  insidePurple: {fileID: 21300000, guid: de08ff8f0e742e34ab9e65cb09b36879, type: 3}
+  buttonYellow: {fileID: 21300000, guid: eb50b5a44170bbb408c9892da6619197, type: 3}
+  buttonGreen: {fileID: 21300000, guid: 53d5046fe42843742b5a79f79fe95663, type: 3}
+  buttonBlue: {fileID: 21300000, guid: c239bc1374b359747a1c048a11b085f5, type: 3}
+  buttonRed: {fileID: 21300000, guid: a9f99b339a1f6054c94a425371f4ab31, type: 3}
+  buttonWhite: {fileID: 21300000, guid: ad2001d337263d64ba9297c3b761a464, type: 3}
+  buttonBlack: {fileID: 21300000, guid: 4044b56c8a6c5a84e8c852c9d88213e4, type: 3}
+  buttonGrey: {fileID: 21300000, guid: c45e6fd835e3c3944856fd7f97d74dd1, type: 3}
+  closeButton: {fileID: 21300000, guid: 48999ba2aaa0d1d44b512b448874e57f, type: 3}
+  settingsBackground: {fileID: 21300000, guid: ffaf76dbb8ae72549b86d5704c5650ab, type: 3}
+  settingsHeader: {fileID: 21300000, guid: c8f6ed5ce372e7e4ba5f82d9110e7ecd, type: 3}
+  settingsToggleOn: {fileID: 21300000, guid: 53d5046fe42843742b5a79f79fe95663, type: 3}
+  settingsToggleOff: {fileID: 21300000, guid: c45e6fd835e3c3944856fd7f97d74dd1, type: 3}
+  settingsLanguageBg: {fileID: 21300000, guid: c239bc1374b359747a1c048a11b085f5, type: 3}
+  settingsBackToLevels: {fileID: 21300000, guid: eb50b5a44170bbb408c9892da6619197, type: 3}
+  homeBackground: {fileID: 21300000, guid: c6caac2bfcf217b409984a22d07a8494, type: 3}
+  homeLogo: {fileID: 21300000, guid: 38a4cf88f136995438241a0e3d178693, type: 3}
+  playButtonFrame: {fileID: 21300000, guid: 543ef9ac11d9e2848aa8c1fa16a2dce3, type: 3}
+  homeSettingsButton: {fileID: 21300000, guid: 70c597e345aebf745b43024a859bd7f6, type: 3}
+  iconBackButton: {fileID: 21300000, guid: b8785a7d873a5af41bb45adbe8afc0e2, type: 3}
+  homeSideFrame: {fileID: 21300000, guid: f732fa20809c3484ca3823e7f74b8a72, type: 3}
+  homeBottomNavBar: {fileID: 21300000, guid: d38d7ca590fcfd540b4320e266d25dd4, type: 3}
+  homeNavTabActive: {fileID: 21300000, guid: 6920027be136a0348a2d60fc864cc85e, type: 3}
+  homeBadgePill: {fileID: 21300000, guid: 04f947b84c2086542a79be66cda3680f, type: 3}
+  commonPillBar: {fileID: 21300000, guid: 47f0573e608323c45a5700437904268d, type: 3}
+  commonInsideCard: {fileID: 21300000, guid: e1f0bd471baa1e046b16b52938284b55, type: 3}
+  shopCoinsBag: {fileID: 21300000, guid: 3e805c86d267382469a7e15b683d851a, type: 3}
+  shopCoinsPile: {fileID: 21300000, guid: e141cad33219b0b4895b8d32ef15b7f4, type: 3}
+  shopBundleChest: {fileID: 21300000, guid: 1d834165f2ef3404284c30e02254cc8f, type: 3}
+  shopSuperCart: {fileID: 21300000, guid: 22170b6636963364985cae054993d7e1, type: 3}
+  iconCoin: {fileID: 21300000, guid: 524812754bcb7684fbe891b4a03aec0c, type: 3}
+  iconHeart: {fileID: 21300000, guid: 20ea40c83aa927d44a5e477e50b4ef9b, type: 3}
+  iconHeartInfinite: {fileID: 21300000, guid: f99a06a25546f0644994f18197b6a472, type: 3}
+  iconPlus: {fileID: 21300000, guid: cae7a59295812504e8b53c94e1e7a8e3, type: 3}
+  iconShop: {fileID: 21300000, guid: 227dc8cefb06a0a48ae8c1ae0bfe9293, type: 3}
+  iconHome: {fileID: 21300000, guid: d08fda2022902354ba272b0a29906bf6, type: 3}
+  iconLevels: {fileID: 21300000, guid: 4c6fc786171035549a3fd5d6b6ec4161, type: 3}
+  iconDailyChest: {fileID: 21300000, guid: 744f6d41351c6f7468e59ff90084dea5, type: 3}
+  iconStreakFlame: {fileID: 21300000, guid: 09d03b1285aa5524eb846e3c05b28a97, type: 3}
+  iconHelp: {fileID: 21300000, guid: 52b6118d609e12c44b12f497bae1068e, type: 3}

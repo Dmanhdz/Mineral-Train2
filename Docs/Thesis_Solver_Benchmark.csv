@@ -1,0 +1,16 @@
+﻿Level,DFS_Status,DFS_Turns,DFS_Cells,DFS_Expanded,DFS_Visited,DFS_Ms,BFS_Status,BFS_Turns,BFS_Cells,BFS_Expanded,BFS_Visited,BFS_Ms,AStar_Status,AStar_Turns,AStar_Cells,AStar_Expanded,AStar_Visited,AStar_Ms,WAStar_Status,WAStar_Turns,WAStar_Cells,WAStar_Expanded,WAStar_Visited,WAStar_Ms
+L01,Solvable,13,146,13,27,41,Solvable,10,106,544,683,238,Solvable,10,106,570,684,425,Solvable,10,106,229,365,478
+L02,Solvable,5,120,5,11,3,Solvable,5,110,21,31,23,Solvable,5,110,23,35,19,Solvable,5,110,6,12,5
+L03,Solvable,28,121,28,69,8,Solvable,17,85,10521,13631,1712,Solvable,17,77,3951,5966,655,Solvable,20,83,60,106,8
+L04,Solvable,24,206,24,48,4,Solvable,16,150,1299,1597,289,Solvable,18,144,1113,1445,263,Solvable,20,156,28,55,4
+L05,Solvable,11,158,11,22,3,Solvable,8,120,146,210,37,Solvable,8,112,118,187,32,Solvable,8,112,10,20,3
+L06,Solvable,39,411,39,86,8,SearchLimit,0,0,6080,7116,2020,SearchLimit,0,0,5504,7086,2006,Solvable,29,283,3438,5487,1266
+L07,Solvable,59,370,59,133,8,SearchLimit,0,0,9216,12952,2006,SearchLimit,0,0,8832,12035,2013,Solvable,39,236,173,251,34
+L08,Solvable,35,300,35,69,6,Solvable,28,242,6835,8126,1743,Solvable,28,232,5928,7141,1816,Solvable,30,242,146,258,33
+L09,Solvable,87,495,88,157,15,SearchLimit,0,0,12160,16710,2000,SearchLimit,0,0,10304,15708,2002,Solvable,59,291,774,1291,171
+L10,Solvable,88,503,89,172,21,SearchLimit,0,0,6656,13122,2009,SearchLimit,0,0,6720,13345,2010,Solvable,64,379,2398,3451,629
+L11,Solvable,49,229,49,104,6,SearchLimit,0,0,13248,18330,2000,SearchLimit,0,0,11520,16641,2001,Solvable,38,171,166,313,20
+L12,Solvable,11,93,11,23,1,Solvable,9,75,159,266,26,Solvable,10,63,145,261,25,Solvable,10,63,31,66,5
+L13,Solvable,100,574,118,222,17,SearchLimit,0,0,10496,13699,2007,SearchLimit,0,0,10688,14077,2000,Solvable,41,222,167,314,26
+L14,Solvable,16,208,16,36,3,Solvable,9,94,147,202,37,Solvable,9,94,102,169,27,Solvable,9,94,24,47,5
+L15,Solvable,33,279,33,56,4,Solvable,22,175,4476,5231,864,Solvable,27,151,3446,4203,694,Solvable,25,179,109,188,15

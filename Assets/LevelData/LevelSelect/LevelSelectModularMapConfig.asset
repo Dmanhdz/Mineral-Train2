@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6227199006168551764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59976f6c728c854ba19992aaaae41e0, type: 3}
+  m_Name: Modular_Seg1
+  m_EditorClassIdentifier: Game.Runtime::LevelSelectMapSegmentData
+  segmentId: mod_seg1
+  background: {fileID: 21300000, guid: bf6ec7c6ce1c53b458f7d9bbf89780c2, type: 3}
+  firstLevel: 1
+  lastLevel: 8
+  normalizedNodePositions:
+  - {x: 0.5, y: 0.0625}
+  - {x: 0.5185185, y: 0.1875}
+  - {x: 0.5083333, y: 0.3125}
+  - {x: 0.47037038, y: 0.4375}
+  - {x: 0.5407407, y: 0.5625}
+  - {x: 0.5694444, y: 0.6875}
+  - {x: 0.515397, y: 0.8125}
+  - {x: 0.5009259, y: 0.9375}
+  mapObjects:
+  - objectName: MineEntrance
+    sprite: {fileID: 21300000, guid: 8c1281578dde31e458eee52fcab68e4e, type: 3}
+    normalizedPosition: {x: 0.14, y: 0.25}
+    scale: 0.4
+  - objectName: MineLantern
+    sprite: {fileID: 21300000, guid: 2a5f955ae01a7ba41a2b56aa1c5fa816, type: 3}
+    normalizedPosition: {x: 0.82, y: 0.2}
+    scale: 0.22
+  - objectName: MineralRocks
+    sprite: {fileID: 21300000, guid: da81de0c743c5c445a2e321564d78570, type: 3}
+    normalizedPosition: {x: 0.2, y: 0.68}
+    scale: 0.3
+  - objectName: OreCart
+    sprite: {fileID: 21300000, guid: 0396bd8002f13ff4c8fc2a61793bdc82, type: 3}
+    normalizedPosition: {x: 0.8, y: 0.48}
+    scale: 0.32
+  - objectName: MineSignpost
+    sprite: {fileID: 21300000, guid: f48f9af92259e674ab8d7792577911eb, type: 3}
+    normalizedPosition: {x: 0.84, y: 0.75}
+    scale: 0.25
+  - objectName: MineralSupplies
+    sprite: {fileID: 21300000, guid: 01c518c791705144ba511aba8c4b20e0, type: 3}
+    normalizedPosition: {x: 0.16, y: 0.5}
+    scale: 0.25
+  - objectName: SeamGeode
+    sprite: {fileID: 21300000, guid: 3e622c04398910e49850e3863c874148, type: 3}
+    normalizedPosition: {x: 0.18, y: 1}
+    scale: 0.35
+  - objectName: SeamShrub
+    sprite: {fileID: 21300000, guid: 610f39e40a3bc224eb7d02b1b86b23d1, type: 3}
+    normalizedPosition: {x: 0.85, y: 0.95}
+    scale: 0.25
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 350a5a4b7ccd61148932b214b03c32a3, type: 3}
+  m_Name: ModularMapConfig
+  m_EditorClassIdentifier: Game.Runtime::LevelSelectMapConfig
+  segmentsBottomToTop:
+  - {fileID: -6227199006168551764}
+  - {fileID: 8257495592373818400}
+  transitions: []
+  segmentHeight: 1920
+  trainMarkerSprite: {fileID: 0}
+  nodeFont: {fileID: 11400000, guid: 7092d5f755100a4479d92f00e7a5c2c9, type: 2}
+--- !u!114 &8257495592373818400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59976f6c728c854ba19992aaaae41e0, type: 3}
+  m_Name: Modular_Seg2
+  m_EditorClassIdentifier: Game.Runtime::LevelSelectMapSegmentData
+  segmentId: mod_seg2
+  background: {fileID: 21300000, guid: 01fdad7fe4ee9704a91263d07e2c2077, type: 3}
+  firstLevel: 9
+  lastLevel: 15
+  normalizedNodePositions:
+  - {x: 0.50277776, y: 0.0625}
+  - {x: 0.51574075, y: 0.1875}
+  - {x: 0.4861111, y: 0.3125}
+  - {x: 0.4810185, y: 0.4375}
+  - {x: 0.5222222, y: 0.5625}
+  - {x: 0.555294, y: 0.6875}
+  - {x: 0.5140272, y: 0.8125}
+  mapObjects:
+  - objectName: SortingHut
+    sprite: {fileID: 21300000, guid: 2dae18312c33f5a4fb31d4bf8b397df1, type: 3}
+    normalizedPosition: {x: 0.89, y: 0.38}
+    scale: 0.4
+  - objectName: MineHoist
+    sprite: {fileID: 21300000, guid: 43040f4fd48df47498886be361d5d810, type: 3}
+    normalizedPosition: {x: 0.11, y: 0.5}
+    scale: 0.45
+  - objectName: GemTree
+    sprite: {fileID: 21300000, guid: bd75ee3e1b8218248b10b87045de0b9b, type: 3}
+    normalizedPosition: {x: 0.84, y: 0.75}
+    scale: 0.3
+  - objectName: GoldOreCrates
+    sprite: {fileID: 21300000, guid: 013c19a141c534340be5b3dcb869fa87, type: 3}
+    normalizedPosition: {x: 0.16, y: 0.2}
+    scale: 0.2

@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7279ce6f9d4a3243aeeaad41f9994ae, type: 3}
+  m_Name: Level_01
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  schemaVersion: 1
+  generatorVersion: 0
+  generatorSeed: 0
+  isLegacyRandomMode: 0
+  status: 1
+  levelNumber: 1
+  levelName: Tutorial
+  mode: 0
+  gridWidth: 13
+  gridLength: 21
+  mazeDataString: '1111111111111
+
+    1000004000001
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1008000000001
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1011110111101
+
+    1000000000001
+
+    1111111111111'
+  minerals:
+  - type: 0
+    count: 10
+  mineralsPerWave: 5
+  fixedWaves:
+  - placements:
+    - x: 3
+      z: 1
+      type: 0
+    - x: 10
+      z: 1
+      type: 0
+    - x: 11
+      z: 12
+      type: 0
+    - x: 1
+      z: 13
+      type: 0
+    - x: 6
+      z: 18
+      type: 0
+    - x: 10
+      z: 19
+      type: 0
+    - x: 6
+      z: 12
+      type: 0
+    - x: 1
+      z: 8
+      type: 0
+  - placements:
+    - x: 1
+      z: 5
+      type: 0
+    - x: 11
+      z: 15
+      type: 0
+    - x: 6
+      z: 2
+      type: 3
+  authoredCoreSolution: 0300000000000000020000000100000000000000030000000200000000000000030000000200000001000000030000000000000001000000020000000300000000000000
+  boatQueues:
+  - x: 6
+    z: 1
+    rotationY: 0
+    boatSequence: 00000000
+    dockStyle: 0
+    boatSpawnOffset: {x: 0, y: 0, z: 3}
+    waterHoleSize: {x: 1, y: 1}
+    boatFloatHeight: -0.424
+  trainStartYRotation: 0
+  bridges: []
+  gates: []
+  teleports: []
+  shovelUses: 1
+  shovelExits: []
+  boomerangUses: 1
+  undoUses: 3
+  magnetDurationMoves: 3
+  magnetRadiusTiles: 2
+  certifiedGameplayFingerprint: 8ca37c09698b1edc1eb23bba0761defb913ba6372aeb7864ad9e359a26854957
+  certifiedRulesVersion: 3
+  certifiedCoreSolution: 03000000000000000100000002000000000000000000000003000000020000000100000000000000020000000300000000000000

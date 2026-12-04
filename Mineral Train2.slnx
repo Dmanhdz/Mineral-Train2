@@ -1,4 +1,8 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp-Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Tests.Runtime.csproj" />
+  <Project Path="Tests.Editor.csproj" />
+  <Project Path="Game.Runtime.csproj" />
+  <Project Path="Game.Editor.csproj" />
+  <Project Path="GiantGrey.TileWorldCreator.csproj" />
+  <Project Path="MineralTrain.TileWorldPrototype.Editor.csproj" />
 </Solution>

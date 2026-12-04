@@ -1,0 +1,297 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7279ce6f9d4a3243aeeaad41f9994ae, type: 3}
+  m_Name: Level_13
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  schemaVersion: 1
+  generatorVersion: 0
+  generatorSeed: 0
+  isLegacyRandomMode: 0
+  status: 1
+  levelNumber: 13
+  levelName: Level 13
+  mode: 1
+  gridWidth: 13
+  gridLength: 21
+  mazeDataString: '1111111111111
+
+    1000004000001
+
+    1010110110101
+
+    1010003000101
+
+    1010110110101
+
+    1010110110101
+
+    1003000003001
+
+    1010110110101
+
+    1010110110101
+
+    1010110114101
+
+    1010110110101
+
+    1010110110101
+
+    1010110110101
+
+    1003000003001
+
+    1010110110101
+
+    1010110110101
+
+    1010003000101
+
+    1010110110101
+
+    1010118110101
+
+    1000000000001
+
+    1111111111111'
+  minerals:
+  - type: 1
+    count: 10
+  - type: 3
+    count: 10
+  - type: 0
+    count: 10
+  - type: 2
+    count: 10
+  - type: 4
+    count: 10
+  mineralsPerWave: 8
+  fixedWaves:
+  - placements:
+    - x: 6
+      z: 18
+      type: 0
+    - x: 6
+      z: 17
+      type: 0
+    - x: 6
+      z: 15
+      type: 0
+    - x: 6
+      z: 14
+      type: 0
+    - x: 6
+      z: 13
+      type: 0
+    - x: 6
+      z: 12
+      type: 0
+    - x: 6
+      z: 11
+      type: 0
+    - x: 6
+      z: 10
+      type: 0
+    - x: 6
+      z: 9
+      type: 1
+    - x: 6
+      z: 8
+      type: 1
+    - x: 3
+      z: 15
+      type: 3
+  - placements:
+    - x: 9
+      z: 2
+      type: 0
+    - x: 9
+      z: 3
+      type: 0
+    - x: 9
+      z: 4
+      type: 1
+    - x: 9
+      z: 5
+      type: 1
+    - x: 9
+      z: 7
+      type: 1
+    - x: 9
+      z: 8
+      type: 1
+    - x: 9
+      z: 10
+      type: 1
+    - x: 9
+      z: 11
+      type: 1
+    - x: 9
+      z: 12
+      type: 2
+    - x: 9
+      z: 14
+      type: 2
+    - x: 2
+      z: 6
+      type: 3
+  - placements:
+    - x: 3
+      z: 2
+      type: 2
+    - x: 3
+      z: 3
+      type: 2
+    - x: 3
+      z: 4
+      type: 2
+    - x: 3
+      z: 5
+      type: 2
+    - x: 3
+      z: 7
+      type: 2
+    - x: 3
+      z: 8
+      type: 2
+    - x: 3
+      z: 9
+      type: 2
+    - x: 3
+      z: 10
+      type: 2
+    - x: 3
+      z: 11
+      type: 3
+    - x: 3
+      z: 12
+      type: 3
+    - x: 6
+      z: 11
+      type: 3
+  - placements:
+    - x: 9
+      z: 14
+      type: 3
+    - x: 9
+      z: 15
+      type: 3
+    - x: 9
+      z: 16
+      type: 3
+    - x: 9
+      z: 17
+      type: 3
+    - x: 9
+      z: 18
+      type: 3
+    - x: 9
+      z: 19
+      type: 3
+    - x: 8
+      z: 19
+      type: 3
+    - x: 7
+      z: 19
+      type: 3
+    - x: 6
+      z: 19
+      type: 4
+    - x: 5
+      z: 19
+      type: 4
+    - x: 3
+      z: 9
+      type: 3
+  - placements:
+    - x: 6
+      z: 2
+      type: 4
+    - x: 6
+      z: 4
+      type: 4
+    - x: 6
+      z: 5
+      type: 4
+    - x: 6
+      z: 6
+      type: 4
+    - x: 6
+      z: 7
+      type: 4
+    - x: 6
+      z: 8
+      type: 4
+    - x: 6
+      z: 9
+      type: 4
+    - x: 6
+      z: 10
+      type: 4
+    - x: 6
+      z: 11
+      type: 1
+    - x: 6
+      z: 12
+      type: 1
+    - x: 1
+      z: 15
+      type: 3
+  authoredCoreSolution: 
+  boatQueues:
+  - x: 6
+    z: 1
+    rotationY: 0
+    boatSequence: 000000000100000002000000
+    dockStyle: 0
+    boatSpawnOffset: {x: 0, y: 0, z: 3}
+    waterHoleSize: {x: 1, y: 1}
+    boatFloatHeight: -0.5
+  - x: 9
+    z: 9
+    rotationY: -90
+    boatSequence: 0300000004000000
+    dockStyle: 0
+    boatSpawnOffset: {x: 0, y: 0, z: 2.85}
+    waterHoleSize: {x: 1, y: 1}
+    boatFloatHeight: -0.5
+  trainStartYRotation: 0
+  bridges:
+  - x: 6
+    z: 3
+    rotationY: 90
+  - x: 3
+    z: 6
+    rotationY: 0
+  - x: 9
+    z: 6
+    rotationY: 0
+  - x: 3
+    z: 13
+    rotationY: 90
+  - x: 9
+    z: 13
+    rotationY: 90
+  - x: 6
+    z: 16
+    rotationY: 0
+  gates: []
+  teleports: []
+  shovelUses: 1
+  shovelExits: []
+  boomerangUses: 1
+  undoUses: 3
+  magnetDurationMoves: 3
+  magnetRadiusTiles: 2
+  certifiedGameplayFingerprint: 31a1234f47157d9c4b5c10df33ec4acaa87067fef34208a46f0f6baa9b994c36
+  certifiedRulesVersion: 3
+  certifiedCoreSolution: 00000000000000000000000003000000030000000200000002000000010000000000000003000000020000000000000000000000010000000200000002000000030000000000000001000000000000000300000002000000030000000200000001000000000000000300000002000000010000000100000002000000030000000300000000000000000000000000000003000000020000000200000001000000010000000000000000000000000000000300000002000000010000000000000000000000000000000300000002000000020000000100000000000000000000000300000002000000010000000200000003000000000000000000000001000000010000000300000002000000010000000000000003000000030000000200000002000000010000000000000000000000010000000200000003000000000000000000000001000000010000000300000002000000010000000000000003000000030000000200000001000000000000000300000000000000010000000200000001000000000000000200000002000000

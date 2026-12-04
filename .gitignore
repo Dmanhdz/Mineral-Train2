@@ -14,7 +14,8 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
-/[Bb]uild/
+/[Bb]uild/*
+!Build/WebGL/
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
@@ -78,6 +79,27 @@ mono_crash.*
 *.apk
 *.aab
 *.unitypackage
+
+# Node / Netlify / Env
+node_modules/
+.netlify/
+.env
+.env.local
+
+# Personal thesis docs & local reference folders
+*.docx
+*.pdf
+/Artifacts/
+/ArtSource/
+/Game-Win-popup/
+/in-game/
+/setting-popup/
+/top-bar/
+/ThirdPartyReferences/
+/.claude/
+/.vscode/
+/TestResults/
+*.slnx
 *.unitypackage.meta
 *.app
 

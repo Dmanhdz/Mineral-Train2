@@ -1,0 +1,7610 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4207634477133302499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa6d10c4aac2a4440a141c607b715097, type: 3}
+  m_Name: Rails
+  m_EditorClassIdentifier: GiantGrey.TileWorldCreator::GiantGrey.TileWorldCreator.BlueprintLayer
+  random:
+    state: 270369
+  guid: 6d461c99-bd9b-4d41-a4aa-6e77f01b169c
+  layerName: Rails
+  icon: {fileID: 0}
+  isEnabled: 1
+  layerColor: {r: 1, g: 0.4, b: 0, a: 1}
+  previewTexture: {fileID: 0}
+  randomSeedOverride: 0
+  customRandomSeed: 0
+  customSeed: 0
+  defaultLayerHeight: 1.05
+  lockFromPaint: 0
+  foldoutState: 0
+  tileMapModifiers: []
+  showDebugGrid: 0
+  configuration: {fileID: 11400000}
+  serializedPaintPositions:
+  - {x: 1, y: 19}
+  - {x: 1, y: 18}
+  - {x: 1, y: 17}
+  - {x: 1, y: 16}
+  - {x: 1, y: 15}
+  - {x: 2, y: 19}
+  - {x: 3, y: 19}
+  - {x: 4, y: 19}
+  - {x: 5, y: 19}
+  - {x: 6, y: 19}
+  - {x: 7, y: 19}
+  - {x: 8, y: 19}
+  - {x: 9, y: 19}
+  - {x: 10, y: 19}
+  - {x: 11, y: 19}
+  - {x: 11, y: 18}
+  - {x: 11, y: 17}
+  - {x: 11, y: 16}
+  - {x: 11, y: 15}
+  - {x: 11, y: 14}
+  - {x: 11, y: 13}
+  - {x: 11, y: 12}
+  - {x: 11, y: 11}
+  - {x: 11, y: 10}
+  - {x: 11, y: 9}
+  - {x: 11, y: 8}
+  - {x: 11, y: 7}
+  - {x: 11, y: 6}
+  - {x: 11, y: 4}
+  - {x: 11, y: 5}
+  - {x: 11, y: 3}
+  - {x: 10, y: 3}
+  - {x: 9, y: 3}
+  - {x: 8, y: 3}
+  - {x: 7, y: 3}
+  - {x: 6, y: 3}
+  - {x: 5, y: 3}
+  - {x: 4, y: 3}
+  - {x: 3, y: 3}
+  - {x: 2, y: 3}
+  - {x: 1, y: 3}
+  - {x: 1, y: 4}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  - {x: 1, y: 7}
+  - {x: 1, y: 8}
+  - {x: 1, y: 9}
+  - {x: 1, y: 10}
+  - {x: 1, y: 11}
+  - {x: 1, y: 12}
+  - {x: 1, y: 13}
+  - {x: 1, y: 14}
+  serializedWorldPositions:
+  - {x: 1, y: 19}
+  - {x: 1, y: 18}
+  - {x: 1, y: 17}
+  - {x: 1, y: 16}
+  - {x: 1, y: 15}
+  - {x: 2, y: 19}
+  - {x: 3, y: 19}
+  - {x: 4, y: 19}
+  - {x: 5, y: 19}
+  - {x: 6, y: 19}
+  - {x: 7, y: 19}
+  - {x: 8, y: 19}
+  - {x: 9, y: 19}
+  - {x: 10, y: 19}
+  - {x: 11, y: 19}
+  - {x: 11, y: 18}
+  - {x: 11, y: 17}
+  - {x: 11, y: 16}
+  - {x: 11, y: 15}
+  - {x: 11, y: 14}
+  - {x: 11, y: 13}
+  - {x: 11, y: 12}
+  - {x: 11, y: 11}
+  - {x: 11, y: 10}
+  - {x: 11, y: 9}
+  - {x: 11, y: 8}
+  - {x: 11, y: 7}
+  - {x: 11, y: 6}
+  - {x: 11, y: 4}
+  - {x: 11, y: 5}
+  - {x: 11, y: 3}
+  - {x: 10, y: 3}
+  - {x: 9, y: 3}
+  - {x: 8, y: 3}
+  - {x: 7, y: 3}
+  - {x: 6, y: 3}
+  - {x: 5, y: 3}
+  - {x: 4, y: 3}
+  - {x: 3, y: 3}
+  - {x: 2, y: 3}
+  - {x: 1, y: 3}
+  - {x: 1, y: 4}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  - {x: 1, y: 7}
+  - {x: 1, y: 8}
+  - {x: 1, y: 9}
+  - {x: 1, y: 10}
+  - {x: 1, y: 11}
+  - {x: 1, y: 12}
+  - {x: 1, y: 13}
+  - {x: 1, y: 14}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4266a1de7520464db226ba74040127b, type: 3}
+  m_Name: Level1TileWorldConfiguration
+  m_EditorClassIdentifier: GiantGrey.TileWorldCreator::GiantGrey.TileWorldCreator.Configuration
+  useParallel: 0
+  width: 13
+  height: 21
+  cellSizeOld: 0
+  cellSize: 1
+  lastCellSize: 1
+  mergePreviewTextures: 0
+  clusterCellSize: 5
+  useGlobalRandomSeed: 1
+  globalRandomSeed: 1
+  currentRandomSeed: 1
+  layerChanged: 0
+  showGizmos: 0
+  showPaintGrid: 0
+  gizmoLayer: {fileID: 1626414049079537574}
+  paintLayer: {fileID: -4207634477133302499}
+  brushSize: 1
+  selectedPaintLayerGuid: 6d461c99-bd9b-4d41-a4aa-6e77f01b169c
+  tileMapLayers: []
+  blueprintLayerFolders:
+  - folderName: Root
+    guid: b9b69c16-1ebd-44d8-bcd3-d42a21bf8ecf
+    foldoutState: 0
+    assignedBlueprintLayers: []
+    blueprintLayers:
+    - {fileID: 8862284770347594894}
+    - {fileID: -4207634477133302499}
+  buildLayerFolders:
+  - folderName: Root
+    guid: 4443cc46-e914-40ad-81e0-334fbc1b51a6
+    foldoutState: 0
+    buildLayers:
+    - {fileID: 1626414049079537574}
+  selectedTileMapLayerGuid: 
+  random:
+    state: 270369
+  mergeTiles: 1
+  shadowCastingMode: 1
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  renderingLayer:
+    serializedVersion: 0
+    m_Bits: 1
+  colliderType: 0
+  tileColliderHeight: 0
+  tileColliderExtrusionHeight: 0
+  invertCollisionWalls: 0
+--- !u!114 &1626414049079537574
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf349aeb98a48044286534ac213409e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GiantGrey.TileWorldCreator::GiantGrey.TileWorldCreator.TilesBuildLayer
+  asset: {fileID: 11400000}
+  random:
+    state: 270369
+  isEnabled: 1
+  layerName: Ground Terrain
+  guid: 4b3657b5-b2c5-42c0-9689-c9e6bfa9fd37
+  assignedBlueprintLayerGuid: 30568d2a-5294-4eaa-ae20-86552926f185
+  currentBlueprintLayer: {fileID: 8862284770347594894}
+  foldoutState: 0
+  useMultiLayers: 0
+  masks: []
+  hierarchyLayerID: 4b3657b5-b2c5-42c0-9689-c9e6bfa9fd37
+  lastHierarchyLayerID: 
+  isExecuting: 0
+  configuration: {fileID: 11400000}
+  useDualGrid: 1
+  meshGenerationOverride: 0
+  mergeTiles: 1
+  shadowCastingMode: 0
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  renderingLayer:
+    serializedVersion: 0
+    m_Bits: 0
+  colliderType: 0
+  tileColliderHeight: 0
+  tileColliderExtrusionHeight: 0
+  invertCollisionWalls: 0
+  placeOnTop: 0
+  useLowest: 0
+  topOffset: 0
+  placeOnTopExcludedLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  tilePresetsTop:
+  - preset: {fileID: 11400000, guid: 54472b666a0681445a0d3c8074b96faa, type: 2}
+    tileHeight: 0
+    weight: 1
+  tilePresetsMiddle: []
+  tilePresetsBottom: []
+  scaleTileToCellSize: 1
+  layerYOffset: -0.2763091
+  scaleOffset: {x: 1, y: 1, z: 1}
+  tileLayers:
+  - name: 
+    heightOffset: 0
+    ignoreFillTiles: 0
+    layerOverrides: []
+  serializedWorldPositions:
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  - {x: 0, y: 3}
+  - {x: 0, y: 4}
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
+  - {x: 1, y: 2}
+  - {x: 1, y: 3}
+  - {x: 1, y: 4}
+  - {x: 2, y: 0}
+  - {x: 2, y: 1}
+  - {x: 2, y: 2}
+  - {x: 2, y: 3}
+  - {x: 2, y: 4}
+  - {x: 3, y: 0}
+  - {x: 3, y: 1}
+  - {x: 3, y: 2}
+  - {x: 3, y: 3}
+  - {x: 3, y: 4}
+  - {x: 4, y: 0}
+  - {x: 4, y: 1}
+  - {x: 4, y: 2}
+  - {x: 4, y: 3}
+  - {x: 4, y: 4}
+  - {x: 0, y: 0}
+  - {x: 0, y: 6}
+  - {x: 0, y: 7}
+  - {x: 0, y: 8}
+  - {x: 0, y: 9}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  - {x: 1, y: 7}
+  - {x: 1, y: 8}
+  - {x: 1, y: 9}
+  - {x: 2, y: 5}
+  - {x: 2, y: 6}
+  - {x: 2, y: 7}
+  - {x: 2, y: 8}
+  - {x: 2, y: 9}
+  - {x: 3, y: 5}
+  - {x: 3, y: 6}
+  - {x: 3, y: 7}
+  - {x: 3, y: 8}
+  - {x: 3, y: 9}
+  - {x: 4, y: 5}
+  - {x: 4, y: 6}
+  - {x: 4, y: 7}
+  - {x: 4, y: 8}
+  - {x: 4, y: 9}
+  - {x: 0, y: 5}
+  - {x: 0, y: 11}
+  - {x: 0, y: 12}
+  - {x: 0, y: 13}
+  - {x: 0, y: 14}
+  - {x: 1, y: 10}
+  - {x: 1, y: 11}
+  - {x: 1, y: 12}
+  - {x: 1, y: 13}
+  - {x: 1, y: 14}
+  - {x: 2, y: 10}
+  - {x: 2, y: 11}
+  - {x: 2, y: 12}
+  - {x: 2, y: 13}
+  - {x: 2, y: 14}
+  - {x: 3, y: 10}
+  - {x: 3, y: 11}
+  - {x: 3, y: 12}
+  - {x: 3, y: 13}
+  - {x: 3, y: 14}
+  - {x: 4, y: 10}
+  - {x: 4, y: 11}
+  - {x: 4, y: 12}
+  - {x: 4, y: 13}
+  - {x: 4, y: 14}
+  - {x: 0, y: 10}
+  - {x: 0, y: 16}
+  - {x: 0, y: 17}
+  - {x: 0, y: 18}
+  - {x: 0, y: 19}
+  - {x: 1, y: 15}
+  - {x: 1, y: 16}
+  - {x: 1, y: 17}
+  - {x: 1, y: 18}
+  - {x: 1, y: 19}
+  - {x: 2, y: 15}
+  - {x: 2, y: 16}
+  - {x: 2, y: 17}
+  - {x: 2, y: 18}
+  - {x: 2, y: 19}
+  - {x: 3, y: 15}
+  - {x: 3, y: 16}
+  - {x: 3, y: 17}
+  - {x: 3, y: 18}
+  - {x: 3, y: 19}
+  - {x: 4, y: 15}
+  - {x: 4, y: 16}
+  - {x: 4, y: 17}
+  - {x: 4, y: 18}
+  - {x: 4, y: 19}
+  - {x: 0, y: 15}
+  - {x: 1, y: 20}
+  - {x: 2, y: 20}
+  - {x: 3, y: 20}
+  - {x: 4, y: 20}
+  - {x: 0, y: 20}
+  - {x: 5, y: 1}
+  - {x: 5, y: 2}
+  - {x: 5, y: 3}
+  - {x: 5, y: 4}
+  - {x: 6, y: 0}
+  - {x: 6, y: 1}
+  - {x: 6, y: 2}
+  - {x: 6, y: 3}
+  - {x: 6, y: 4}
+  - {x: 7, y: 0}
+  - {x: 7, y: 1}
+  - {x: 7, y: 2}
+  - {x: 7, y: 3}
+  - {x: 7, y: 4}
+  - {x: 8, y: 0}
+  - {x: 8, y: 1}
+  - {x: 8, y: 2}
+  - {x: 8, y: 3}
+  - {x: 8, y: 4}
+  - {x: 9, y: 0}
+  - {x: 9, y: 1}
+  - {x: 9, y: 2}
+  - {x: 9, y: 3}
+  - {x: 9, y: 4}
+  - {x: 5, y: 0}
+  - {x: 5, y: 6}
+  - {x: 5, y: 7}
+  - {x: 5, y: 8}
+  - {x: 5, y: 9}
+  - {x: 6, y: 5}
+  - {x: 6, y: 6}
+  - {x: 6, y: 7}
+  - {x: 6, y: 8}
+  - {x: 6, y: 9}
+  - {x: 7, y: 5}
+  - {x: 7, y: 6}
+  - {x: 7, y: 7}
+  - {x: 7, y: 8}
+  - {x: 7, y: 9}
+  - {x: 8, y: 5}
+  - {x: 8, y: 6}
+  - {x: 8, y: 7}
+  - {x: 8, y: 8}
+  - {x: 8, y: 9}
+  - {x: 9, y: 5}
+  - {x: 9, y: 6}
+  - {x: 9, y: 7}
+  - {x: 9, y: 8}
+  - {x: 9, y: 9}
+  - {x: 5, y: 5}
+  - {x: 5, y: 11}
+  - {x: 5, y: 12}
+  - {x: 5, y: 13}
+  - {x: 5, y: 14}
+  - {x: 6, y: 10}
+  - {x: 6, y: 11}
+  - {x: 6, y: 12}
+  - {x: 6, y: 13}
+  - {x: 6, y: 14}
+  - {x: 7, y: 10}
+  - {x: 7, y: 11}
+  - {x: 7, y: 12}
+  - {x: 7, y: 13}
+  - {x: 7, y: 14}
+  - {x: 8, y: 10}
+  - {x: 8, y: 11}
+  - {x: 8, y: 12}
+  - {x: 8, y: 13}
+  - {x: 8, y: 14}
+  - {x: 9, y: 10}
+  - {x: 9, y: 11}
+  - {x: 9, y: 12}
+  - {x: 9, y: 13}
+  - {x: 9, y: 14}
+  - {x: 5, y: 10}
+  - {x: 5, y: 16}
+  - {x: 5, y: 17}
+  - {x: 5, y: 18}
+  - {x: 5, y: 19}
+  - {x: 6, y: 15}
+  - {x: 6, y: 16}
+  - {x: 6, y: 17}
+  - {x: 6, y: 18}
+  - {x: 6, y: 19}
+  - {x: 7, y: 15}
+  - {x: 7, y: 16}
+  - {x: 7, y: 17}
+  - {x: 7, y: 18}
+  - {x: 7, y: 19}
+  - {x: 8, y: 15}
+  - {x: 8, y: 16}
+  - {x: 8, y: 17}
+  - {x: 8, y: 18}
+  - {x: 8, y: 19}
+  - {x: 9, y: 15}
+  - {x: 9, y: 16}
+  - {x: 9, y: 17}
+  - {x: 9, y: 18}
+  - {x: 9, y: 19}
+  - {x: 5, y: 15}
+  - {x: 6, y: 20}
+  - {x: 7, y: 20}
+  - {x: 8, y: 20}
+  - {x: 9, y: 20}
+  - {x: 5, y: 20}
+  - {x: 10, y: 1}
+  - {x: 10, y: 2}
+  - {x: 10, y: 3}
+  - {x: 10, y: 4}
+  - {x: 11, y: 0}
+  - {x: 11, y: 1}
+  - {x: 11, y: 2}
+  - {x: 11, y: 3}
+  - {x: 11, y: 4}
+  - {x: 12, y: 0}
+  - {x: 12, y: 1}
+  - {x: 12, y: 2}
+  - {x: 12, y: 3}
+  - {x: 12, y: 4}
+  - {x: 10, y: 0}
+  - {x: 10, y: 6}
+  - {x: 10, y: 7}
+  - {x: 10, y: 8}
+  - {x: 10, y: 9}
+  - {x: 11, y: 5}
+  - {x: 11, y: 6}
+  - {x: 11, y: 7}
+  - {x: 11, y: 8}
+  - {x: 11, y: 9}
+  - {x: 12, y: 5}
+  - {x: 12, y: 6}
+  - {x: 12, y: 7}
+  - {x: 12, y: 8}
+  - {x: 12, y: 9}
+  - {x: 10, y: 5}
+  - {x: 10, y: 11}
+  - {x: 10, y: 12}
+  - {x: 10, y: 13}
+  - {x: 10, y: 14}
+  - {x: 11, y: 10}
+  - {x: 11, y: 11}
+  - {x: 11, y: 12}
+  - {x: 11, y: 13}
+  - {x: 11, y: 14}
+  - {x: 12, y: 10}
+  - {x: 12, y: 11}
+  - {x: 12, y: 12}
+  - {x: 12, y: 13}
+  - {x: 12, y: 14}
+  - {x: 10, y: 10}
+  - {x: 10, y: 16}
+  - {x: 10, y: 17}
+  - {x: 10, y: 18}
+  - {x: 10, y: 19}
+  - {x: 11, y: 15}
+  - {x: 11, y: 16}
+  - {x: 11, y: 17}
+  - {x: 11, y: 18}
+  - {x: 11, y: 19}
+  - {x: 12, y: 15}
+  - {x: 12, y: 16}
+  - {x: 12, y: 17}
+  - {x: 12, y: 18}
+  - {x: 12, y: 19}
+  - {x: 10, y: 15}
+  - {x: 11, y: 20}
+  - {x: 12, y: 20}
+  - {x: 10, y: 20}
+  serializedTiles:
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: -0.5}
+    worldMapPosition: {x: 0, y: 0}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 2
+    tileType: 1
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: -1}
+    - {x: -0, y: -1}
+    - {x: -1, y: -0}
+    - {x: -0, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 0.5}
+    worldMapPosition: {x: 0, y: 0}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 0}
+    - {x: -0, y: 0}
+    - {x: -1, y: 1}
+    - {x: -0, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 1.5}
+    worldMapPosition: {x: 0, y: 1}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 1}
+    - {x: -0, y: 1}
+    - {x: -1, y: 2}
+    - {x: -0, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 2.5}
+    worldMapPosition: {x: 0, y: 2}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 2}
+    - {x: -0, y: 2}
+    - {x: -1, y: 3}
+    - {x: -0, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 3.5}
+    worldMapPosition: {x: 0, y: 3}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 3}
+    - {x: -0, y: 3}
+    - {x: -1, y: 4}
+    - {x: -0, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 4.5}
+    worldMapPosition: {x: 0, y: 4}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 4}
+    - {x: -0, y: 4}
+    - {x: -1, y: 5}
+    - {x: -0, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: -0.5}
+    worldMapPosition: {x: 0, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: -1}
+    - {x: 1, y: -1}
+    - {x: 0, y: -0}
+    - {x: 1, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: -0.5}
+    worldMapPosition: {x: 1, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: -1}
+    - {x: 2, y: -1}
+    - {x: 1, y: -0}
+    - {x: 2, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: -0.5}
+    worldMapPosition: {x: 2, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: -1}
+    - {x: 3, y: -1}
+    - {x: 2, y: -0}
+    - {x: 3, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: -0.5}
+    worldMapPosition: {x: 3, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: -1}
+    - {x: 4, y: -1}
+    - {x: 3, y: -0}
+    - {x: 4, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: -0.5}
+    worldMapPosition: {x: 4, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: -1}
+    - {x: 5, y: -1}
+    - {x: 4, y: -0}
+    - {x: 5, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 0.5}
+    worldMapPosition: {x: 0, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 1.5}
+    worldMapPosition: {x: 0, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 2.5}
+    worldMapPosition: {x: 0, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 0, y: 3}
+    - {x: 1, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 3.5}
+    worldMapPosition: {x: 0, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 3}
+    - {x: 1, y: 3}
+    - {x: 0, y: 4}
+    - {x: 1, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 4.5}
+    worldMapPosition: {x: 0, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 4}
+    - {x: 1, y: 4}
+    - {x: 0, y: 5}
+    - {x: 1, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 0.5}
+    worldMapPosition: {x: 1, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 1.5}
+    worldMapPosition: {x: 1, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 2.5}
+    worldMapPosition: {x: 1, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    - {x: 1, y: 3}
+    - {x: 2, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 3.5}
+    worldMapPosition: {x: 1, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 3}
+    - {x: 2, y: 3}
+    - {x: 1, y: 4}
+    - {x: 2, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 4.5}
+    worldMapPosition: {x: 1, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 4}
+    - {x: 2, y: 4}
+    - {x: 1, y: 5}
+    - {x: 2, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 0.5}
+    worldMapPosition: {x: 2, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    - {x: 2, y: 1}
+    - {x: 3, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 1.5}
+    worldMapPosition: {x: 2, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 1}
+    - {x: 3, y: 1}
+    - {x: 2, y: 2}
+    - {x: 3, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 2.5}
+    worldMapPosition: {x: 2, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 2}
+    - {x: 3, y: 2}
+    - {x: 2, y: 3}
+    - {x: 3, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 3.5}
+    worldMapPosition: {x: 2, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 3}
+    - {x: 3, y: 3}
+    - {x: 2, y: 4}
+    - {x: 3, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 4.5}
+    worldMapPosition: {x: 2, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 4}
+    - {x: 3, y: 4}
+    - {x: 2, y: 5}
+    - {x: 3, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 0.5}
+    worldMapPosition: {x: 3, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 0}
+    - {x: 4, y: 0}
+    - {x: 3, y: 1}
+    - {x: 4, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 1.5}
+    worldMapPosition: {x: 3, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 1}
+    - {x: 4, y: 1}
+    - {x: 3, y: 2}
+    - {x: 4, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 2.5}
+    worldMapPosition: {x: 3, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 2}
+    - {x: 4, y: 2}
+    - {x: 3, y: 3}
+    - {x: 4, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 3.5}
+    worldMapPosition: {x: 3, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 3}
+    - {x: 4, y: 3}
+    - {x: 3, y: 4}
+    - {x: 4, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 4.5}
+    worldMapPosition: {x: 3, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 4}
+    - {x: 4, y: 4}
+    - {x: 3, y: 5}
+    - {x: 4, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 0.5}
+    worldMapPosition: {x: 4, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 0}
+    - {x: 5, y: 0}
+    - {x: 4, y: 1}
+    - {x: 5, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 1.5}
+    worldMapPosition: {x: 4, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 1}
+    - {x: 5, y: 1}
+    - {x: 4, y: 2}
+    - {x: 5, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 2.5}
+    worldMapPosition: {x: 4, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 2}
+    - {x: 5, y: 2}
+    - {x: 4, y: 3}
+    - {x: 5, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 3.5}
+    worldMapPosition: {x: 4, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 3}
+    - {x: 5, y: 3}
+    - {x: 4, y: 4}
+    - {x: 5, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 4.5}
+    worldMapPosition: {x: 4, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 4}
+    - {x: 5, y: 4}
+    - {x: 4, y: 5}
+    - {x: 5, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 5.5}
+    worldMapPosition: {x: 0, y: 5}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 5}
+    - {x: -0, y: 5}
+    - {x: -1, y: 6}
+    - {x: -0, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 6.5}
+    worldMapPosition: {x: 0, y: 6}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 6}
+    - {x: -0, y: 6}
+    - {x: -1, y: 7}
+    - {x: -0, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 7.5}
+    worldMapPosition: {x: 0, y: 7}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 7}
+    - {x: -0, y: 7}
+    - {x: -1, y: 8}
+    - {x: -0, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 8.5}
+    worldMapPosition: {x: 0, y: 8}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 8}
+    - {x: -0, y: 8}
+    - {x: -1, y: 9}
+    - {x: -0, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 9.5}
+    worldMapPosition: {x: 0, y: 9}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 9}
+    - {x: -0, y: 9}
+    - {x: -1, y: 10}
+    - {x: -0, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 5.5}
+    worldMapPosition: {x: 0, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 5}
+    - {x: 1, y: 5}
+    - {x: 0, y: 6}
+    - {x: 1, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 6.5}
+    worldMapPosition: {x: 0, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 6}
+    - {x: 1, y: 6}
+    - {x: 0, y: 7}
+    - {x: 1, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 7.5}
+    worldMapPosition: {x: 0, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 7}
+    - {x: 1, y: 7}
+    - {x: 0, y: 8}
+    - {x: 1, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 8.5}
+    worldMapPosition: {x: 0, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 8}
+    - {x: 1, y: 8}
+    - {x: 0, y: 9}
+    - {x: 1, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 9.5}
+    worldMapPosition: {x: 0, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 9}
+    - {x: 1, y: 9}
+    - {x: 0, y: 10}
+    - {x: 1, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 5.5}
+    worldMapPosition: {x: 1, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 5}
+    - {x: 2, y: 5}
+    - {x: 1, y: 6}
+    - {x: 2, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 6.5}
+    worldMapPosition: {x: 1, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 6}
+    - {x: 2, y: 6}
+    - {x: 1, y: 7}
+    - {x: 2, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 7.5}
+    worldMapPosition: {x: 1, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 7}
+    - {x: 2, y: 7}
+    - {x: 1, y: 8}
+    - {x: 2, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 8.5}
+    worldMapPosition: {x: 1, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 8}
+    - {x: 2, y: 8}
+    - {x: 1, y: 9}
+    - {x: 2, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 9.5}
+    worldMapPosition: {x: 1, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 9}
+    - {x: 2, y: 9}
+    - {x: 1, y: 10}
+    - {x: 2, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 5.5}
+    worldMapPosition: {x: 2, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 5}
+    - {x: 3, y: 5}
+    - {x: 2, y: 6}
+    - {x: 3, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 6.5}
+    worldMapPosition: {x: 2, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 6}
+    - {x: 3, y: 6}
+    - {x: 2, y: 7}
+    - {x: 3, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 7.5}
+    worldMapPosition: {x: 2, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 7}
+    - {x: 3, y: 7}
+    - {x: 2, y: 8}
+    - {x: 3, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 8.5}
+    worldMapPosition: {x: 2, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 8}
+    - {x: 3, y: 8}
+    - {x: 2, y: 9}
+    - {x: 3, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 9.5}
+    worldMapPosition: {x: 2, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 9}
+    - {x: 3, y: 9}
+    - {x: 2, y: 10}
+    - {x: 3, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 5.5}
+    worldMapPosition: {x: 3, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 5}
+    - {x: 4, y: 5}
+    - {x: 3, y: 6}
+    - {x: 4, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 6.5}
+    worldMapPosition: {x: 3, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 6}
+    - {x: 4, y: 6}
+    - {x: 3, y: 7}
+    - {x: 4, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 7.5}
+    worldMapPosition: {x: 3, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 7}
+    - {x: 4, y: 7}
+    - {x: 3, y: 8}
+    - {x: 4, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 8.5}
+    worldMapPosition: {x: 3, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 8}
+    - {x: 4, y: 8}
+    - {x: 3, y: 9}
+    - {x: 4, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 9.5}
+    worldMapPosition: {x: 3, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 9}
+    - {x: 4, y: 9}
+    - {x: 3, y: 10}
+    - {x: 4, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 5.5}
+    worldMapPosition: {x: 4, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 5}
+    - {x: 5, y: 5}
+    - {x: 4, y: 6}
+    - {x: 5, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 6.5}
+    worldMapPosition: {x: 4, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 6}
+    - {x: 5, y: 6}
+    - {x: 4, y: 7}
+    - {x: 5, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 7.5}
+    worldMapPosition: {x: 4, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 7}
+    - {x: 5, y: 7}
+    - {x: 4, y: 8}
+    - {x: 5, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 8.5}
+    worldMapPosition: {x: 4, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 8}
+    - {x: 5, y: 8}
+    - {x: 4, y: 9}
+    - {x: 5, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 9.5}
+    worldMapPosition: {x: 4, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 9}
+    - {x: 5, y: 9}
+    - {x: 4, y: 10}
+    - {x: 5, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 10.5}
+    worldMapPosition: {x: 0, y: 10}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 10}
+    - {x: -0, y: 10}
+    - {x: -1, y: 11}
+    - {x: -0, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 11.5}
+    worldMapPosition: {x: 0, y: 11}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 11}
+    - {x: -0, y: 11}
+    - {x: -1, y: 12}
+    - {x: -0, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 12.5}
+    worldMapPosition: {x: 0, y: 12}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 12}
+    - {x: -0, y: 12}
+    - {x: -1, y: 13}
+    - {x: -0, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 13.5}
+    worldMapPosition: {x: 0, y: 13}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 13}
+    - {x: -0, y: 13}
+    - {x: -1, y: 14}
+    - {x: -0, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 14.5}
+    worldMapPosition: {x: 0, y: 14}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 14}
+    - {x: -0, y: 14}
+    - {x: -1, y: 15}
+    - {x: -0, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 10.5}
+    worldMapPosition: {x: 0, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 10}
+    - {x: 1, y: 10}
+    - {x: 0, y: 11}
+    - {x: 1, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 11.5}
+    worldMapPosition: {x: 0, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 11}
+    - {x: 1, y: 11}
+    - {x: 0, y: 12}
+    - {x: 1, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 12.5}
+    worldMapPosition: {x: 0, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 12}
+    - {x: 1, y: 12}
+    - {x: 0, y: 13}
+    - {x: 1, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 13.5}
+    worldMapPosition: {x: 0, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 13}
+    - {x: 1, y: 13}
+    - {x: 0, y: 14}
+    - {x: 1, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 14.5}
+    worldMapPosition: {x: 0, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 14}
+    - {x: 1, y: 14}
+    - {x: 0, y: 15}
+    - {x: 1, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 10.5}
+    worldMapPosition: {x: 1, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 10}
+    - {x: 2, y: 10}
+    - {x: 1, y: 11}
+    - {x: 2, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 11.5}
+    worldMapPosition: {x: 1, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 11}
+    - {x: 2, y: 11}
+    - {x: 1, y: 12}
+    - {x: 2, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 12.5}
+    worldMapPosition: {x: 1, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 12}
+    - {x: 2, y: 12}
+    - {x: 1, y: 13}
+    - {x: 2, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 13.5}
+    worldMapPosition: {x: 1, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 13}
+    - {x: 2, y: 13}
+    - {x: 1, y: 14}
+    - {x: 2, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 14.5}
+    worldMapPosition: {x: 1, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 14}
+    - {x: 2, y: 14}
+    - {x: 1, y: 15}
+    - {x: 2, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 10.5}
+    worldMapPosition: {x: 2, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 10}
+    - {x: 3, y: 10}
+    - {x: 2, y: 11}
+    - {x: 3, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 11.5}
+    worldMapPosition: {x: 2, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 11}
+    - {x: 3, y: 11}
+    - {x: 2, y: 12}
+    - {x: 3, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 12.5}
+    worldMapPosition: {x: 2, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 12}
+    - {x: 3, y: 12}
+    - {x: 2, y: 13}
+    - {x: 3, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 13.5}
+    worldMapPosition: {x: 2, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 13}
+    - {x: 3, y: 13}
+    - {x: 2, y: 14}
+    - {x: 3, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 14.5}
+    worldMapPosition: {x: 2, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 14}
+    - {x: 3, y: 14}
+    - {x: 2, y: 15}
+    - {x: 3, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 10.5}
+    worldMapPosition: {x: 3, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 10}
+    - {x: 4, y: 10}
+    - {x: 3, y: 11}
+    - {x: 4, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 11.5}
+    worldMapPosition: {x: 3, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 11}
+    - {x: 4, y: 11}
+    - {x: 3, y: 12}
+    - {x: 4, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 12.5}
+    worldMapPosition: {x: 3, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 12}
+    - {x: 4, y: 12}
+    - {x: 3, y: 13}
+    - {x: 4, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 13.5}
+    worldMapPosition: {x: 3, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 13}
+    - {x: 4, y: 13}
+    - {x: 3, y: 14}
+    - {x: 4, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 14.5}
+    worldMapPosition: {x: 3, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 14}
+    - {x: 4, y: 14}
+    - {x: 3, y: 15}
+    - {x: 4, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 10.5}
+    worldMapPosition: {x: 4, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 10}
+    - {x: 5, y: 10}
+    - {x: 4, y: 11}
+    - {x: 5, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 11.5}
+    worldMapPosition: {x: 4, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 11}
+    - {x: 5, y: 11}
+    - {x: 4, y: 12}
+    - {x: 5, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 12.5}
+    worldMapPosition: {x: 4, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 12}
+    - {x: 5, y: 12}
+    - {x: 4, y: 13}
+    - {x: 5, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 13.5}
+    worldMapPosition: {x: 4, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 13}
+    - {x: 5, y: 13}
+    - {x: 4, y: 14}
+    - {x: 5, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 14.5}
+    worldMapPosition: {x: 4, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 14}
+    - {x: 5, y: 14}
+    - {x: 4, y: 15}
+    - {x: 5, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 15.5}
+    worldMapPosition: {x: 0, y: 15}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 15}
+    - {x: -0, y: 15}
+    - {x: -1, y: 16}
+    - {x: -0, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 16.5}
+    worldMapPosition: {x: 0, y: 16}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 16}
+    - {x: -0, y: 16}
+    - {x: -1, y: 17}
+    - {x: -0, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 17.5}
+    worldMapPosition: {x: 0, y: 17}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 17}
+    - {x: -0, y: 17}
+    - {x: -1, y: 18}
+    - {x: -0, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 18.5}
+    worldMapPosition: {x: 0, y: 18}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 18}
+    - {x: -0, y: 18}
+    - {x: -1, y: 19}
+    - {x: -0, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 19.5}
+    worldMapPosition: {x: 0, y: 19}
+    yRotation: 90
+    yRotationOffset: 0
+    configuration: 10
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 19}
+    - {x: -0, y: 19}
+    - {x: -1, y: 20}
+    - {x: -0, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 15.5}
+    worldMapPosition: {x: 0, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 15}
+    - {x: 1, y: 15}
+    - {x: 0, y: 16}
+    - {x: 1, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 16.5}
+    worldMapPosition: {x: 0, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 16}
+    - {x: 1, y: 16}
+    - {x: 0, y: 17}
+    - {x: 1, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 17.5}
+    worldMapPosition: {x: 0, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 17}
+    - {x: 1, y: 17}
+    - {x: 0, y: 18}
+    - {x: 1, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 18.5}
+    worldMapPosition: {x: 0, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 18}
+    - {x: 1, y: 18}
+    - {x: 0, y: 19}
+    - {x: 1, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 19.5}
+    worldMapPosition: {x: 0, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 19}
+    - {x: 1, y: 19}
+    - {x: 0, y: 20}
+    - {x: 1, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 15.5}
+    worldMapPosition: {x: 1, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 15}
+    - {x: 2, y: 15}
+    - {x: 1, y: 16}
+    - {x: 2, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 16.5}
+    worldMapPosition: {x: 1, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 16}
+    - {x: 2, y: 16}
+    - {x: 1, y: 17}
+    - {x: 2, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 17.5}
+    worldMapPosition: {x: 1, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 17}
+    - {x: 2, y: 17}
+    - {x: 1, y: 18}
+    - {x: 2, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 18.5}
+    worldMapPosition: {x: 1, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 18}
+    - {x: 2, y: 18}
+    - {x: 1, y: 19}
+    - {x: 2, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 19.5}
+    worldMapPosition: {x: 1, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 19}
+    - {x: 2, y: 19}
+    - {x: 1, y: 20}
+    - {x: 2, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 15.5}
+    worldMapPosition: {x: 2, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 15}
+    - {x: 3, y: 15}
+    - {x: 2, y: 16}
+    - {x: 3, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 16.5}
+    worldMapPosition: {x: 2, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 16}
+    - {x: 3, y: 16}
+    - {x: 2, y: 17}
+    - {x: 3, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 17.5}
+    worldMapPosition: {x: 2, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 17}
+    - {x: 3, y: 17}
+    - {x: 2, y: 18}
+    - {x: 3, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 18.5}
+    worldMapPosition: {x: 2, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 18}
+    - {x: 3, y: 18}
+    - {x: 2, y: 19}
+    - {x: 3, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 19.5}
+    worldMapPosition: {x: 2, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 19}
+    - {x: 3, y: 19}
+    - {x: 2, y: 20}
+    - {x: 3, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 15.5}
+    worldMapPosition: {x: 3, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 15}
+    - {x: 4, y: 15}
+    - {x: 3, y: 16}
+    - {x: 4, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 16.5}
+    worldMapPosition: {x: 3, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 16}
+    - {x: 4, y: 16}
+    - {x: 3, y: 17}
+    - {x: 4, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 17.5}
+    worldMapPosition: {x: 3, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 17}
+    - {x: 4, y: 17}
+    - {x: 3, y: 18}
+    - {x: 4, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 18.5}
+    worldMapPosition: {x: 3, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 18}
+    - {x: 4, y: 18}
+    - {x: 3, y: 19}
+    - {x: 4, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 19.5}
+    worldMapPosition: {x: 3, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 19}
+    - {x: 4, y: 19}
+    - {x: 3, y: 20}
+    - {x: 4, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 15.5}
+    worldMapPosition: {x: 4, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 15}
+    - {x: 5, y: 15}
+    - {x: 4, y: 16}
+    - {x: 5, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 16.5}
+    worldMapPosition: {x: 4, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 16}
+    - {x: 5, y: 16}
+    - {x: 4, y: 17}
+    - {x: 5, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 17.5}
+    worldMapPosition: {x: 4, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 17}
+    - {x: 5, y: 17}
+    - {x: 4, y: 18}
+    - {x: 5, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 18.5}
+    worldMapPosition: {x: 4, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 18}
+    - {x: 5, y: 18}
+    - {x: 4, y: 19}
+    - {x: 5, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 19.5}
+    worldMapPosition: {x: 4, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 19}
+    - {x: 5, y: 19}
+    - {x: 4, y: 20}
+    - {x: 5, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: -0.5, y: 20.5}
+    worldMapPosition: {x: 0, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 8
+    tileType: 1
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: -1, y: 20}
+    - {x: -0, y: 20}
+    - {x: -1, y: 21}
+    - {x: -0, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 0.5, y: 20.5}
+    worldMapPosition: {x: 0, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 0, y: 20}
+    - {x: 1, y: 20}
+    - {x: 0, y: 21}
+    - {x: 1, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 1.5, y: 20.5}
+    worldMapPosition: {x: 1, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 1, y: 20}
+    - {x: 2, y: 20}
+    - {x: 1, y: 21}
+    - {x: 2, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 2.5, y: 20.5}
+    worldMapPosition: {x: 2, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 2, y: 20}
+    - {x: 3, y: 20}
+    - {x: 2, y: 21}
+    - {x: 3, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 3.5, y: 20.5}
+    worldMapPosition: {x: 3, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 3, y: 20}
+    - {x: 4, y: 20}
+    - {x: 3, y: 21}
+    - {x: 4, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 4.5, y: 20.5}
+    worldMapPosition: {x: 4, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 4, y: 20}
+    - {x: 5, y: 20}
+    - {x: 4, y: 21}
+    - {x: 5, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: -0.5}
+    worldMapPosition: {x: 5, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: -1}
+    - {x: 6, y: -1}
+    - {x: 5, y: -0}
+    - {x: 6, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: -0.5}
+    worldMapPosition: {x: 6, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: -1}
+    - {x: 7, y: -1}
+    - {x: 6, y: -0}
+    - {x: 7, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: -0.5}
+    worldMapPosition: {x: 7, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: -1}
+    - {x: 8, y: -1}
+    - {x: 7, y: -0}
+    - {x: 8, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: -0.5}
+    worldMapPosition: {x: 8, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: -1}
+    - {x: 9, y: -1}
+    - {x: 8, y: -0}
+    - {x: 9, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: -0.5}
+    worldMapPosition: {x: 9, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: -1}
+    - {x: 10, y: -1}
+    - {x: 9, y: -0}
+    - {x: 10, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 0.5}
+    worldMapPosition: {x: 5, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 0}
+    - {x: 6, y: 0}
+    - {x: 5, y: 1}
+    - {x: 6, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 1.5}
+    worldMapPosition: {x: 5, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 1}
+    - {x: 6, y: 1}
+    - {x: 5, y: 2}
+    - {x: 6, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 2.5}
+    worldMapPosition: {x: 5, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 2}
+    - {x: 6, y: 2}
+    - {x: 5, y: 3}
+    - {x: 6, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 3.5}
+    worldMapPosition: {x: 5, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 3}
+    - {x: 6, y: 3}
+    - {x: 5, y: 4}
+    - {x: 6, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 4.5}
+    worldMapPosition: {x: 5, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 4}
+    - {x: 6, y: 4}
+    - {x: 5, y: 5}
+    - {x: 6, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 0.5}
+    worldMapPosition: {x: 6, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 0}
+    - {x: 7, y: 0}
+    - {x: 6, y: 1}
+    - {x: 7, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 1.5}
+    worldMapPosition: {x: 6, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 1}
+    - {x: 7, y: 1}
+    - {x: 6, y: 2}
+    - {x: 7, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 2.5}
+    worldMapPosition: {x: 6, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 2}
+    - {x: 7, y: 2}
+    - {x: 6, y: 3}
+    - {x: 7, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 3.5}
+    worldMapPosition: {x: 6, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 3}
+    - {x: 7, y: 3}
+    - {x: 6, y: 4}
+    - {x: 7, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 4.5}
+    worldMapPosition: {x: 6, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 4}
+    - {x: 7, y: 4}
+    - {x: 6, y: 5}
+    - {x: 7, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 0.5}
+    worldMapPosition: {x: 7, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 0}
+    - {x: 8, y: 0}
+    - {x: 7, y: 1}
+    - {x: 8, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 1.5}
+    worldMapPosition: {x: 7, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 1}
+    - {x: 8, y: 1}
+    - {x: 7, y: 2}
+    - {x: 8, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 2.5}
+    worldMapPosition: {x: 7, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 2}
+    - {x: 8, y: 2}
+    - {x: 7, y: 3}
+    - {x: 8, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 3.5}
+    worldMapPosition: {x: 7, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 3}
+    - {x: 8, y: 3}
+    - {x: 7, y: 4}
+    - {x: 8, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 4.5}
+    worldMapPosition: {x: 7, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 4}
+    - {x: 8, y: 4}
+    - {x: 7, y: 5}
+    - {x: 8, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 0.5}
+    worldMapPosition: {x: 8, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 0}
+    - {x: 9, y: 0}
+    - {x: 8, y: 1}
+    - {x: 9, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 1.5}
+    worldMapPosition: {x: 8, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 1}
+    - {x: 9, y: 1}
+    - {x: 8, y: 2}
+    - {x: 9, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 2.5}
+    worldMapPosition: {x: 8, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 2}
+    - {x: 9, y: 2}
+    - {x: 8, y: 3}
+    - {x: 9, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 3.5}
+    worldMapPosition: {x: 8, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 3}
+    - {x: 9, y: 3}
+    - {x: 8, y: 4}
+    - {x: 9, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 4.5}
+    worldMapPosition: {x: 8, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 4}
+    - {x: 9, y: 4}
+    - {x: 8, y: 5}
+    - {x: 9, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 0.5}
+    worldMapPosition: {x: 9, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 0}
+    - {x: 10, y: 0}
+    - {x: 9, y: 1}
+    - {x: 10, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 1.5}
+    worldMapPosition: {x: 9, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 1}
+    - {x: 10, y: 1}
+    - {x: 9, y: 2}
+    - {x: 10, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 2.5}
+    worldMapPosition: {x: 9, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 2}
+    - {x: 10, y: 2}
+    - {x: 9, y: 3}
+    - {x: 10, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 3.5}
+    worldMapPosition: {x: 9, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 3}
+    - {x: 10, y: 3}
+    - {x: 9, y: 4}
+    - {x: 10, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 4.5}
+    worldMapPosition: {x: 9, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 4}
+    - {x: 10, y: 4}
+    - {x: 9, y: 5}
+    - {x: 10, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 5.5}
+    worldMapPosition: {x: 5, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 5}
+    - {x: 6, y: 5}
+    - {x: 5, y: 6}
+    - {x: 6, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 6.5}
+    worldMapPosition: {x: 5, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 6}
+    - {x: 6, y: 6}
+    - {x: 5, y: 7}
+    - {x: 6, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 7.5}
+    worldMapPosition: {x: 5, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 7}
+    - {x: 6, y: 7}
+    - {x: 5, y: 8}
+    - {x: 6, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 8.5}
+    worldMapPosition: {x: 5, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 8}
+    - {x: 6, y: 8}
+    - {x: 5, y: 9}
+    - {x: 6, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 9.5}
+    worldMapPosition: {x: 5, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 9}
+    - {x: 6, y: 9}
+    - {x: 5, y: 10}
+    - {x: 6, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 5.5}
+    worldMapPosition: {x: 6, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 5}
+    - {x: 7, y: 5}
+    - {x: 6, y: 6}
+    - {x: 7, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 6.5}
+    worldMapPosition: {x: 6, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 6}
+    - {x: 7, y: 6}
+    - {x: 6, y: 7}
+    - {x: 7, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 7.5}
+    worldMapPosition: {x: 6, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 7}
+    - {x: 7, y: 7}
+    - {x: 6, y: 8}
+    - {x: 7, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 8.5}
+    worldMapPosition: {x: 6, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 8}
+    - {x: 7, y: 8}
+    - {x: 6, y: 9}
+    - {x: 7, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 9.5}
+    worldMapPosition: {x: 6, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 9}
+    - {x: 7, y: 9}
+    - {x: 6, y: 10}
+    - {x: 7, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 5.5}
+    worldMapPosition: {x: 7, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 5}
+    - {x: 8, y: 5}
+    - {x: 7, y: 6}
+    - {x: 8, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 6.5}
+    worldMapPosition: {x: 7, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 6}
+    - {x: 8, y: 6}
+    - {x: 7, y: 7}
+    - {x: 8, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 7.5}
+    worldMapPosition: {x: 7, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 7}
+    - {x: 8, y: 7}
+    - {x: 7, y: 8}
+    - {x: 8, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 8.5}
+    worldMapPosition: {x: 7, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 8}
+    - {x: 8, y: 8}
+    - {x: 7, y: 9}
+    - {x: 8, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 9.5}
+    worldMapPosition: {x: 7, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 9}
+    - {x: 8, y: 9}
+    - {x: 7, y: 10}
+    - {x: 8, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 5.5}
+    worldMapPosition: {x: 8, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 5}
+    - {x: 9, y: 5}
+    - {x: 8, y: 6}
+    - {x: 9, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 6.5}
+    worldMapPosition: {x: 8, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 6}
+    - {x: 9, y: 6}
+    - {x: 8, y: 7}
+    - {x: 9, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 7.5}
+    worldMapPosition: {x: 8, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 7}
+    - {x: 9, y: 7}
+    - {x: 8, y: 8}
+    - {x: 9, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 8.5}
+    worldMapPosition: {x: 8, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 8}
+    - {x: 9, y: 8}
+    - {x: 8, y: 9}
+    - {x: 9, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 9.5}
+    worldMapPosition: {x: 8, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 9}
+    - {x: 9, y: 9}
+    - {x: 8, y: 10}
+    - {x: 9, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 5.5}
+    worldMapPosition: {x: 9, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 5}
+    - {x: 10, y: 5}
+    - {x: 9, y: 6}
+    - {x: 10, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 6.5}
+    worldMapPosition: {x: 9, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 6}
+    - {x: 10, y: 6}
+    - {x: 9, y: 7}
+    - {x: 10, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 7.5}
+    worldMapPosition: {x: 9, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 7}
+    - {x: 10, y: 7}
+    - {x: 9, y: 8}
+    - {x: 10, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 8.5}
+    worldMapPosition: {x: 9, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 8}
+    - {x: 10, y: 8}
+    - {x: 9, y: 9}
+    - {x: 10, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 9.5}
+    worldMapPosition: {x: 9, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 9}
+    - {x: 10, y: 9}
+    - {x: 9, y: 10}
+    - {x: 10, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 10.5}
+    worldMapPosition: {x: 5, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 10}
+    - {x: 6, y: 10}
+    - {x: 5, y: 11}
+    - {x: 6, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 11.5}
+    worldMapPosition: {x: 5, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 11}
+    - {x: 6, y: 11}
+    - {x: 5, y: 12}
+    - {x: 6, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 12.5}
+    worldMapPosition: {x: 5, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 12}
+    - {x: 6, y: 12}
+    - {x: 5, y: 13}
+    - {x: 6, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 13.5}
+    worldMapPosition: {x: 5, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 13}
+    - {x: 6, y: 13}
+    - {x: 5, y: 14}
+    - {x: 6, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 14.5}
+    worldMapPosition: {x: 5, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 14}
+    - {x: 6, y: 14}
+    - {x: 5, y: 15}
+    - {x: 6, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 10.5}
+    worldMapPosition: {x: 6, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 10}
+    - {x: 7, y: 10}
+    - {x: 6, y: 11}
+    - {x: 7, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 11.5}
+    worldMapPosition: {x: 6, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 11}
+    - {x: 7, y: 11}
+    - {x: 6, y: 12}
+    - {x: 7, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 12.5}
+    worldMapPosition: {x: 6, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 12}
+    - {x: 7, y: 12}
+    - {x: 6, y: 13}
+    - {x: 7, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 13.5}
+    worldMapPosition: {x: 6, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 13}
+    - {x: 7, y: 13}
+    - {x: 6, y: 14}
+    - {x: 7, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 14.5}
+    worldMapPosition: {x: 6, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 14}
+    - {x: 7, y: 14}
+    - {x: 6, y: 15}
+    - {x: 7, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 10.5}
+    worldMapPosition: {x: 7, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 10}
+    - {x: 8, y: 10}
+    - {x: 7, y: 11}
+    - {x: 8, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 11.5}
+    worldMapPosition: {x: 7, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 11}
+    - {x: 8, y: 11}
+    - {x: 7, y: 12}
+    - {x: 8, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 12.5}
+    worldMapPosition: {x: 7, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 12}
+    - {x: 8, y: 12}
+    - {x: 7, y: 13}
+    - {x: 8, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 13.5}
+    worldMapPosition: {x: 7, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 13}
+    - {x: 8, y: 13}
+    - {x: 7, y: 14}
+    - {x: 8, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 14.5}
+    worldMapPosition: {x: 7, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 14}
+    - {x: 8, y: 14}
+    - {x: 7, y: 15}
+    - {x: 8, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 10.5}
+    worldMapPosition: {x: 8, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 10}
+    - {x: 9, y: 10}
+    - {x: 8, y: 11}
+    - {x: 9, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 11.5}
+    worldMapPosition: {x: 8, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 11}
+    - {x: 9, y: 11}
+    - {x: 8, y: 12}
+    - {x: 9, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 12.5}
+    worldMapPosition: {x: 8, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 12}
+    - {x: 9, y: 12}
+    - {x: 8, y: 13}
+    - {x: 9, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 13.5}
+    worldMapPosition: {x: 8, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 13}
+    - {x: 9, y: 13}
+    - {x: 8, y: 14}
+    - {x: 9, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 14.5}
+    worldMapPosition: {x: 8, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 14}
+    - {x: 9, y: 14}
+    - {x: 8, y: 15}
+    - {x: 9, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 10.5}
+    worldMapPosition: {x: 9, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 10}
+    - {x: 10, y: 10}
+    - {x: 9, y: 11}
+    - {x: 10, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 11.5}
+    worldMapPosition: {x: 9, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 11}
+    - {x: 10, y: 11}
+    - {x: 9, y: 12}
+    - {x: 10, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 12.5}
+    worldMapPosition: {x: 9, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 12}
+    - {x: 10, y: 12}
+    - {x: 9, y: 13}
+    - {x: 10, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 13.5}
+    worldMapPosition: {x: 9, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 13}
+    - {x: 10, y: 13}
+    - {x: 9, y: 14}
+    - {x: 10, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 14.5}
+    worldMapPosition: {x: 9, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 14}
+    - {x: 10, y: 14}
+    - {x: 9, y: 15}
+    - {x: 10, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 15.5}
+    worldMapPosition: {x: 5, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 15}
+    - {x: 6, y: 15}
+    - {x: 5, y: 16}
+    - {x: 6, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 16.5}
+    worldMapPosition: {x: 5, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 16}
+    - {x: 6, y: 16}
+    - {x: 5, y: 17}
+    - {x: 6, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 17.5}
+    worldMapPosition: {x: 5, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 17}
+    - {x: 6, y: 17}
+    - {x: 5, y: 18}
+    - {x: 6, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 18.5}
+    worldMapPosition: {x: 5, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 18}
+    - {x: 6, y: 18}
+    - {x: 5, y: 19}
+    - {x: 6, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 19.5}
+    worldMapPosition: {x: 5, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 19}
+    - {x: 6, y: 19}
+    - {x: 5, y: 20}
+    - {x: 6, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 15.5}
+    worldMapPosition: {x: 6, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 15}
+    - {x: 7, y: 15}
+    - {x: 6, y: 16}
+    - {x: 7, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 16.5}
+    worldMapPosition: {x: 6, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 16}
+    - {x: 7, y: 16}
+    - {x: 6, y: 17}
+    - {x: 7, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 17.5}
+    worldMapPosition: {x: 6, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 17}
+    - {x: 7, y: 17}
+    - {x: 6, y: 18}
+    - {x: 7, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 18.5}
+    worldMapPosition: {x: 6, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 18}
+    - {x: 7, y: 18}
+    - {x: 6, y: 19}
+    - {x: 7, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 19.5}
+    worldMapPosition: {x: 6, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 19}
+    - {x: 7, y: 19}
+    - {x: 6, y: 20}
+    - {x: 7, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 15.5}
+    worldMapPosition: {x: 7, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 15}
+    - {x: 8, y: 15}
+    - {x: 7, y: 16}
+    - {x: 8, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 16.5}
+    worldMapPosition: {x: 7, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 16}
+    - {x: 8, y: 16}
+    - {x: 7, y: 17}
+    - {x: 8, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 17.5}
+    worldMapPosition: {x: 7, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 17}
+    - {x: 8, y: 17}
+    - {x: 7, y: 18}
+    - {x: 8, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 18.5}
+    worldMapPosition: {x: 7, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 18}
+    - {x: 8, y: 18}
+    - {x: 7, y: 19}
+    - {x: 8, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 19.5}
+    worldMapPosition: {x: 7, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 19}
+    - {x: 8, y: 19}
+    - {x: 7, y: 20}
+    - {x: 8, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 15.5}
+    worldMapPosition: {x: 8, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 15}
+    - {x: 9, y: 15}
+    - {x: 8, y: 16}
+    - {x: 9, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 16.5}
+    worldMapPosition: {x: 8, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 16}
+    - {x: 9, y: 16}
+    - {x: 8, y: 17}
+    - {x: 9, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 17.5}
+    worldMapPosition: {x: 8, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 17}
+    - {x: 9, y: 17}
+    - {x: 8, y: 18}
+    - {x: 9, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 18.5}
+    worldMapPosition: {x: 8, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 18}
+    - {x: 9, y: 18}
+    - {x: 8, y: 19}
+    - {x: 9, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 19.5}
+    worldMapPosition: {x: 8, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 19}
+    - {x: 9, y: 19}
+    - {x: 8, y: 20}
+    - {x: 9, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 15.5}
+    worldMapPosition: {x: 9, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 15}
+    - {x: 10, y: 15}
+    - {x: 9, y: 16}
+    - {x: 10, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 16.5}
+    worldMapPosition: {x: 9, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 16}
+    - {x: 10, y: 16}
+    - {x: 9, y: 17}
+    - {x: 10, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 17.5}
+    worldMapPosition: {x: 9, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 17}
+    - {x: 10, y: 17}
+    - {x: 9, y: 18}
+    - {x: 10, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 18.5}
+    worldMapPosition: {x: 9, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 18}
+    - {x: 10, y: 18}
+    - {x: 9, y: 19}
+    - {x: 10, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 19.5}
+    worldMapPosition: {x: 9, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 19}
+    - {x: 10, y: 19}
+    - {x: 9, y: 20}
+    - {x: 10, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 5.5, y: 20.5}
+    worldMapPosition: {x: 5, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 5, y: 20}
+    - {x: 6, y: 20}
+    - {x: 5, y: 21}
+    - {x: 6, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 6.5, y: 20.5}
+    worldMapPosition: {x: 6, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 6, y: 20}
+    - {x: 7, y: 20}
+    - {x: 6, y: 21}
+    - {x: 7, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 7.5, y: 20.5}
+    worldMapPosition: {x: 7, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 7, y: 20}
+    - {x: 8, y: 20}
+    - {x: 7, y: 21}
+    - {x: 8, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 8.5, y: 20.5}
+    worldMapPosition: {x: 8, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 8, y: 20}
+    - {x: 9, y: 20}
+    - {x: 8, y: 21}
+    - {x: 9, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 9.5, y: 20.5}
+    worldMapPosition: {x: 9, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 9, y: 20}
+    - {x: 10, y: 20}
+    - {x: 9, y: 21}
+    - {x: 10, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: -0.5}
+    worldMapPosition: {x: 10, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: -1}
+    - {x: 11, y: -1}
+    - {x: 10, y: -0}
+    - {x: 11, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: -0.5}
+    worldMapPosition: {x: 11, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 3
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: -1}
+    - {x: 12, y: -1}
+    - {x: 11, y: -0}
+    - {x: 12, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: -0.5}
+    worldMapPosition: {x: 12, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 1
+    tileType: 1
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: -1}
+    - {x: 13, y: -1}
+    - {x: 12, y: -0}
+    - {x: 13, y: -0}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 0.5}
+    worldMapPosition: {x: 10, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 0}
+    - {x: 11, y: 0}
+    - {x: 10, y: 1}
+    - {x: 11, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 1.5}
+    worldMapPosition: {x: 10, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 1}
+    - {x: 11, y: 1}
+    - {x: 10, y: 2}
+    - {x: 11, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 2.5}
+    worldMapPosition: {x: 10, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 2}
+    - {x: 11, y: 2}
+    - {x: 10, y: 3}
+    - {x: 11, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 3.5}
+    worldMapPosition: {x: 10, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 3}
+    - {x: 11, y: 3}
+    - {x: 10, y: 4}
+    - {x: 11, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 4.5}
+    worldMapPosition: {x: 10, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 4}
+    - {x: 11, y: 4}
+    - {x: 10, y: 5}
+    - {x: 11, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 0.5}
+    worldMapPosition: {x: 11, y: 0}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 0}
+    - {x: 12, y: 0}
+    - {x: 11, y: 1}
+    - {x: 12, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 1.5}
+    worldMapPosition: {x: 11, y: 1}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 1}
+    - {x: 12, y: 1}
+    - {x: 11, y: 2}
+    - {x: 12, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 2.5}
+    worldMapPosition: {x: 11, y: 2}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 2}
+    - {x: 12, y: 2}
+    - {x: 11, y: 3}
+    - {x: 12, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 3.5}
+    worldMapPosition: {x: 11, y: 3}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 3}
+    - {x: 12, y: 3}
+    - {x: 11, y: 4}
+    - {x: 12, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 4.5}
+    worldMapPosition: {x: 11, y: 4}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 4}
+    - {x: 12, y: 4}
+    - {x: 11, y: 5}
+    - {x: 12, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 0.5}
+    worldMapPosition: {x: 12, y: 0}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 0}
+    - {x: 13, y: 0}
+    - {x: 12, y: 1}
+    - {x: 13, y: 1}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 1.5}
+    worldMapPosition: {x: 12, y: 1}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 1}
+    - {x: 13, y: 1}
+    - {x: 12, y: 2}
+    - {x: 13, y: 2}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 2.5}
+    worldMapPosition: {x: 12, y: 2}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 2}
+    - {x: 13, y: 2}
+    - {x: 12, y: 3}
+    - {x: 13, y: 3}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 3.5}
+    worldMapPosition: {x: 12, y: 3}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 3}
+    - {x: 13, y: 3}
+    - {x: 12, y: 4}
+    - {x: 13, y: 4}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 4.5}
+    worldMapPosition: {x: 12, y: 4}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 4}
+    - {x: 13, y: 4}
+    - {x: 12, y: 5}
+    - {x: 13, y: 5}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 5.5}
+    worldMapPosition: {x: 10, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 5}
+    - {x: 11, y: 5}
+    - {x: 10, y: 6}
+    - {x: 11, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 6.5}
+    worldMapPosition: {x: 10, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 6}
+    - {x: 11, y: 6}
+    - {x: 10, y: 7}
+    - {x: 11, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 7.5}
+    worldMapPosition: {x: 10, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 7}
+    - {x: 11, y: 7}
+    - {x: 10, y: 8}
+    - {x: 11, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 8.5}
+    worldMapPosition: {x: 10, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 8}
+    - {x: 11, y: 8}
+    - {x: 10, y: 9}
+    - {x: 11, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 9.5}
+    worldMapPosition: {x: 10, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 9}
+    - {x: 11, y: 9}
+    - {x: 10, y: 10}
+    - {x: 11, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 5.5}
+    worldMapPosition: {x: 11, y: 5}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 5}
+    - {x: 12, y: 5}
+    - {x: 11, y: 6}
+    - {x: 12, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 6.5}
+    worldMapPosition: {x: 11, y: 6}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 6}
+    - {x: 12, y: 6}
+    - {x: 11, y: 7}
+    - {x: 12, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 7.5}
+    worldMapPosition: {x: 11, y: 7}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 7}
+    - {x: 12, y: 7}
+    - {x: 11, y: 8}
+    - {x: 12, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 8.5}
+    worldMapPosition: {x: 11, y: 8}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 8}
+    - {x: 12, y: 8}
+    - {x: 11, y: 9}
+    - {x: 12, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 9.5}
+    worldMapPosition: {x: 11, y: 9}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 9}
+    - {x: 12, y: 9}
+    - {x: 11, y: 10}
+    - {x: 12, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 5.5}
+    worldMapPosition: {x: 12, y: 5}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 5}
+    - {x: 13, y: 5}
+    - {x: 12, y: 6}
+    - {x: 13, y: 6}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 6.5}
+    worldMapPosition: {x: 12, y: 6}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 6}
+    - {x: 13, y: 6}
+    - {x: 12, y: 7}
+    - {x: 13, y: 7}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 7.5}
+    worldMapPosition: {x: 12, y: 7}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 7}
+    - {x: 13, y: 7}
+    - {x: 12, y: 8}
+    - {x: 13, y: 8}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 8.5}
+    worldMapPosition: {x: 12, y: 8}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 8}
+    - {x: 13, y: 8}
+    - {x: 12, y: 9}
+    - {x: 13, y: 9}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 9.5}
+    worldMapPosition: {x: 12, y: 9}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 9}
+    - {x: 13, y: 9}
+    - {x: 12, y: 10}
+    - {x: 13, y: 10}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 10.5}
+    worldMapPosition: {x: 10, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 10}
+    - {x: 11, y: 10}
+    - {x: 10, y: 11}
+    - {x: 11, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 11.5}
+    worldMapPosition: {x: 10, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 11}
+    - {x: 11, y: 11}
+    - {x: 10, y: 12}
+    - {x: 11, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 12.5}
+    worldMapPosition: {x: 10, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 12}
+    - {x: 11, y: 12}
+    - {x: 10, y: 13}
+    - {x: 11, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 13.5}
+    worldMapPosition: {x: 10, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 13}
+    - {x: 11, y: 13}
+    - {x: 10, y: 14}
+    - {x: 11, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 14.5}
+    worldMapPosition: {x: 10, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 14}
+    - {x: 11, y: 14}
+    - {x: 10, y: 15}
+    - {x: 11, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 10.5}
+    worldMapPosition: {x: 11, y: 10}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 10}
+    - {x: 12, y: 10}
+    - {x: 11, y: 11}
+    - {x: 12, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 11.5}
+    worldMapPosition: {x: 11, y: 11}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 11}
+    - {x: 12, y: 11}
+    - {x: 11, y: 12}
+    - {x: 12, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 12.5}
+    worldMapPosition: {x: 11, y: 12}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 12}
+    - {x: 12, y: 12}
+    - {x: 11, y: 13}
+    - {x: 12, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 13.5}
+    worldMapPosition: {x: 11, y: 13}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 13}
+    - {x: 12, y: 13}
+    - {x: 11, y: 14}
+    - {x: 12, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 14.5}
+    worldMapPosition: {x: 11, y: 14}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 14}
+    - {x: 12, y: 14}
+    - {x: 11, y: 15}
+    - {x: 12, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 10.5}
+    worldMapPosition: {x: 12, y: 10}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 10}
+    - {x: 13, y: 10}
+    - {x: 12, y: 11}
+    - {x: 13, y: 11}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 11.5}
+    worldMapPosition: {x: 12, y: 11}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 11}
+    - {x: 13, y: 11}
+    - {x: 12, y: 12}
+    - {x: 13, y: 12}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 12.5}
+    worldMapPosition: {x: 12, y: 12}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 12}
+    - {x: 13, y: 12}
+    - {x: 12, y: 13}
+    - {x: 13, y: 13}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 13.5}
+    worldMapPosition: {x: 12, y: 13}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 13}
+    - {x: 13, y: 13}
+    - {x: 12, y: 14}
+    - {x: 13, y: 14}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 14.5}
+    worldMapPosition: {x: 12, y: 14}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 14}
+    - {x: 13, y: 14}
+    - {x: 12, y: 15}
+    - {x: 13, y: 15}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 15.5}
+    worldMapPosition: {x: 10, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 15}
+    - {x: 11, y: 15}
+    - {x: 10, y: 16}
+    - {x: 11, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 16.5}
+    worldMapPosition: {x: 10, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 16}
+    - {x: 11, y: 16}
+    - {x: 10, y: 17}
+    - {x: 11, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 17.5}
+    worldMapPosition: {x: 10, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 17}
+    - {x: 11, y: 17}
+    - {x: 10, y: 18}
+    - {x: 11, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 18.5}
+    worldMapPosition: {x: 10, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 18}
+    - {x: 11, y: 18}
+    - {x: 10, y: 19}
+    - {x: 11, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 19.5}
+    worldMapPosition: {x: 10, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 19}
+    - {x: 11, y: 19}
+    - {x: 10, y: 20}
+    - {x: 11, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 15.5}
+    worldMapPosition: {x: 11, y: 15}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 15}
+    - {x: 12, y: 15}
+    - {x: 11, y: 16}
+    - {x: 12, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 16.5}
+    worldMapPosition: {x: 11, y: 16}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 16}
+    - {x: 12, y: 16}
+    - {x: 11, y: 17}
+    - {x: 12, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 17.5}
+    worldMapPosition: {x: 11, y: 17}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 17}
+    - {x: 12, y: 17}
+    - {x: 11, y: 18}
+    - {x: 12, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 18.5}
+    worldMapPosition: {x: 11, y: 18}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 18}
+    - {x: 12, y: 18}
+    - {x: 11, y: 19}
+    - {x: 12, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 19.5}
+    worldMapPosition: {x: 11, y: 19}
+    yRotation: 0
+    yRotationOffset: 0
+    configuration: 15
+    tileType: 5
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 19}
+    - {x: 12, y: 19}
+    - {x: 11, y: 20}
+    - {x: 12, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 15.5}
+    worldMapPosition: {x: 12, y: 15}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 15}
+    - {x: 13, y: 15}
+    - {x: 12, y: 16}
+    - {x: 13, y: 16}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 16.5}
+    worldMapPosition: {x: 12, y: 16}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 16}
+    - {x: 13, y: 16}
+    - {x: 12, y: 17}
+    - {x: 13, y: 17}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 17.5}
+    worldMapPosition: {x: 12, y: 17}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 17}
+    - {x: 13, y: 17}
+    - {x: 12, y: 18}
+    - {x: 13, y: 18}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 18.5}
+    worldMapPosition: {x: 12, y: 18}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 18}
+    - {x: 13, y: 18}
+    - {x: 12, y: 19}
+    - {x: 13, y: 19}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 19.5}
+    worldMapPosition: {x: 12, y: 19}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 5
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 19}
+    - {x: 13, y: 19}
+    - {x: 12, y: 20}
+    - {x: 13, y: 20}
+  - isAssigned: 1
+    tilePosition: {x: 10.5, y: 20.5}
+    worldMapPosition: {x: 10, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 10, y: 20}
+    - {x: 11, y: 20}
+    - {x: 10, y: 21}
+    - {x: 11, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 11.5, y: 20.5}
+    worldMapPosition: {x: 11, y: 20}
+    yRotation: 180
+    yRotationOffset: 0
+    configuration: 12
+    tileType: 4
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 11, y: 20}
+    - {x: 12, y: 20}
+    - {x: 11, y: 21}
+    - {x: 12, y: 21}
+  - isAssigned: 1
+    tilePosition: {x: 12.5, y: 20.5}
+    worldMapPosition: {x: 12, y: 20}
+    yRotation: 270
+    yRotationOffset: 0
+    configuration: 4
+    tileType: 1
+    location:
+      north: 0
+      west: 0
+      east: 0
+      south: 0
+      northWest: 0
+      northEast: 0
+      southWest: 0
+      southEast: 0
+    contributingCells:
+    - {x: 12, y: 20}
+    - {x: 13, y: 20}
+    - {x: 12, y: 21}
+    - {x: 13, y: 21}
+  allPositions: []
+--- !u!114 &7664330953344915135
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa6d10c4aac2a4440a141c607b715097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GiantGrey.TileWorldCreator::GiantGrey.TileWorldCreator.BlueprintLayer
+  random:
+    state: 0
+  guid: c9a15067-683b-464c-82f8-f4efd02106c3
+  layerName: 
+  icon: {fileID: 0}
+  isEnabled: 1
+  layerColor: {r: 1, g: 1, b: 1, a: 1}
+  previewTexture: {fileID: 0}
+  randomSeedOverride: 0
+  customRandomSeed: 0
+  customSeed: 0
+  defaultLayerHeight: 0
+  lockFromPaint: 0
+  foldoutState: 0
+  tileMapModifiers: []
+  showDebugGrid: 0
+  configuration: {fileID: 0}
+  serializedPaintPositions: []
+  serializedWorldPositions: []
+--- !u!114 &8862284770347594894
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa6d10c4aac2a4440a141c607b715097, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GiantGrey.TileWorldCreator::GiantGrey.TileWorldCreator.BlueprintLayer
+  random:
+    state: 270369
+  guid: 30568d2a-5294-4eaa-ae20-86552926f185
+  layerName: Land
+  icon: {fileID: 0}
+  isEnabled: 1
+  layerColor: {r: 1, g: 1, b: 1, a: 1}
+  previewTexture: {fileID: 0}
+  randomSeedOverride: 0
+  customRandomSeed: 0
+  customSeed: 0
+  defaultLayerHeight: 0
+  lockFromPaint: 0
+  foldoutState: 0
+  tileMapModifiers: []
+  showDebugGrid: 0
+  configuration: {fileID: 11400000}
+  serializedPaintPositions:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  - {x: 0, y: 3}
+  - {x: 0, y: 4}
+  - {x: 0, y: 5}
+  - {x: 0, y: 6}
+  - {x: 0, y: 7}
+  - {x: 0, y: 8}
+  - {x: 0, y: 9}
+  - {x: 0, y: 10}
+  - {x: 0, y: 11}
+  - {x: 0, y: 12}
+  - {x: 0, y: 13}
+  - {x: 0, y: 14}
+  - {x: 0, y: 15}
+  - {x: 0, y: 16}
+  - {x: 0, y: 17}
+  - {x: 0, y: 18}
+  - {x: 0, y: 19}
+  - {x: 0, y: 20}
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
+  - {x: 1, y: 2}
+  - {x: 1, y: 3}
+  - {x: 1, y: 4}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  - {x: 1, y: 7}
+  - {x: 1, y: 8}
+  - {x: 1, y: 9}
+  - {x: 1, y: 10}
+  - {x: 1, y: 11}
+  - {x: 1, y: 12}
+  - {x: 1, y: 13}
+  - {x: 1, y: 14}
+  - {x: 1, y: 15}
+  - {x: 1, y: 16}
+  - {x: 1, y: 17}
+  - {x: 1, y: 18}
+  - {x: 1, y: 19}
+  - {x: 1, y: 20}
+  - {x: 2, y: 0}
+  - {x: 2, y: 1}
+  - {x: 2, y: 2}
+  - {x: 2, y: 3}
+  - {x: 2, y: 4}
+  - {x: 2, y: 5}
+  - {x: 2, y: 6}
+  - {x: 2, y: 7}
+  - {x: 2, y: 8}
+  - {x: 2, y: 9}
+  - {x: 2, y: 10}
+  - {x: 2, y: 11}
+  - {x: 2, y: 12}
+  - {x: 2, y: 13}
+  - {x: 2, y: 14}
+  - {x: 2, y: 15}
+  - {x: 2, y: 16}
+  - {x: 2, y: 17}
+  - {x: 2, y: 18}
+  - {x: 2, y: 19}
+  - {x: 2, y: 20}
+  - {x: 3, y: 0}
+  - {x: 3, y: 1}
+  - {x: 3, y: 2}
+  - {x: 3, y: 3}
+  - {x: 3, y: 4}
+  - {x: 3, y: 5}
+  - {x: 3, y: 6}
+  - {x: 3, y: 7}
+  - {x: 3, y: 8}
+  - {x: 3, y: 9}
+  - {x: 3, y: 10}
+  - {x: 3, y: 11}
+  - {x: 3, y: 12}
+  - {x: 3, y: 13}
+  - {x: 3, y: 14}
+  - {x: 3, y: 15}
+  - {x: 3, y: 16}
+  - {x: 3, y: 17}
+  - {x: 3, y: 18}
+  - {x: 3, y: 19}
+  - {x: 3, y: 20}
+  - {x: 4, y: 0}
+  - {x: 4, y: 1}
+  - {x: 4, y: 2}
+  - {x: 4, y: 3}
+  - {x: 4, y: 4}
+  - {x: 4, y: 5}
+  - {x: 4, y: 6}
+  - {x: 4, y: 7}
+  - {x: 4, y: 8}
+  - {x: 4, y: 9}
+  - {x: 4, y: 10}
+  - {x: 4, y: 11}
+  - {x: 4, y: 12}
+  - {x: 4, y: 13}
+  - {x: 4, y: 14}
+  - {x: 4, y: 15}
+  - {x: 4, y: 16}
+  - {x: 4, y: 17}
+  - {x: 4, y: 18}
+  - {x: 4, y: 19}
+  - {x: 4, y: 20}
+  - {x: 5, y: 0}
+  - {x: 5, y: 1}
+  - {x: 5, y: 2}
+  - {x: 5, y: 3}
+  - {x: 5, y: 4}
+  - {x: 5, y: 5}
+  - {x: 5, y: 6}
+  - {x: 5, y: 7}
+  - {x: 5, y: 8}
+  - {x: 5, y: 9}
+  - {x: 5, y: 10}
+  - {x: 5, y: 11}
+  - {x: 5, y: 12}
+  - {x: 5, y: 13}
+  - {x: 5, y: 14}
+  - {x: 5, y: 15}
+  - {x: 5, y: 16}
+  - {x: 5, y: 17}
+  - {x: 5, y: 18}
+  - {x: 5, y: 19}
+  - {x: 5, y: 20}
+  - {x: 6, y: 0}
+  - {x: 6, y: 1}
+  - {x: 6, y: 2}
+  - {x: 6, y: 3}
+  - {x: 6, y: 4}
+  - {x: 6, y: 5}
+  - {x: 6, y: 6}
+  - {x: 6, y: 7}
+  - {x: 6, y: 8}
+  - {x: 6, y: 9}
+  - {x: 6, y: 10}
+  - {x: 6, y: 11}
+  - {x: 6, y: 12}
+  - {x: 6, y: 13}
+  - {x: 6, y: 14}
+  - {x: 6, y: 15}
+  - {x: 6, y: 16}
+  - {x: 6, y: 17}
+  - {x: 6, y: 18}
+  - {x: 6, y: 19}
+  - {x: 6, y: 20}
+  - {x: 7, y: 0}
+  - {x: 7, y: 1}
+  - {x: 7, y: 2}
+  - {x: 7, y: 3}
+  - {x: 7, y: 4}
+  - {x: 7, y: 5}
+  - {x: 7, y: 6}
+  - {x: 7, y: 7}
+  - {x: 7, y: 8}
+  - {x: 7, y: 9}
+  - {x: 7, y: 10}
+  - {x: 7, y: 11}
+  - {x: 7, y: 12}
+  - {x: 7, y: 13}
+  - {x: 7, y: 14}
+  - {x: 7, y: 15}
+  - {x: 7, y: 16}
+  - {x: 7, y: 17}
+  - {x: 7, y: 18}
+  - {x: 7, y: 19}
+  - {x: 7, y: 20}
+  - {x: 8, y: 0}
+  - {x: 8, y: 1}
+  - {x: 8, y: 2}
+  - {x: 8, y: 3}
+  - {x: 8, y: 4}
+  - {x: 8, y: 5}
+  - {x: 8, y: 6}
+  - {x: 8, y: 7}
+  - {x: 8, y: 8}
+  - {x: 8, y: 9}
+  - {x: 8, y: 10}
+  - {x: 8, y: 11}
+  - {x: 8, y: 12}
+  - {x: 8, y: 13}
+  - {x: 8, y: 14}
+  - {x: 8, y: 15}
+  - {x: 8, y: 16}
+  - {x: 8, y: 17}
+  - {x: 8, y: 18}
+  - {x: 8, y: 19}
+  - {x: 8, y: 20}
+  - {x: 9, y: 0}
+  - {x: 9, y: 1}
+  - {x: 9, y: 2}
+  - {x: 9, y: 3}
+  - {x: 9, y: 4}
+  - {x: 9, y: 5}
+  - {x: 9, y: 6}
+  - {x: 9, y: 7}
+  - {x: 9, y: 8}
+  - {x: 9, y: 9}
+  - {x: 9, y: 10}
+  - {x: 9, y: 11}
+  - {x: 9, y: 12}
+  - {x: 9, y: 13}
+  - {x: 9, y: 14}
+  - {x: 9, y: 15}
+  - {x: 9, y: 16}
+  - {x: 9, y: 17}
+  - {x: 9, y: 18}
+  - {x: 9, y: 19}
+  - {x: 9, y: 20}
+  - {x: 10, y: 0}
+  - {x: 10, y: 1}
+  - {x: 10, y: 2}
+  - {x: 10, y: 3}
+  - {x: 10, y: 4}
+  - {x: 10, y: 5}
+  - {x: 10, y: 6}
+  - {x: 10, y: 7}
+  - {x: 10, y: 8}
+  - {x: 10, y: 9}
+  - {x: 10, y: 10}
+  - {x: 10, y: 11}
+  - {x: 10, y: 12}
+  - {x: 10, y: 13}
+  - {x: 10, y: 14}
+  - {x: 10, y: 15}
+  - {x: 10, y: 16}
+  - {x: 10, y: 17}
+  - {x: 10, y: 18}
+  - {x: 10, y: 19}
+  - {x: 10, y: 20}
+  - {x: 11, y: 0}
+  - {x: 11, y: 1}
+  - {x: 11, y: 2}
+  - {x: 11, y: 3}
+  - {x: 11, y: 4}
+  - {x: 11, y: 5}
+  - {x: 11, y: 6}
+  - {x: 11, y: 7}
+  - {x: 11, y: 8}
+  - {x: 11, y: 9}
+  - {x: 11, y: 10}
+  - {x: 11, y: 11}
+  - {x: 11, y: 12}
+  - {x: 11, y: 13}
+  - {x: 11, y: 14}
+  - {x: 11, y: 15}
+  - {x: 11, y: 16}
+  - {x: 11, y: 17}
+  - {x: 11, y: 18}
+  - {x: 11, y: 19}
+  - {x: 11, y: 20}
+  - {x: 12, y: 0}
+  - {x: 12, y: 1}
+  - {x: 12, y: 2}
+  - {x: 12, y: 3}
+  - {x: 12, y: 4}
+  - {x: 12, y: 5}
+  - {x: 12, y: 6}
+  - {x: 12, y: 7}
+  - {x: 12, y: 8}
+  - {x: 12, y: 9}
+  - {x: 12, y: 10}
+  - {x: 12, y: 11}
+  - {x: 12, y: 12}
+  - {x: 12, y: 13}
+  - {x: 12, y: 14}
+  - {x: 12, y: 15}
+  - {x: 12, y: 16}
+  - {x: 12, y: 17}
+  - {x: 12, y: 18}
+  - {x: 12, y: 19}
+  - {x: 12, y: 20}
+  serializedWorldPositions:
+  - {x: 0, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: 2}
+  - {x: 0, y: 3}
+  - {x: 0, y: 4}
+  - {x: 0, y: 5}
+  - {x: 0, y: 6}
+  - {x: 0, y: 7}
+  - {x: 0, y: 8}
+  - {x: 0, y: 9}
+  - {x: 0, y: 10}
+  - {x: 0, y: 11}
+  - {x: 0, y: 12}
+  - {x: 0, y: 13}
+  - {x: 0, y: 14}
+  - {x: 0, y: 15}
+  - {x: 0, y: 16}
+  - {x: 0, y: 17}
+  - {x: 0, y: 18}
+  - {x: 0, y: 19}
+  - {x: 0, y: 20}
+  - {x: 1, y: 0}
+  - {x: 1, y: 1}
+  - {x: 1, y: 2}
+  - {x: 1, y: 3}
+  - {x: 1, y: 4}
+  - {x: 1, y: 5}
+  - {x: 1, y: 6}
+  - {x: 1, y: 7}
+  - {x: 1, y: 8}
+  - {x: 1, y: 9}
+  - {x: 1, y: 10}
+  - {x: 1, y: 11}
+  - {x: 1, y: 12}
+  - {x: 1, y: 13}
+  - {x: 1, y: 14}
+  - {x: 1, y: 15}
+  - {x: 1, y: 16}
+  - {x: 1, y: 17}
+  - {x: 1, y: 18}
+  - {x: 1, y: 19}
+  - {x: 1, y: 20}
+  - {x: 2, y: 0}
+  - {x: 2, y: 1}
+  - {x: 2, y: 2}
+  - {x: 2, y: 3}
+  - {x: 2, y: 4}
+  - {x: 2, y: 5}
+  - {x: 2, y: 6}
+  - {x: 2, y: 7}
+  - {x: 2, y: 8}
+  - {x: 2, y: 9}
+  - {x: 2, y: 10}
+  - {x: 2, y: 11}
+  - {x: 2, y: 12}
+  - {x: 2, y: 13}
+  - {x: 2, y: 14}
+  - {x: 2, y: 15}
+  - {x: 2, y: 16}
+  - {x: 2, y: 17}
+  - {x: 2, y: 18}
+  - {x: 2, y: 19}
+  - {x: 2, y: 20}
+  - {x: 3, y: 0}
+  - {x: 3, y: 1}
+  - {x: 3, y: 2}
+  - {x: 3, y: 3}
+  - {x: 3, y: 4}
+  - {x: 3, y: 5}
+  - {x: 3, y: 6}
+  - {x: 3, y: 7}
+  - {x: 3, y: 8}
+  - {x: 3, y: 9}
+  - {x: 3, y: 10}
+  - {x: 3, y: 11}
+  - {x: 3, y: 12}
+  - {x: 3, y: 13}
+  - {x: 3, y: 14}
+  - {x: 3, y: 15}
+  - {x: 3, y: 16}
+  - {x: 3, y: 17}
+  - {x: 3, y: 18}
+  - {x: 3, y: 19}
+  - {x: 3, y: 20}
+  - {x: 4, y: 0}
+  - {x: 4, y: 1}
+  - {x: 4, y: 2}
+  - {x: 4, y: 3}
+  - {x: 4, y: 4}
+  - {x: 4, y: 5}
+  - {x: 4, y: 6}
+  - {x: 4, y: 7}
+  - {x: 4, y: 8}
+  - {x: 4, y: 9}
+  - {x: 4, y: 10}
+  - {x: 4, y: 11}
+  - {x: 4, y: 12}
+  - {x: 4, y: 13}
+  - {x: 4, y: 14}
+  - {x: 4, y: 15}
+  - {x: 4, y: 16}
+  - {x: 4, y: 17}
+  - {x: 4, y: 18}
+  - {x: 4, y: 19}
+  - {x: 4, y: 20}
+  - {x: 5, y: 0}
+  - {x: 5, y: 1}
+  - {x: 5, y: 2}
+  - {x: 5, y: 3}
+  - {x: 5, y: 4}
+  - {x: 5, y: 5}
+  - {x: 5, y: 6}
+  - {x: 5, y: 7}
+  - {x: 5, y: 8}
+  - {x: 5, y: 9}
+  - {x: 5, y: 10}
+  - {x: 5, y: 11}
+  - {x: 5, y: 12}
+  - {x: 5, y: 13}
+  - {x: 5, y: 14}
+  - {x: 5, y: 15}
+  - {x: 5, y: 16}
+  - {x: 5, y: 17}
+  - {x: 5, y: 18}
+  - {x: 5, y: 19}
+  - {x: 5, y: 20}
+  - {x: 6, y: 0}
+  - {x: 6, y: 1}
+  - {x: 6, y: 2}
+  - {x: 6, y: 3}
+  - {x: 6, y: 4}
+  - {x: 6, y: 5}
+  - {x: 6, y: 6}
+  - {x: 6, y: 7}
+  - {x: 6, y: 8}
+  - {x: 6, y: 9}
+  - {x: 6, y: 10}
+  - {x: 6, y: 11}
+  - {x: 6, y: 12}
+  - {x: 6, y: 13}
+  - {x: 6, y: 14}
+  - {x: 6, y: 15}
+  - {x: 6, y: 16}
+  - {x: 6, y: 17}
+  - {x: 6, y: 18}
+  - {x: 6, y: 19}
+  - {x: 6, y: 20}
+  - {x: 7, y: 0}
+  - {x: 7, y: 1}
+  - {x: 7, y: 2}
+  - {x: 7, y: 3}
+  - {x: 7, y: 4}
+  - {x: 7, y: 5}
+  - {x: 7, y: 6}
+  - {x: 7, y: 7}
+  - {x: 7, y: 8}
+  - {x: 7, y: 9}
+  - {x: 7, y: 10}
+  - {x: 7, y: 11}
+  - {x: 7, y: 12}
+  - {x: 7, y: 13}
+  - {x: 7, y: 14}
+  - {x: 7, y: 15}
+  - {x: 7, y: 16}
+  - {x: 7, y: 17}
+  - {x: 7, y: 18}
+  - {x: 7, y: 19}
+  - {x: 7, y: 20}
+  - {x: 8, y: 0}
+  - {x: 8, y: 1}
+  - {x: 8, y: 2}
+  - {x: 8, y: 3}
+  - {x: 8, y: 4}
+  - {x: 8, y: 5}
+  - {x: 8, y: 6}
+  - {x: 8, y: 7}
+  - {x: 8, y: 8}
+  - {x: 8, y: 9}
+  - {x: 8, y: 10}
+  - {x: 8, y: 11}
+  - {x: 8, y: 12}
+  - {x: 8, y: 13}
+  - {x: 8, y: 14}
+  - {x: 8, y: 15}
+  - {x: 8, y: 16}
+  - {x: 8, y: 17}
+  - {x: 8, y: 18}
+  - {x: 8, y: 19}
+  - {x: 8, y: 20}
+  - {x: 9, y: 0}
+  - {x: 9, y: 1}
+  - {x: 9, y: 2}
+  - {x: 9, y: 3}
+  - {x: 9, y: 4}
+  - {x: 9, y: 5}
+  - {x: 9, y: 6}
+  - {x: 9, y: 7}
+  - {x: 9, y: 8}
+  - {x: 9, y: 9}
+  - {x: 9, y: 10}
+  - {x: 9, y: 11}
+  - {x: 9, y: 12}
+  - {x: 9, y: 13}
+  - {x: 9, y: 14}
+  - {x: 9, y: 15}
+  - {x: 9, y: 16}
+  - {x: 9, y: 17}
+  - {x: 9, y: 18}
+  - {x: 9, y: 19}
+  - {x: 9, y: 20}
+  - {x: 10, y: 0}
+  - {x: 10, y: 1}
+  - {x: 10, y: 2}
+  - {x: 10, y: 3}
+  - {x: 10, y: 4}
+  - {x: 10, y: 5}
+  - {x: 10, y: 6}
+  - {x: 10, y: 7}
+  - {x: 10, y: 8}
+  - {x: 10, y: 9}
+  - {x: 10, y: 10}
+  - {x: 10, y: 11}
+  - {x: 10, y: 12}
+  - {x: 10, y: 13}
+  - {x: 10, y: 14}
+  - {x: 10, y: 15}
+  - {x: 10, y: 16}
+  - {x: 10, y: 17}
+  - {x: 10, y: 18}
+  - {x: 10, y: 19}
+  - {x: 10, y: 20}
+  - {x: 11, y: 0}
+  - {x: 11, y: 1}
+  - {x: 11, y: 2}
+  - {x: 11, y: 3}
+  - {x: 11, y: 4}
+  - {x: 11, y: 5}
+  - {x: 11, y: 6}
+  - {x: 11, y: 7}
+  - {x: 11, y: 8}
+  - {x: 11, y: 9}
+  - {x: 11, y: 10}
+  - {x: 11, y: 11}
+  - {x: 11, y: 12}
+  - {x: 11, y: 13}
+  - {x: 11, y: 14}
+  - {x: 11, y: 15}
+  - {x: 11, y: 16}
+  - {x: 11, y: 17}
+  - {x: 11, y: 18}
+  - {x: 11, y: 19}
+  - {x: 11, y: 20}
+  - {x: 12, y: 0}
+  - {x: 12, y: 1}
+  - {x: 12, y: 2}
+  - {x: 12, y: 3}
+  - {x: 12, y: 4}
+  - {x: 12, y: 5}
+  - {x: 12, y: 6}
+  - {x: 12, y: 7}
+  - {x: 12, y: 8}
+  - {x: 12, y: 9}
+  - {x: 12, y: 10}
+  - {x: 12, y: 11}
+  - {x: 12, y: 12}
+  - {x: 12, y: 13}
+  - {x: 12, y: 14}
+  - {x: 12, y: 15}
+  - {x: 12, y: 16}
+  - {x: 12, y: 17}
+  - {x: 12, y: 18}
+  - {x: 12, y: 19}
+  - {x: 12, y: 20}
