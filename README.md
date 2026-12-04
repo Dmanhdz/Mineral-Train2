@@ -3,7 +3,7 @@
 **Đề tài Đồ án Tốt nghiệp:** *Nghiên cứu và ứng dụng thuật toán Grid-Based Logic trong phát triển trò chơi giải đố 3D: Vận chuyển khoáng sản trong mê cung.*
 
 - **Engine:** Unity 6 (`6000.3.21f1`, Universal Render Pipeline)
-- **WebGL Demo & Payment Backend:** [https://mineral-train-3d.netlify.app](https://mineral-train-3d.netlify.app) *(đang chờ xuất build WebGL)*
+- **WebGL Demo & Payment Backend:** [https://mineral-train-3d.netlify.app](https://mineral-train-3d.netlify.app)
 - **Source Repository:** [https://github.com/Dmanhdz/Mineral-Train2](https://github.com/Dmanhdz/Mineral-Train2)
 
 ---
@@ -73,3 +73,4 @@ Số liệu thực nghiệm trên 15 màn xem tại [Docs/Thesis_Solver_Benchmar
   npm run typecheck
   npm run test:payments
   ```
+

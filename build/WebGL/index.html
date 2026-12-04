@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes" />
+  <title>Mineral Train — Grid-Based 3D Maze Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="unity-container" class="portrait-frame">
+      <canvas id="unity-canvas" width="1080" height="1920" tabindex="0" data-pixel-art=""></canvas>
+      <div id="loading-overlay">
+        <div class="loader-title">MINERAL TRAIN</div>
+        <div class="loader-sub">Grid-Based 3D Maze Puzzle</div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div id="progress-label">0%</div>
+      </div>
+    </div>
+
+    <aside class="thesis-sidebar" id="thesis-sidebar">
+      <div class="sidebar-badge">GRADUATION THESIS DEMO</div>
+      <h1>Mineral Train 3D</h1>
+      <p class="thesis-topic">Thuật toán Grid-Based Logic trong phát triển trò chơi giải đố 3D: Vận chuyển khoáng sản trong mê cung</p>
+
+      <div class="info-card">
+        <h2>Điều khiển / Controls</h2>
+        <ul>
+          <li><strong>Di chuyển:</strong> Phím <code>WASD</code> / <code>Mũi tên</code> hoặc kéo chuột / vuốt</li>
+          <li><strong>AI Lab (A* / BFS / DFS):</strong> Bấm nút <code>AI LAB</code> hoặc nhấn <code>F2</code></li>
+          <li><strong>Sinh mê cung mới:</strong> Chọn <code>RANDOM MAZE</code> trong bảng AI Lab</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>Thuật toán tích hợp</h2>
+        <ul>
+          <li><strong>A* Search:</strong> Min-Heap Priority Queue + Admissible Manhattan Heuristic</li>
+          <li><strong>BFS:</strong> Tìm đường ít ngã rẽ tối ưu</li>
+          <li><strong>Loopy Maze Gen:</strong> Sinh đồ thị đường ray đa chu trình + cầu vượt + cổng 1 chiều</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="btn-fullscreen">Toàn màn hình (Fullscreen)</button>
+        <button type="button" id="btn-hide-sidebar">Ẩn bảng thông tin</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const loadingOverlay = document.querySelector("#loading-overlay");
+    const progressFill = document.querySelector("#progress-fill");
+    const progressLabel = document.querySelector("#progress-label");
+    const sidebar = document.querySelector("#thesis-sidebar");
+    const btnFullscreen = document.querySelector("#btn-fullscreen");
+    const btnHideSidebar = document.querySelector("#btn-hide-sidebar");
+
+    const config = {
+      dataUrl: "Build/WebGL.data.unityweb",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb",
+      codeUrl: "Build/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "NMBGW",
+      productName: "Mineral Train",
+      productVersion: "1.0.0",
+      autoSyncPersistentDataPath: true
+    };
+
+    createUnityInstance(canvas, config, function (progress) {
+      const pct = Math.round(progress * 100);
+      progressFill.style.width = pct + "%";
+      progressLabel.textContent = pct + "%";
+    }).then(function (instance) {
+      loadingOverlay.style.display = "none";
+      canvas.focus();
+      btnFullscreen.addEventListener("click", function () {
+        instance.SetFullscreen(1);
+      });
+    }).catch(function (message) {
+      progressLabel.textContent = "Error: " + message;
+    });
+
+    btnHideSidebar.addEventListener("click", function () {
+      sidebar.style.display = "none";
+    });
+  </script>
+</body>
+</html>
+

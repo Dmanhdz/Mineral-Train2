@@ -16,6 +16,7 @@
 /[Oo]bj/
 /[Bb]uild/*
 !Build/WebGL/
+!build/WebGL/
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
