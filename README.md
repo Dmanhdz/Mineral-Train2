@@ -3,14 +3,14 @@
 **Đề tài Đồ án Tốt nghiệp:** *Nghiên cứu và ứng dụng thuật toán Grid-Based Logic trong phát triển trò chơi giải đố 3D: Vận chuyển khoáng sản trong mê cung.*
 
 - **Engine:** Unity 6 (`6000.3.21f1`, Universal Render Pipeline)
-- **WebGL Demo (Chơi trực tiếp trên trình duyệt):** [https://mineral-train-3d.netlify.app](https://mineral-train-3d.netlify.app)
+- **WebGL Demo (Chơi trực tiếp trên trình duyệt):** [https://mineral-train2.netlify.app](https://mineral-train2.netlify.app)
 - **Source Repository:** [https://github.com/Dmanhdz/Mineral-Train2](https://github.com/Dmanhdz/Mineral-Train2)
 
 ---
 
 ## Hướng dẫn trải nghiệm nhanh cho Giảng viên / Demo
 
-Không cần cài đặt Unity — có thể mở trực tiếp bản WebGL tại [https://mineral-train-3d.netlify.app](https://mineral-train-3d.netlify.app):
+Không cần cài đặt Unity — có thể mở trực tiếp bản WebGL tại [https://mineral-train2.netlify.app](https://mineral-train2.netlify.app):
 
 1. **Bật Chế độ Demo (mở khóa nhanh toàn bộ 15 màn chơi):**
    - Tại màn hình chính hoặc trong màn chơi, mở **Cài đặt (⚙ Settings)** → **bấm giữ thanh tiêu đề `SETTINGS` màu vàng khoảng 2 giây**.
