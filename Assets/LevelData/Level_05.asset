@@ -197,6 +197,6 @@ MonoBehaviour:
   undoUses: 3
   magnetDurationMoves: 3
   magnetRadiusTiles: 2
-  certifiedGameplayFingerprint: 01996109bff7b3e363da621b2fe4bfbb5548a05270e4c59b320c53b64ea57676
-  certifiedRulesVersion: 3
+  certifiedGameplayFingerprint: e2440f67096b1b15d440936459d5e5e76e1aff7321b4cf62c64d3e4bfe690881
+  certifiedRulesVersion: 5
   certifiedCoreSolution: 0100000000000000030000000200000000000000030000000100000000000000020000000300000000000000

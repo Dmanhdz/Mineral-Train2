@@ -19,6 +19,11 @@ public class SolverBenchmarkWindow : EditorWindow
         WebGLBuildScript.ConfigureWebGLSettings();
     }
 
+    public static void ExportReportsOnlyBatch()
+    {
+        ExportReports();
+    }
+
     private static List<SolverBenchmarkRunner.BenchmarkRow> ExportReports()
     {
         LevelCatalog catalog = AssetDatabase.LoadAssetAtPath<LevelCatalog>("Assets/Scripts/LevelCatalog.asset");

@@ -32,8 +32,11 @@ public static class LiveSimulatorSnapshot
         PureGameplayState state = new PureGameplayState();
         Vector2Int headCell = grid.WorldToCell(train.transform.position);
         state.headCell = new PureGridCell(headCell.x, headCell.y);
-        state.direction = WorldDirectionToPure(train.CurrentDirection);
-        state.headIsOverpass = definition.IsBridge(state.headCell) &&
+        bool hasDir = train.CurrentDirection.sqrMagnitude >= 0.1f;
+        state.hasDirection = hasDir;
+        state.direction = hasDir ? WorldDirectionToPure(train.CurrentDirection) : PureGridDirection.North;
+        state.headIsOverpass = hasDir &&
+                               definition.IsBridge(state.headCell) &&
                                definition.IsOverpassDirection(state.headCell, state.direction);
         state.currentWaveIndex = MineralSpawner3D.Instance != null
             ? MineralSpawner3D.Instance.CurrentFixedWaveIndex
@@ -73,6 +76,22 @@ public static class LiveSimulatorSnapshot
                 runtimeStation.currentBoatLoad = sceneStation.boatQueue.ActiveBoatLoad;
             }
             state.stations[pair.Key] = runtimeStation;
+        }
+
+        foreach (KeyValuePair<PureGridCell, PureGateDefinition> pair in definition.Gates)
+            state.gates[pair.Key] = new PureGateRuntimeState(pair.Value);
+
+        List<RuntimeLevelGrid.GateRuntimeState> liveGates = grid.CaptureGateStates();
+        for (int i = 0; i < liveGates.Count; i++)
+        {
+            RuntimeLevelGrid.GateRuntimeState live = liveGates[i];
+            PureGridCell pCell = new PureGridCell(live.cell.x, live.cell.y);
+            if (state.gates.TryGetValue(pCell, out PureGateRuntimeState gs))
+            {
+                gs.currentDirection = WorldDirectionToPure(live.allowedDirection);
+                gs.passCount = live.passCount;
+                gs.isFlipped = live.isFlipped;
+            }
         }
 
         simulator = PureGameplaySimulator.CreateFromState(definition, state);

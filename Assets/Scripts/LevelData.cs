@@ -53,10 +53,27 @@ public class BoatQueueConfig
 public class BridgeConfig { public int x, z; public int rotationY; }
 
 [System.Serializable]
-public class GateConfig { public int x, z; public int rotationY; }
+public class GateConfig
+{
+    public int x, z;
+    public int rotationY;
+    public bool isReversible = false;
+    public int groupId = 0;
+    [Min(1)] public int flipsAfterPasses = 2;
+}
 
 [System.Serializable]
-public class TeleportConfig { public int entryX, entryZ; public int exitX, exitZ; }
+public class TeleportConfig
+{
+    public int entryX, entryZ;
+    public int exitX, exitZ;
+    public int pairColorIndex = 0;
+    public bool bidirectional = true;
+    [Tooltip("-1 auto-resolves exit direction; otherwise 0, 90, 180, or 270.")]
+    public int entryExitRotationY = -1;
+    [Tooltip("-1 auto-resolves exit direction; otherwise 0, 90, 180, or 270.")]
+    public int exitExitRotationY = -1;
+}
 
 [System.Serializable]
 public class ShovelExitConfig

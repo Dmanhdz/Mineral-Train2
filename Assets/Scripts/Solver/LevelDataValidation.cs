@@ -131,6 +131,58 @@ public static class LevelDataValidation
                 errors.Add($"CONFIG_DUPLICATE: Duplicate gate config at {g.x},{g.z}");
             if (!IsCardinalRotation(g.rotationY))
                 errors.Add($"ROTATION_INVALID: Gate rotation {g.rotationY} at {g.x},{g.z}");
+            if (g.isReversible && g.flipsAfterPasses < 1)
+                errors.Add($"GATE_FLIPS_INVALID: Reversible gate at {g.x},{g.z} must have flipsAfterPasses >= 1 (got {g.flipsAfterPasses})");
+        }
+
+        usedCoords.Clear();
+        var tunnelOpeningRots = new Dictionary<(int, int), int>();
+        foreach (var tp in data.teleports ?? new TeleportConfig[0])
+        {
+            if (tp == null)
+            {
+                errors.Add("TELEPORT_NULL: Teleport configuration cannot be null");
+                continue;
+            }
+
+            if (tp.entryX < 0 || tp.entryX >= width || tp.entryZ < 0 || tp.entryZ >= length)
+            {
+                errors.Add($"TELEPORT_OUT_OF_BOUNDS: Entry at {tp.entryX},{tp.entryZ}");
+                continue;
+            }
+            if (tp.exitX < 0 || tp.exitX >= width || tp.exitZ < 0 || tp.exitZ >= length)
+            {
+                errors.Add($"TELEPORT_OUT_OF_BOUNDS: Exit at {tp.exitX},{tp.exitZ}");
+                continue;
+            }
+            if (tp.entryX == tp.exitX && tp.entryZ == tp.exitZ)
+            {
+                errors.Add($"TELEPORT_SAME_CELL: Entry and exit cannot be the same cell {tp.entryX},{tp.entryZ}");
+                continue;
+            }
+
+            char entryCell = rows[tp.entryZ][tp.entryX];
+            if (entryCell != '0')
+                errors.Add($"TELEPORT_CELL_INVALID: Entry at {tp.entryX},{tp.entryZ} must be '0' track (got '{entryCell}')");
+
+            char exitCell = rows[tp.exitZ][tp.exitX];
+            if (exitCell != '0')
+                errors.Add($"TELEPORT_CELL_INVALID: Exit at {tp.exitX},{tp.exitZ} must be '0' track (got '{exitCell}')");
+
+            if (!usedCoords.Add((tp.entryX, tp.entryZ)))
+                errors.Add($"TELEPORT_DUPLICATE: Duplicate teleport endpoint at {tp.entryX},{tp.entryZ}");
+            else
+                tunnelOpeningRots[(tp.entryX, tp.entryZ)] = tp.entryExitRotationY;
+
+            if (!usedCoords.Add((tp.exitX, tp.exitZ)))
+                errors.Add($"TELEPORT_DUPLICATE: Duplicate teleport endpoint at {tp.exitX},{tp.exitZ}");
+            else
+                tunnelOpeningRots[(tp.exitX, tp.exitZ)] = tp.exitExitRotationY;
+
+            if (tp.entryExitRotationY != -1 && !IsCardinalRotation(tp.entryExitRotationY))
+                errors.Add($"TELEPORT_ROTATION_INVALID: entryExitRotationY {tp.entryExitRotationY} at {tp.entryX},{tp.entryZ}");
+            if (tp.exitExitRotationY != -1 && !IsCardinalRotation(tp.exitExitRotationY))
+                errors.Add($"TELEPORT_ROTATION_INVALID: exitExitRotationY {tp.exitExitRotationY} at {tp.exitX},{tp.exitZ}");
         }
 
 
@@ -168,6 +220,21 @@ public static class LevelDataValidation
                 if (x < width - 1 && LevelGridCellRules.IsTrack(rows[z][x + 1])) neighbors++;
                 if (z > 0 && LevelGridCellRules.IsTrack(rows[z - 1][x])) neighbors++;
                 if (z < length - 1 && LevelGridCellRules.IsTrack(rows[z + 1][x])) neighbors++;
+
+                if (tunnelOpeningRots.TryGetValue((x, z), out int openRotY))
+                {
+                    if (neighbors < 1)
+                        errors.Add($"DEAD_END: Tunnel at {x},{z} has no adjacent track cells");
+                    else if (openRotY >= 0 && IsCardinalRotation(openRotY))
+                    {
+                        Vector2Int delta = LevelGridDirectionRules.RotationToCellDelta(openRotY);
+                        int ox = x + delta.x, oz = z + delta.y;
+                        if (ox < 0 || ox >= width || oz < 0 || oz >= length || !LevelGridCellRules.IsTrack(rows[oz][ox]))
+                            errors.Add($"TELEPORT_OPENING_BLOCKED: Tunnel at {x},{z} opens toward blocked cell {ox},{oz}");
+                    }
+                    continue;
+                }
+
                 if (neighbors < 2)
                     errors.Add($"DEAD_END: Track at {x},{z} has only {neighbors} track neighbor(s)");
             }
@@ -267,7 +334,7 @@ public static class LevelDataValidation
 
         if (count8 == 1 && errors.Count == 0)
         {
-            RunGateSimulation(startX, startZ, data.trainStartYRotation, rows, width, length, bridges, gates, errors);
+            RunGateSimulation(startX, startZ, data.trainStartYRotation, rows, width, length, bridges, gates, data.teleports ?? new TeleportConfig[0], errors);
         }
 
         return errors;
@@ -276,13 +343,21 @@ public static class LevelDataValidation
     private static void RunGateSimulation(
         int startX, int startZ, float trainStartRot,
         string[] rows, int width, int length,
-        BridgeConfig[] bridges, GateConfig[] gates,
+        BridgeConfig[] bridges, GateConfig[] gates, TeleportConfig[] teleports,
         List<string> errors)
     {
         var bridgeMap = new Dictionary<(int, int), BridgeConfig>();
         foreach (var br in bridges) bridgeMap[(br.x, br.z)] = br;
         var gateMap = new Dictionary<(int, int), GateConfig>();
         foreach (var g in gates) gateMap[(g.x, g.z)] = g;
+        var tunnelMap = new Dictionary<(int, int), (int destX, int destZ, int openRot, int destOpenRot)>();
+        foreach (var tp in teleports)
+        {
+            if (tp == null) continue;
+            tunnelMap[(tp.entryX, tp.entryZ)] = (tp.exitX, tp.exitZ, tp.entryExitRotationY, tp.exitExitRotationY);
+            if (tp.bidirectional)
+                tunnelMap[(tp.exitX, tp.exitZ)] = (tp.entryX, tp.entryZ, tp.exitExitRotationY, tp.entryExitRotationY);
+        }
 
         var validAdj = new List<(int dx, int dz)>();
         foreach (var (dx, dz) in CardinalDirs)
@@ -318,6 +393,28 @@ public static class LevelDataValidation
             visitedCells.Add((curr.x, curr.z));
 
             char cType = rows[curr.z][curr.x];
+            if (tunnelMap.TryGetValue((curr.x, curr.z), out var tLink))
+            {
+                visitedCells.Add((tLink.destX, tLink.destZ));
+                bool warpedAny = false;
+                foreach (var (dx, dz) in CardinalDirs)
+                {
+                    if (tLink.destOpenRot >= 0)
+                    {
+                        Vector2Int od = LevelGridDirectionRules.RotationToCellDelta(tLink.destOpenRot);
+                        if (dx != od.x || dz != od.y) continue;
+                    }
+                    int nx = tLink.destX + dx, nz = tLink.destZ + dz;
+                    if (nx < 0 || nx >= width || nz < 0 || nz >= length) continue;
+                    if (!LevelGridCellRules.IsTrack(rows[nz][nx])) continue;
+                    var nextState = new SimState(nx, nz, dx, dz);
+                    if (visitedStates.Add(nextState))
+                        simQ.Enqueue(nextState);
+                    warpedAny = true;
+                }
+                if (warpedAny) continue;
+            }
+
             var allowedDirs = new List<(int dx, int dz)>();
 
             if (cType == '3')
@@ -348,6 +445,7 @@ public static class LevelDataValidation
             }
 
             int nextMovesFound = 0;
+            bool blockedByReversibleGate = false;
             foreach (var (dx, dz) in allowedDirs)
             {
                 int nx = curr.x + dx, nz = curr.z + dz;
@@ -355,12 +453,22 @@ public static class LevelDataValidation
                 char nType = rows[nz][nx];
                 if (!LevelGridCellRules.IsTrack(nType)) continue;
 
-                                if (nType == '5' && gateMap.TryGetValue((nx, nz), out var gConfig))
+                if (nType == '5' && gateMap.TryGetValue((nx, nz), out var gConfig))
                 {
                     Vector2Int gateDirection =
                         LevelGridDirectionRules.RotationToCellDelta(gConfig.rotationY);
                     float dot = (dx * gateDirection.x) + (dz * gateDirection.y);
-                    if (dot <= 0.5f) continue;
+                    if (dot <= 0.5f)
+                    {
+                        if (gConfig.isReversible) blockedByReversibleGate = true;
+                        continue;
+                    }
+                }
+
+                if (tunnelMap.TryGetValue((nx, nz), out var nextTunnel) && nextTunnel.openRot >= 0)
+                {
+                    Vector2Int openDir = LevelGridDirectionRules.RotationToCellDelta(nextTunnel.openRot);
+                    if (dx != -openDir.x || dz != -openDir.y) continue;
                 }
 
                 var nextState = new SimState(nx, nz, dx, dz);
@@ -371,7 +479,7 @@ public static class LevelDataValidation
                 nextMovesFound++;
             }
 
-            if (nextMovesFound == 0 && cType != '4')
+            if (nextMovesFound == 0 && cType != '4' && !blockedByReversibleGate)
             {
                 errors.Add($"GATE_SOFT_LOCK: Train gets soft-locked at {curr.x},{curr.z} with gate state []");
             }

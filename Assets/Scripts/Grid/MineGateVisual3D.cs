@@ -17,8 +17,18 @@ public class MineGateVisual3D : MonoBehaviour
 
     private MaterialPropertyBlock _mpb;
     private float _passFlashTimer;
+    private bool _isReversible;
+    private bool _builtReversibleStructure;
+    private int _passCount;
+    private int _flipsAfterPasses = 2;
+    private Renderer[] _passPipRenderers;
+    private bool _hasTargetRotation;
+    private Quaternion _targetRotation;
+    private float _flipDelayTimer;
+    private float _flipBounceTimer;
 
     private const float PassFlashDuration = 0.45f;
+    private const float FlipBounceDuration = 0.28f;
 
     public Transform BarrierRoot => barrierRoot;
     public Transform ArrowRoot => arrowRoot;
@@ -52,11 +62,12 @@ public class MineGateVisual3D : MonoBehaviour
         Transform arrowVisual = arrowRoot.Find("GateArrowVisual");
 
         if (!forceRebuild &&
+            _builtReversibleStructure == _isReversible &&
             archVisual != null && archVisual.childCount > 0 &&
             arrowVisual != null && arrowVisual.childCount > 0 &&
             HasValidVisualAssets(archVisual) &&
             HasValidVisualAssets(arrowVisual) &&
-            waveChevronRenderers != null && waveChevronRenderers.Length == 2 &&
+            waveChevronRenderers != null && waveChevronRenderers.Length > 0 &&
             waveChevronRenderers[0] != null)
         {
             return;
@@ -79,8 +90,22 @@ public class MineGateVisual3D : MonoBehaviour
                 DestroyObjectSafe(child.gameObject);
         }
 
-        BuildMinimalGateBarrier(archVisual);
-        BuildRoadChevrons(arrowVisual);
+        leftArmPivot = null;
+        rightArmPivot = null;
+        if (_isReversible)
+        {
+            BuildReversibleArchBarrier(archVisual);
+            BuildReversibleTopArrow(arrowVisual);
+            _builtReversibleStructure = true;
+        }
+        else
+        {
+            BuildMinimalGateBarrier(archVisual);
+            BuildRoadChevrons(arrowVisual);
+            _builtReversibleStructure = false;
+        }
+        EnsurePassPips();
+        UpdatePassPips();
     }
 
     private static bool HasValidVisualAssets(Transform root)
@@ -112,10 +137,110 @@ public class MineGateVisual3D : MonoBehaviour
         _passFlashTimer = PassFlashDuration;
     }
 
+    public void SetReversibleState(bool isReversible, int passCount, int flipsAfterPasses, bool isFlipped, bool animateFlip)
+    {
+        bool modeChanged = _isReversible != isReversible;
+        _isReversible = isReversible;
+        _passCount = passCount;
+        _flipsAfterPasses = Mathf.Max(1, flipsAfterPasses);
+        if (modeChanged || (_isReversible && !_builtReversibleStructure))
+            EnsureStructure(forceRebuild: true);
+        EnsurePassPips();
+        UpdatePassPips();
+    }
+
+    public void AnimateTargetRotation(Quaternion targetRotation, float delaySeconds = 0f)
+    {
+        _targetRotation = targetRotation;
+        _hasTargetRotation = true;
+        _flipDelayTimer = Mathf.Max(0f, delaySeconds);
+        _flipBounceTimer = 0f;
+    }
+
+    private void EnsurePassPips()
+    {
+        if (barrierRoot == null) return;
+        Transform pipGroup = barrierRoot.Find("ReversiblePassPips");
+        if (!_isReversible)
+        {
+            if (pipGroup != null) DestroyObjectSafe(pipGroup.gameObject);
+            _passPipRenderers = null;
+            return;
+        }
+
+        if (pipGroup != null && _passPipRenderers != null && _passPipRenderers.Length == _flipsAfterPasses)
+            return;
+
+        if (pipGroup == null)
+            pipGroup = CreateGroup(barrierRoot, "ReversiblePassPips");
+        else
+            ClearChildren(pipGroup);
+
+        _passPipRenderers = new Renderer[_flipsAfterPasses];
+        Material pipMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.StoneDark, 0f, 0.35f, Color.black);
+        float totalSpan = (_flipsAfterPasses - 1) * 0.08f;
+        for (int i = 0; i < _flipsAfterPasses; i++)
+        {
+            float zOff = -totalSpan * 0.5f + i * 0.08f;
+            _passPipRenderers[i] = CreateMeshPart(
+                pipGroup,
+                $"PassPip_{i}",
+                DockVisualMeshLibrary.GetRoundedBeveledBox(0.055f, 0.032f, 0.055f, 0.015f, 0.005f),
+                new Vector3(0.43f, 0.32f, zOff),
+                Quaternion.identity,
+                pipMat);
+        }
+    }
+
+    private void UpdatePassPips()
+    {
+        if (_passPipRenderers == null) return;
+        if (_mpb == null) _mpb = new MaterialPropertyBlock();
+        for (int i = 0; i < _passPipRenderers.Length; i++)
+        {
+            Renderer r = _passPipRenderers[i];
+            if (r == null) continue;
+            bool lit = i < _passCount;
+            Color baseCol = lit ? TrackStructurePalette.OneWayGoldBase : TrackStructurePalette.StoneDark;
+            Color emCol = lit ? TrackStructurePalette.OneWayGoldEmission * 1.4f : Color.black;
+            TrackStructurePalette.ApplyEmission(r, baseCol, emCol, _mpb);
+        }
+    }
+
     private void Update()
     {
         if (!Application.isPlaying)
             return;
+
+        if (_hasTargetRotation)
+        {
+            if (_flipDelayTimer > 0f)
+            {
+                _flipDelayTimer = Mathf.Max(0f, _flipDelayTimer - Time.deltaTime);
+            }
+            else
+            {
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, _targetRotation, 720f * Time.deltaTime);
+                if (Quaternion.Angle(transform.rotation, _targetRotation) < 0.25f)
+                {
+                    transform.rotation = _targetRotation;
+                    _hasTargetRotation = false;
+                    _flipBounceTimer = FlipBounceDuration;
+                }
+            }
+        }
+
+        if (_flipBounceTimer > 0f)
+        {
+            _flipBounceTimer = Mathf.Max(0f, _flipBounceTimer - Time.deltaTime);
+            float bounce = 1f + 0.10f * Mathf.Sin((_flipBounceTimer / FlipBounceDuration) * Mathf.PI);
+            if (arrowRoot != null)
+                arrowRoot.localScale = new Vector3(bounce, bounce, bounce);
+        }
+        else if (arrowRoot != null && arrowRoot.localScale != Vector3.one)
+        {
+            arrowRoot.localScale = Vector3.one;
+        }
 
         if (_passFlashTimer > 0f)
             _passFlashTimer = Mathf.Max(0f, _passFlashTimer - Time.deltaTime);
@@ -126,15 +251,19 @@ public class MineGateVisual3D : MonoBehaviour
         {
             if (_mpb == null) _mpb = new MaterialPropertyBlock();
             float phase = Time.time * 2.8f;
+            Color chevronBase = _isReversible ? TrackStructurePalette.RevGateArrowVermilion : TrackStructurePalette.GateMintBase;
+            Color chevronEm = _isReversible ? TrackStructurePalette.RevGateArrowEmission : TrackStructurePalette.GateMintEmission;
             for (int i = 0; i < waveChevronRenderers.Length; i++)
             {
                 Renderer r = waveChevronRenderers[i];
                 if (r == null) continue;
 
                 float wave = 0.5f + 0.5f * Mathf.Sin(phase - i * 1.25f);
-                float intensity = Mathf.Lerp(0.75f, 1.30f, wave) + passBoost * 1.10f;
-                Color baseCol = Color.Lerp(TrackStructurePalette.GateMintBase, Color.white, passBoost * 0.22f);
-                Color emCol = TrackStructurePalette.GateMintEmission * intensity;
+                float intensity = _isReversible
+                    ? (Mathf.Lerp(0.45f, 0.95f, wave) + passBoost * 0.90f)
+                    : (Mathf.Lerp(0.75f, 1.30f, wave) + passBoost * 1.10f);
+                Color baseCol = Color.Lerp(chevronBase, Color.white, passBoost * 0.22f);
+                Color emCol = chevronEm * intensity;
                 TrackStructurePalette.ApplyEmission(r, baseCol, emCol, _mpb);
             }
         }
@@ -265,6 +394,73 @@ public class MineGateVisual3D : MonoBehaviour
             new Vector3(0f, 0.009f, 0.15f), Quaternion.identity, woodDarkMat);
         waveChevronRenderers[1] = CreateMeshPart(parent, "Chevron_Front", chevronMesh,
             new Vector3(0f, 0.015f, 0.15f), Quaternion.identity, mintMat);
+    }
+
+    private void BuildReversibleArchBarrier(Transform parent)
+    {
+        Material roadShadeMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RoadSandShade, 0f, 0.12f);
+        Material archOrangeMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RevGateOrangeArch, 0.06f, 0.42f);
+        Material footDarkMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RevGateOrangeDark, 0.06f, 0.34f);
+
+        AddBox(parent, "ThresholdPad", new Vector3(0f, 0.001f, 0f), Quaternion.identity,
+            new Vector3(0.86f, 0.010f, 0.68f), 0.06f, 0.003f, roadShadeMat);
+
+        AddBox(parent, "ArchFoot_L", new Vector3(-0.39f, 0.04f, 0f), Quaternion.identity,
+            new Vector3(0.20f, 0.08f, 0.30f), 0.03f, 0.01f, footDarkMat);
+        AddBox(parent, "ArchFoot_R", new Vector3(0.39f, 0.04f, 0f), Quaternion.identity,
+            new Vector3(0.20f, 0.08f, 0.30f), 0.03f, 0.01f, footDarkMat);
+
+        Mesh archMesh = TrackStructureMeshLibrary.GetArchPortalMesh(0.94f, 0.76f, 0.24f, 0.66f, 0.66f, 12);
+        CreateMeshPart(parent, "OrangeArchPortal", archMesh, Vector3.zero, Quaternion.identity, archOrangeMat);
+    }
+
+    private void BuildReversibleTopArrow(Transform parent)
+    {
+        Material bezelMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RevGateOrangeDark, 0.05f, 0.38f);
+        Material discFaceMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RevGateDiscFace, 0.02f, 0.45f);
+        Material outlineMat = TrackStructurePalette.GetMaterial(TrackStructurePalette.RevGateArrowOutline, 0.04f, 0.30f);
+        Material arrowMat = TrackStructurePalette.GetMaterial(
+            TrackStructurePalette.RevGateArrowVermilion,
+            0.04f,
+            0.44f,
+            TrackStructurePalette.RevGateArrowEmission * 0.65f);
+        Material groundChevronMat = TrackStructurePalette.GetMaterial(
+            TrackStructurePalette.RevGateOrangeArch,
+            0.04f,
+            0.42f,
+            TrackStructurePalette.RevGateArrowEmission * 0.55f);
+
+        Mesh bezelMesh = TrackStructureMeshLibrary.GetCylinderDiscMesh(0.34f, 0.09f, 24);
+        CreateMeshPart(parent, "TopDiscBezel", bezelMesh, new Vector3(0f, 0.79f, 0f), Quaternion.identity, bezelMat);
+
+        Mesh discMesh = TrackStructureMeshLibrary.GetCylinderDiscMesh(0.285f, 0.105f, 24);
+        CreateMeshPart(parent, "TopYellowDisc", discMesh, new Vector3(0f, 0.80f, 0f), Quaternion.identity, discFaceMat);
+
+        Mesh arrowShadowMesh = TrackStructureMeshLibrary.GetSolid3DArrowMesh(0.18f, 0.23f, 0.42f, 0.24f, 0.03f);
+        CreateMeshPart(parent, "TopArrowShadow", arrowShadowMesh, new Vector3(0f, 0.860f, 0.005f), Quaternion.identity, outlineMat);
+
+        Mesh arrowMesh = TrackStructureMeshLibrary.GetSolid3DArrowMesh(0.15f, 0.21f, 0.37f, 0.21f, 0.065f);
+        Renderer topArrowRenderer = CreateMeshPart(
+            parent,
+            "TopArrow3D",
+            arrowMesh,
+            new Vector3(0f, 0.885f, 0.01f),
+            Quaternion.identity,
+            arrowMat);
+
+        Mesh roadChevronBorder = TrackStructureMeshLibrary.GetBeveledChevronMesh(0.42f, 0.22f, 0.010f, 0.105f);
+        CreateMeshPart(parent, "RoadChevronShadow", roadChevronBorder, new Vector3(0f, 0.012f, 0.04f), Quaternion.identity, outlineMat);
+
+        Mesh roadChevron = TrackStructureMeshLibrary.GetBeveledChevronMesh(0.36f, 0.18f, 0.018f, 0.088f);
+        Renderer roadChevronRenderer = CreateMeshPart(
+            parent,
+            "RoadChevron",
+            roadChevron,
+            new Vector3(0f, 0.018f, 0.04f),
+            Quaternion.identity,
+            groundChevronMat);
+
+        waveChevronRenderers = new Renderer[] { topArrowRenderer, roadChevronRenderer };
     }
 
     private static Transform CreateGroup(Transform parent, string name)

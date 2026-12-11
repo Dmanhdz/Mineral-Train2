@@ -299,6 +299,19 @@ private void ConfigureCanvas()
         SceneLoadingScreen.LoadScene(sceneName, param, null);
     }
 
+    public void RefreshUnlockedLevels()
+    {
+        BuildMap();
+    }
+
+    public int GetMaxReadyLevelNumber()
+    {
+        List<LevelData> readyLevels = GetReadyLevels(catalog);
+        return readyLevels != null && readyLevels.Count > 0
+            ? readyLevels[readyLevels.Count - 1].levelNumber
+            : 15;
+    }
+
     private void BuildMap()
 
 	{

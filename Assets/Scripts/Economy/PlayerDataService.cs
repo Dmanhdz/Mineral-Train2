@@ -52,6 +52,17 @@ public static class PlayerDataService
     private const string DailyDayIndexKey = "PlayerData_DailyDayIndex";
     private const string LastDailyClaimDateKey = "PlayerData_LastDailyClaimDate";
     private const string PlayerIdKey = "PlayerData_PlayerId";
+    public const string DemoModeKey = "PlayerData_DemoMode";
+
+    public static bool IsDemoMode
+    {
+        get => PlayerPrefs.GetInt(DemoModeKey, 0) != 0;
+        set
+        {
+            PlayerPrefs.SetInt(DemoModeKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
 
     public static Func<DateTime> UtcNowProvider = () => DateTime.UtcNow;
     public static Func<DateTime> LocalNowProvider = () => DateTime.Now;
@@ -491,6 +502,30 @@ public static class PlayerDataService
         AddCoins(EconomyConfig.DevRefillCoinAmount);
         foreach (BoostKind kind in Enum.GetValues(typeof(BoostKind)))
             AddBoost(kind, EconomyConfig.DevRefillBoostAmount);
+        UnlockAllLevels(15);
+        IsDemoMode = true;
+        ResetObstacleIntroPopups();
+    }
+
+    public static void UnlockAllLevels(int maxLevel = 15)
+    {
+        EnsureInitialized();
+        int target = Mathf.Max(1, maxLevel);
+        int current = PlayerPrefs.GetInt("HighestUnlockedLevel", 1);
+        if (target > current)
+        {
+            PlayerPrefs.SetInt("HighestUnlockedLevel", target);
+            PlayerPrefs.Save();
+        }
+    }
+
+    public static void ResetObstacleIntroPopups()
+    {
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.BridgeIntroDoneKey);
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.GateIntroDoneKey);
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.TunnelIntroDoneKey);
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.ReversibleGateIntroDoneKey);
+        PlayerPrefs.Save();
     }
 
     public static void ResetAll()
@@ -515,6 +550,9 @@ public static class PlayerDataService
         PlayerPrefs.DeleteKey(GameplayTutorialUI.Level1SwipeDoneKey);
         PlayerPrefs.DeleteKey(GameplayTutorialUI.BridgeIntroDoneKey);
         PlayerPrefs.DeleteKey(GameplayTutorialUI.GateIntroDoneKey);
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.TunnelIntroDoneKey);
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.ReversibleGateIntroDoneKey);
+        PlayerPrefs.DeleteKey(DemoModeKey);
         ClearLevelInProgress();
         EnsureInitialized();
 

@@ -14,6 +14,8 @@ public class Level14VisualQAPlayModeTests
     [UnityTearDown]
     public IEnumerator TearDown()
     {
+        GameplayTutorialUI.SuppressTutorialInTests = false;
+        GameplayTutorialUI.DismissObstacleIntro();
         LevelStartCardUI.Hide();
         SettingsPopupUI.Hide();
         VictoryPopupUI.Hide();
@@ -24,6 +26,7 @@ public class Level14VisualQAPlayModeTests
     [UnityTest]
     public IEnumerator CertifiedTurnsStayAlignedAndCaptureGameView()
     {
+        GameplayTutorialUI.SuppressTutorialInTests = true;
         SceneManager.LoadScene("Gameplay");
         yield return null;
         yield return null;
@@ -64,6 +67,7 @@ public class Level14VisualQAPlayModeTests
         while (SceneLoadingScreen.IsActive)
             yield return null;
         LevelStartCardUI.Hide();
+        GameplayTutorialUI.DismissObstacleIntro();
         yield return null;
 
         train.speed = 30f;

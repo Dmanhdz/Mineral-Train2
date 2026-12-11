@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// In-game "AI LAB" overlay for Thesis defense & WebGL demo:
-/// switches A* / BFS / DFS, visualizes optimal 3D grid trajectories,
+/// switches A* / BFS / DFS, visualizes solver-generated 3D grid trajectories,
 /// runs autonomous AI Auto-Play, generates live procedural mazes, and displays live grid state.
 /// </summary>
 public sealed class GridAlgorithmHudUI : MonoBehaviour
@@ -351,6 +351,17 @@ public sealed class GridAlgorithmHudUI : MonoBehaviour
         bool onBridge = grid.IsBridge(train.transform.position) &&
                         grid.IsOverpassDirection(train.transform.position, train.CurrentDirection);
         List<Vector3> dirs = grid.GetValidDirections(train.transform.position);
+        if (dirs.Count > 1)
+        {
+            var nonBlocked = new List<Vector3>(dirs.Count);
+            for (int i = 0; i < dirs.Count; i++)
+            {
+                if (!grid.LeadsToBlockedCorridorDeadEnd(train.transform.position, dirs[i]))
+                    nonBlocked.Add(dirs[i]);
+            }
+            if (nonBlocked.Count > 0)
+                dirs = nonBlocked;
+        }
         var dirLabels = new List<string>(dirs.Count);
         for (int i = 0; i < dirs.Count; i++)
             dirLabels.Add(LiveSimulatorSnapshot.WorldDirectionToPure(dirs[i]).ToString());

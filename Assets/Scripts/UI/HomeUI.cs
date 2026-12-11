@@ -494,6 +494,13 @@ public class HomeUI : MonoBehaviour
         return Mathf.Clamp(highest, 1, Mathf.Max(1, maxReady));
     }
 
+    public void RefreshProgressDisplay()
+    {
+        currentPlayLevel = ResolveTargetLevel();
+        if (playText != null)
+            playText.text = LocalizationService.Format("common.level_n", currentPlayLevel);
+    }
+
     private void OnPlayClicked()
     {
         if (SceneLoadingScreen.IsActive) return;

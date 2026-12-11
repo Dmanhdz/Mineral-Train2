@@ -20,7 +20,7 @@ public sealed class SettingsPopupUI : MonoBehaviour
     private const float PanelWidth = 840f;
     private const float BodyTopInset = 174f;
     private const float BodyBottomInset = 42f;
-    private const float DevHoldDuration = 3.0f;
+    private const float DevHoldDuration = 2.0f;
 
     private RectTransform settingsPanel;
 
@@ -162,7 +162,13 @@ public sealed class SettingsPopupUI : MonoBehaviour
         {
             headerHoldTriggered = true;
             isHoldingHeader = false;
+            LevelSelectMapUI mapUi = FindFirstObjectByType<LevelSelectMapUI>();
+            int maxLevel = mapUi != null ? mapUi.GetMaxReadyLevelNumber() : 15;
             PlayerDataService.DevRefill();
+            PlayerDataService.UnlockAllLevels(maxLevel);
+            if (mapUi != null) mapUi.RefreshUnlockedLevels();
+            HomeUI homeUi = FindFirstObjectByType<HomeUI>();
+            if (homeUi != null) homeUi.RefreshProgressDisplay();
             UIToast.Show(LocalizationService.Get("settings.dev_refill"), theme);
         }
     }
@@ -318,6 +324,7 @@ public sealed class SettingsPopupUI : MonoBehaviour
         HeaderHoldListener holdListener = headerObject.AddComponent<HeaderHoldListener>();
         holdListener.onHoldChanged = OnHeaderHoldChanged;
         titleText = CreateFixedText("Title", headerObject.transform, LocalizationService.Get("settings.title"), 46, DarkBrown, Vector2.zero, new Vector2(620f, 100f), true);
+        titleText.raycastTarget = false;
 
         Button closeButton = CreateSpriteButton(
             "CloseButton",

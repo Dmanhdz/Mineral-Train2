@@ -183,6 +183,46 @@ public class BridgeAndGateVisualEditModeTests
     }
 
     [Test]
+    public void MineGateVisual3D_ReversibleMode_BuildsOrangeArchAnd3DTopArrow()
+    {
+        GameObject gateObj = new GameObject("MockReversibleGate");
+        _cleanup.Add(gateObj);
+        gateObj.AddComponent<RailTag>();
+        BoxCollider trigger = gateObj.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        gateObj.AddComponent<MineGate>();
+
+        MineGateVisual3D visual = gateObj.AddComponent<MineGateVisual3D>();
+        visual.SetReversibleState(true, 0, 1, false, false);
+        visual.EnsureStructure();
+
+        Transform arch = gateObj.transform.Find("Barrier/GateArchVisual/OrangeArchPortal");
+        Transform disc = gateObj.transform.Find("Arrow/GateArrowVisual/TopYellowDisc");
+        Transform arrow3d = gateObj.transform.Find("Arrow/GateArrowVisual/TopArrow3D");
+        Assert.IsNotNull(arch, "Reversible gate should build OrangeArchPortal.");
+        Assert.IsNotNull(disc, "Reversible gate should build TopYellowDisc.");
+        Assert.IsNotNull(arrow3d, "Reversible gate should build TopArrow3D.");
+        Assert.AreEqual(0, gateObj.transform.Find("Barrier").GetComponentsInChildren<Collider>(true).Length);
+        Assert.AreEqual(0, gateObj.transform.Find("Arrow").GetComponentsInChildren<Collider>(true).Length);
+    }
+
+    [Test]
+    public void TunnelPortalObstacleVisual3D_BuildsColliderFreeCurvedPipeAndLip()
+    {
+        GameObject tunnelObj = new GameObject("MockCurvedTunnel");
+        _cleanup.Add(tunnelObj);
+        TunnelPortalObstacleVisual3D visual = tunnelObj.AddComponent<TunnelPortalObstacleVisual3D>();
+        visual.Configure(1, 90);
+
+        Transform pivot = tunnelObj.transform.Find("TunnelPivot");
+        Assert.IsNotNull(pivot);
+        Assert.IsNotNull(pivot.Find("PipeBody"), "Curved tunnel should have PipeBody.");
+        Assert.IsNotNull(pivot.Find("MouthCollar"), "Curved tunnel should have MouthCollar.");
+        Assert.IsNotNull(pivot.Find("DarkBore"), "Curved tunnel should have DarkBore.");
+        Assert.AreEqual(0, tunnelObj.GetComponentsInChildren<Collider>(true).Length, "Tunnel visual must have zero colliders.");
+    }
+
+    [Test]
     public void StoppedJunctionTurn_With8WagonsAndPickups_StaysCoupledAndRecoversFullSpeed()
     {
         var data = ScriptableObject.CreateInstance<LevelData>();

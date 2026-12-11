@@ -211,6 +211,7 @@ public class PlayerDataServiceTests
         LevelData level1 = catalog.GetLevel(1);
         LevelData level5 = catalog.GetLevel(5);
         LevelData level6 = catalog.GetLevel(6);
+        LevelData level10 = catalog.GetLevel(10);
         LevelData level14 = catalog.GetLevel(14);
         LevelData level15 = catalog.GetLevel(15);
 
@@ -223,18 +224,48 @@ public class PlayerDataServiceTests
         Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level5, out _));
         Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level6, out _));
 
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level10, out GameplayTutorialUI.ObstacleKind kind10));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Tunnel, kind10);
+
+        PlayerPrefs.SetInt(GameplayTutorialUI.TunnelIntroDoneKey, 1);
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level10, out _));
+
         Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level14, out GameplayTutorialUI.ObstacleKind kind14));
-        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, kind14);
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.ReversibleGate, kind14);
+
+        PlayerPrefs.SetInt(GameplayTutorialUI.ReversibleGateIntroDoneKey, 1);
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level14, out _));
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level15, out GameplayTutorialUI.ObstacleKind kind15));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, kind15);
 
         PlayerPrefs.SetInt(GameplayTutorialUI.GateIntroDoneKey, 1);
-        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level14, out _));
         Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(level15, out _));
+        PlayerPrefs.DeleteKey(GameplayTutorialUI.GateIntroDoneKey);
 
-        PlayerDataService.ResetAll();
-        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level5, out kind5));
-        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Bridge, kind5);
-        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level14, out kind14));
-        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, kind14);
+        LevelData standardGateLevel = ScriptableObject.CreateInstance<LevelData>();
+        try
+        {
+            standardGateLevel.gates = new[] { new GateConfig { x = 1, z = 1, rotationY = 0, isReversible = false } };
+            Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(standardGateLevel, out GameplayTutorialUI.ObstacleKind kindGate));
+            Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, kindGate);
+
+            PlayerPrefs.SetInt(GameplayTutorialUI.GateIntroDoneKey, 1);
+            Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(standardGateLevel, out _));
+
+            PlayerDataService.ResetAll();
+            Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level5, out kind5));
+            Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Bridge, kind5);
+            Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level10, out kind10));
+            Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Tunnel, kind10);
+            Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(level14, out kind14));
+            Assert.AreEqual(GameplayTutorialUI.ObstacleKind.ReversibleGate, kind14);
+            Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(standardGateLevel, out kindGate));
+            Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, kindGate);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(standardGateLevel);
+        }
 
         int prevLang = LocalizationService.CurrentLanguage;
         try
@@ -247,8 +278,14 @@ public class PlayerDataServiceTests
                 "tutorial.bridge_body",
                 "tutorial.gate_title",
                 "tutorial.gate_body",
+                "tutorial.tunnel_title",
+                "tutorial.tunnel_body",
+                "tutorial.reversible_gate_title",
+                "tutorial.reversible_gate_body",
                 "levelstart.hint_bridge",
-                "levelstart.hint_gate"
+                "levelstart.hint_gate",
+                "levelstart.hint_tunnel",
+                "levelstart.hint_reversible_gate"
             };
 
             for (int lang = 0; lang < LocalizationService.LanguageCount; lang++)
@@ -266,5 +303,77 @@ public class PlayerDataServiceTests
         {
             LocalizationService.SetLanguage(prevLang);
         }
+    }
+
+    [Test]
+    public void DevRefill_UnlocksAllLevels_AndResetObstaclePopupsClearsIntroKeys()
+    {
+        PlayerDataService.ResetAll();
+        Assert.AreEqual(1, PlayerPrefs.GetInt("HighestUnlockedLevel", 1));
+
+        PlayerDataService.DevRefill();
+        Assert.GreaterOrEqual(PlayerPrefs.GetInt("HighestUnlockedLevel", 1), 15);
+
+        PlayerPrefs.SetInt(GameplayTutorialUI.BridgeIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.GateIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.TunnelIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.ReversibleGateIntroDoneKey, 1);
+        PlayerDataService.ResetObstacleIntroPopups();
+
+        Assert.AreEqual(0, PlayerPrefs.GetInt(GameplayTutorialUI.BridgeIntroDoneKey, 0));
+        Assert.AreEqual(0, PlayerPrefs.GetInt(GameplayTutorialUI.GateIntroDoneKey, 0));
+        Assert.AreEqual(0, PlayerPrefs.GetInt(GameplayTutorialUI.TunnelIntroDoneKey, 0));
+        Assert.AreEqual(0, PlayerPrefs.GetInt(GameplayTutorialUI.ReversibleGateIntroDoneKey, 0));
+    }
+
+    [Test]
+    public void DemoMode_AlwaysShowsObstaclePopups_OnSignatureLevels_AndResetsOnResetAll()
+    {
+        PlayerDataService.ResetAll();
+        Assert.IsFalse(PlayerDataService.IsDemoMode);
+
+        PlayerPrefs.SetInt(GameplayTutorialUI.BridgeIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.GateIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.TunnelIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.ReversibleGateIntroDoneKey, 1);
+
+        LevelData l5 = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_05.asset");
+        LevelData l10 = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_10.asset");
+        LevelData l11 = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_11.asset");
+        LevelData l14 = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_14.asset");
+        LevelData l15 = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_15.asset");
+
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(l5, out _));
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(l10, out _));
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(l11, out _));
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(l14, out _));
+        Assert.IsFalse(GameplayTutorialUI.ShouldShowObstacleIntro(l15, out _));
+
+        PlayerDataService.DevRefill();
+        Assert.IsTrue(PlayerDataService.IsDemoMode);
+
+        // Even if the *Done keys are already marked 1, Demo Mode still shows the signature popup
+        PlayerPrefs.SetInt(GameplayTutorialUI.BridgeIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.GateIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.TunnelIntroDoneKey, 1);
+        PlayerPrefs.SetInt(GameplayTutorialUI.ReversibleGateIntroDoneKey, 1);
+
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(l5, out GameplayTutorialUI.ObstacleKind k5));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Bridge, k5);
+
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(l10, out GameplayTutorialUI.ObstacleKind k10));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Tunnel, k10);
+
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(l11, out GameplayTutorialUI.ObstacleKind k11));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.Tunnel, k11);
+
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(l14, out GameplayTutorialUI.ObstacleKind k14));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.ReversibleGate, k14);
+
+        Assert.IsTrue(GameplayTutorialUI.ShouldShowObstacleIntro(l15, out GameplayTutorialUI.ObstacleKind k15));
+        Assert.AreEqual(GameplayTutorialUI.ObstacleKind.OneWayGate, k15);
+
+        PlayerDataService.ResetAll();
+        Assert.IsFalse(PlayerDataService.IsDemoMode);
     }
 }

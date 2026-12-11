@@ -128,3 +128,20 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local agent / QA / recovery / thesis draft files
+/.agents/
+/Assets/Preview_*.png
+/Assets/Preview_*.png.meta
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/plan.md
+/test_results*.xml
+/Docs/Thesis_Draft/
+/Docs/Thesis_Benchmark_Summary_*.md
+/Docs/Thesis_Demo_Evidence_*.md
+/Docs/Thesis_Presentation_Notes.md
+/Docs/Thesis_Chapter_Outline.md
+/Docs/Thesis_Test_Matrix.md
+/Docs/Thesis_Solver_Benchmark_Runs/
+/Docs/Thesis_Test_Results/

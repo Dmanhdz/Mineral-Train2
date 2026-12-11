@@ -22,6 +22,11 @@ public sealed class TrainGridNavigator
         return grid != null ? grid.GetValidDirections(worldPosition) : new List<Vector3>();
     }
 
+    public bool LeadsToBlockedCorridorDeadEnd(Vector3 worldPosition, Vector3 direction)
+    {
+        return grid != null && grid.LeadsToBlockedCorridorDeadEnd(worldPosition, direction);
+    }
+
     public Vector3 CalculateNextTarget(
         Vector3 currentPosition,
         Vector3 direction,
@@ -48,9 +53,9 @@ public sealed class TrainGridNavigator
         return grid != null ? grid.GetStation(worldPosition) : null;
     }
 
-    public void NotifyTrainEntered(Vector3 worldPosition)
+    public void NotifyTrainEntered(Vector3 worldPosition, float visualFlipDelay = 0f)
     {
-        grid?.NotifyTrainEntered(worldPosition);
+        grid?.NotifyTrainEntered(worldPosition, visualFlipDelay);
     }
 
     public List<RuntimeLevelGrid.GateRuntimeState> CaptureGateStates()
@@ -63,6 +68,43 @@ public sealed class TrainGridNavigator
     public void RestoreGateState(RuntimeLevelGrid.GateRuntimeState state)
     {
         grid?.RestoreGateState(state);
+    }
+
+    public bool TryGetTunnelDestination(
+        Vector3 worldPos,
+        Vector3 incomingDir,
+        out Vector2Int srcCell,
+        out Vector2Int destCell,
+        out Vector3 destWorld,
+        out Vector3 exitDir,
+        out bool isJunction,
+        out bool isDeadEnd)
+    {
+        if (grid != null)
+        {
+            return grid.TryGetTunnelDestination(
+                worldPos,
+                incomingDir,
+                out srcCell,
+                out destCell,
+                out destWorld,
+                out exitDir,
+                out isJunction,
+                out isDeadEnd);
+        }
+
+        srcCell = default;
+        destCell = default;
+        destWorld = default;
+        exitDir = default;
+        isJunction = false;
+        isDeadEnd = false;
+        return false;
+    }
+
+    public void TriggerTunnelPulse(Vector2Int srcCell, Vector2Int destCell)
+    {
+        grid?.TriggerTunnelPulse(srcCell, destCell);
     }
 
     public void UpdateSegmentLayer(GameObject segment, Vector3 moveDirection)

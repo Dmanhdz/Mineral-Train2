@@ -6,7 +6,7 @@ using System;
 using System.Collections;
 
 
-public enum CommandReceiptStatus { Ignored_UI, Rejected_Opposite, Buffered, Consumed_AtWaypoint }
+public enum CommandReceiptStatus { Ignored_UI, Rejected_Opposite, Buffered, Consumed_AtWaypoint, Rejected_Blocked }
 public struct CommandReceipt { public CommandReceiptStatus status; public string reason; }
 public enum TrainSimulationOutcome { None, Running, WaitingForDirection, SelfCollision, DeadEnd, GeometryBlocked, SetupFailed }
 
@@ -23,11 +23,19 @@ public partial class TrainController3D : MonoBehaviour
     public bool enableDiagnosticLog = false;
     public TrainSimulationOutcome currentOutcome = TrainSimulationOutcome.None;
         
+    public sealed class TunnelTrailLeg
+    {
+        public List<Vector3> points;
+        public float totalLength;
+        public Vector3 fallbackDir;
+    }
+
     private sealed class TunnelWagonState
     {
         public Vector3 originalScale;
         public Collider[] colliders;
         public float emergenceProgress;
+        public List<TunnelTrailLeg> entryLegs;
     }
 
     private sealed class UndoWagonPose
@@ -150,6 +158,9 @@ public partial class TrainController3D : MonoBehaviour
     private readonly Dictionary<Transform, TunnelWagonState> _tunnelWagons =
         new Dictionary<Transform, TunnelWagonState>();
     private Vector3 tunnelExitPosition;
+    private Vector3 tunnelEntryPosition;
+    private Vector3 tunnelEntryDirection;
+    private bool suppressPortalAtCurrentCell;
     private Action allTunnelWagonsEmergedCallback;
     private readonly Stack<UndoMoveRecord> _undoHistory = new Stack<UndoMoveRecord>();
     private UndoMoveRecord activeMoveRecord;
@@ -465,12 +476,26 @@ public partial class TrainController3D : MonoBehaviour
             if (wagonIndexToRemove != -1 && currentStation != null &&
                 currentStation.TryReceiveMineral(delivery, out Boat3D deliveredBoat, out int landedSlot))
             {
-                // Xoá toa
+                // Xoá toa (kể cả khi toa đuôi vẫn đang trồi lên từ hầm)
                 Transform wagonToDestroy = _bodySegments[wagonIndexToRemove];
+                bool wasInTunnel = _tunnelWagons.TryGetValue(wagonToDestroy, out TunnelWagonState tunnelState);
+                if (wasInTunnel)
+                {
+                    _tunnelWagons.Remove(wagonToDestroy);
+                    wagonToDestroy.position = transform.position;
+                    wagonToDestroy.localScale = tunnelState.originalScale;
+                }
+                _wagonCurrentDistances.Remove(wagonToDestroy);
                 PlaySuccessfulDelivery(wagonToDestroy, deliveredBoat, landedSlot);
                 _bodySegments.RemoveAt(wagonIndexToRemove);
                 _idleSettlingComplete = false;
                 Destroy(wagonToDestroy.gameObject);
+                if (wasInTunnel && _tunnelWagons.Count == 0)
+                {
+                    System.Action callback = allTunnelWagonsEmergedCallback;
+                    allTunnelWagonsEmergedCallback = null;
+                    callback?.Invoke();
+                }
             }
             else
             {
@@ -490,6 +515,9 @@ public partial class TrainController3D : MonoBehaviour
 
     /// <summary>True while the runtime is resolving timed Station deliveries.</summary>
     public bool IsUnloading => isUnloading;
+
+    /// <summary>True while one or more wagons are still transiting or emerging from a tunnel.</summary>
+    public bool HasTunnelWagons => _tunnelWagons.Count > 0;
 
     /// <summary>Current logical grid direction for test snapshot comparison.</summary>
     public Vector3 CurrentDirection => currentDirection;
@@ -522,13 +550,13 @@ public partial class TrainController3D : MonoBehaviour
     /// Unlike programmaticInput, this is only consumed when the train is idle at a junction.</summary>
     public void SubmitProgrammaticDirection(Vector3 direction)
     {
-        if (LevelStartCardUI.IsVisible || SceneLoadingScreen.IsActive) return;
+        if (LevelStartCardUI.IsVisible || SceneLoadingScreen.IsActive || GameplayTutorialUI.IsObstacleIntroVisible) return;
         programmaticInput = direction;
     }
 
     private void HandleInput()
     {
-        if (LevelStartCardUI.IsVisible || SceneLoadingScreen.IsActive)
+        if (LevelStartCardUI.IsVisible || SceneLoadingScreen.IsActive || GameplayTutorialUI.IsObstacleIntroVisible)
         {
             programmaticInput = null;
             isTrackingSwipe = false;
@@ -680,11 +708,32 @@ public partial class TrainController3D : MonoBehaviour
 
             if (validDirs.Contains(input))
             {
+                if (IsBlockedCorridorChoice(transform.position, input, validDirs))
+                {
+                    hasBufferedInput = false;
+                    if (enableDiagnosticLog) Debug.Log($"[Diagnostic] SubmitDirection: Input {input} rejected. Reason: Corridor leads to blocked gate/tunnel ahead.");
+                    return new CommandReceipt { status = CommandReceiptStatus.Rejected_Blocked, reason = "Blocked by directional obstacle ahead" };
+                }
                 InitializeMotionVisual();
                 TrackGeometry.PathSegment initialCurve = default;
                 bool needsCurve = false;
-                if (IsInputTargetOccupied(input) || (!hasMovingHistory && !TryPrepareInitialTurn(input, out initialCurve, out needsCurve)))
-                    return new CommandReceipt { status = CommandReceiptStatus.Buffered, reason = "Occupied target or unsafe initial heading sweep" };
+                if (IsInputTargetOccupied(input))
+                {
+                    if (!isMoving && hasMovingHistory)
+                    {
+                        FinalizeActiveMove();
+                        currentOutcome = TrainSimulationOutcome.SelfCollision;
+                        if (!SimulationClock.isSimulating && GameManager.Instance != null)
+                            GameManager.Instance.TriggerGameOver("Tàu đâm vào toa của chính nó!");
+                        isMoving = false;
+                        isGeometryBlocked = false;
+                        hasBufferedInput = false;
+                        return new CommandReceipt { status = CommandReceiptStatus.Consumed_AtWaypoint, reason = "SelfCollision into occupied target" };
+                    }
+                    return new CommandReceipt { status = CommandReceiptStatus.Buffered, reason = "Occupied target" };
+                }
+                if (!hasMovingHistory && !TryPrepareInitialTurn(input, out initialCurve, out needsCurve))
+                    return new CommandReceipt { status = CommandReceiptStatus.Buffered, reason = "Unsafe initial heading sweep" };
                 if (enableDiagnosticLog) Debug.Log($"[Diagnostic] SubmitDirection: Input {input} ACCEPTED! State: isMoving={isMoving}, isGeometryBlocked={isGeometryBlocked}, atLogicWaypoint={atLogicWaypoint}, isUnloading={isUnloading}");
                 if (activeMoveRecord == null) BeginMoveRecord();
                 if (!hasMovingHistory && !_initialChoiceFacingCaptured)
@@ -850,26 +899,43 @@ public partial class TrainController3D : MonoBehaviour
         UnloadStation3D station = gridNavigator != null ? gridNavigator.GetStation(transform.position) : null;
         if (station != null && _bodySegments.Count > 0)
         {
-            if (_tunnelWagons.Count == 0)
-            {
-                if (BeginStationUnloading(station))
-                {
-                    FinalizeActiveMove();
-                    return;
-                }
-            }
-            else if (CanFinishTunnelAtCurrentStop())
+            if (BeginStationUnloading(station))
             {
                 FinalizeActiveMove();
-                isMoving = false;
-                isGeometryBlocked = false;
-                hasBufferedInput = false;
-                pendingTunnelStation = station;
                 return;
             }
         }
 
-        if (gridNavigator != null) gridNavigator.NotifyTrainEntered(transform.position);
+        if (gridNavigator != null)
+        {
+            float tailClearDelay = !SimulationClock.isSimulating && _bodySegments.Count > 0
+                ? Mathf.Clamp((_bodySegments.Count * BaseGap(false)) / Mathf.Max(speed, 1f), 0f, 0.45f)
+                : 0f;
+            gridNavigator.NotifyTrainEntered(transform.position, tailClearDelay);
+        }
+
+        if (!suppressPortalAtCurrentCell &&
+            gridNavigator != null &&
+            gridNavigator.TryGetTunnelDestination(
+                transform.position,
+                currentDirection,
+                out Vector2Int portalSrcCell,
+                out Vector2Int portalDestCell,
+                out Vector3 portalDestWorld,
+                out Vector3 portalExitDir,
+                out bool portalIsJunction,
+                out bool portalIsDeadEnd))
+        {
+            RelocateThroughPairedTunnel(
+                portalSrcCell,
+                portalDestCell,
+                portalDestWorld,
+                portalExitDir,
+                portalIsJunction,
+                portalIsDeadEnd);
+            return;
+        }
+        suppressPortalAtCurrentCell = false;
 
         List<Vector3> validDirs = GetValidDirections(transform.position);
         validDirs.Remove(-currentDirection);
@@ -890,7 +956,8 @@ public partial class TrainController3D : MonoBehaviour
 
         if (validDirs.Count > 1)
         {
-            if (committedDir.sqrMagnitude > 0.5f && validDirs.Contains(committedDir))
+            if (committedDir.sqrMagnitude > 0.5f && validDirs.Contains(committedDir) &&
+                !IsBlockedCorridorChoice(transform.position, committedDir, validDirs))
             {
                 FinalizeActiveMove();
                 BeginMoveRecord();
@@ -898,7 +965,8 @@ public partial class TrainController3D : MonoBehaviour
                 if (hasBufferedInput && bufferedDirection == currentDirection) hasBufferedInput = false;
                 CalculateNextTarget();
             }
-            else if (hasBufferedInput && validDirs.Contains(bufferedDirection))
+            else if (hasBufferedInput && validDirs.Contains(bufferedDirection) &&
+                     !IsBlockedCorridorChoice(transform.position, bufferedDirection, validDirs))
             {
                 FinalizeActiveMove();
                 BeginMoveRecord();
@@ -908,6 +976,9 @@ public partial class TrainController3D : MonoBehaviour
             }
             else
             {
+                if (hasBufferedInput && validDirs.Contains(bufferedDirection) &&
+                    IsBlockedCorridorChoice(transform.position, bufferedDirection, validDirs))
+                    hasBufferedInput = false;
                 FinalizeActiveMove();
                 isMoving = false;
                 isGeometryBlocked = false;
@@ -937,6 +1008,23 @@ public partial class TrainController3D : MonoBehaviour
         return EnsureGridNavigator()
             ? gridNavigator.GetValidDirections(worldPos)
             : new List<Vector3>();
+    }
+
+    private bool IsBlockedCorridorChoice(Vector3 worldPos, Vector3 candidateDir, List<Vector3> availableDirs)
+    {
+        if (gridNavigator == null || availableDirs == null || availableDirs.Count <= 1)
+            return false;
+        if (!gridNavigator.LeadsToBlockedCorridorDeadEnd(worldPos, candidateDir))
+            return false;
+
+        for (int i = 0; i < availableDirs.Count; i++)
+        {
+            if (Vector3.Dot(availableDirs[i], candidateDir) > 0.9f) continue;
+            if (!gridNavigator.LeadsToBlockedCorridorDeadEnd(worldPos, availableDirs[i]))
+                return true;
+        }
+
+        return false;
     }
 
         private void CalculateNextTarget()
@@ -1925,6 +2013,168 @@ public partial class TrainController3D : MonoBehaviour
             allTunnelWagonsEmergedCallback = onAllWagonsEmerged;
     }
 
+    private void RelocateThroughPairedTunnel(
+        Vector2Int srcCell,
+        Vector2Int destCell,
+        Vector3 destWorld,
+        Vector3 exitDir,
+        bool isJunction,
+        bool isDeadEnd)
+    {
+        Vector3 headExit = new Vector3(destWorld.x, pathTrainY, destWorld.z);
+        Vector3 entryWorld = gridNavigator != null && gridNavigator.Grid != null
+            ? gridNavigator.Grid.CellToWorld(srcCell, pathTrainY)
+            : transform.position;
+        tunnelEntryPosition = new Vector3(entryWorld.x, pathTrainY, entryWorld.z);
+        tunnelEntryDirection = currentDirection.sqrMagnitude > 0.1f ? currentDirection.normalized : transform.forward;
+
+        List<Vector3> preTunnelTrail = new List<Vector3>(_gridTrail.Count + 1);
+        if (_gridTrail.Count == 0 || Vector3.Distance(_gridTrail[0], tunnelEntryPosition) > 0.05f)
+            preTunnelTrail.Add(tunnelEntryPosition);
+        for (int i = 0; i < _gridTrail.Count; i++)
+            preTunnelTrail.Add(_gridTrail[i]);
+        float preTrailLength = 0f;
+        for (int i = 0; i < preTunnelTrail.Count - 1; i++)
+            preTrailLength += Vector3.Distance(preTunnelTrail[i], preTunnelTrail[i + 1]);
+        TunnelTrailLeg newLeg = new TunnelTrailLeg
+        {
+            points = preTunnelTrail,
+            totalLength = preTrailLength,
+            fallbackDir = tunnelEntryDirection
+        };
+
+        // Check surface wagon collision at destination portal before teleporting
+        for (int i = 0; i < _bodySegments.Count; i++)
+        {
+            Transform wagon = _bodySegments[i];
+            if (wagon == null || _tunnelWagons.ContainsKey(wagon)) continue;
+            if (Mathf.Abs(wagon.position.y - headExit.y) <= 0.25f &&
+                HorizontalDistance(headExit, wagon.position) < 0.35f)
+            {
+                FinalizeActiveMove();
+                currentOutcome = TrainSimulationOutcome.SelfCollision;
+                if (!SimulationClock.isSimulating && GameManager.Instance != null)
+                    GameManager.Instance.TriggerGameOver("Tàu đâm vào toa của chính nó!");
+                isMoving = false;
+                isGeometryBlocked = false;
+                hasBufferedInput = false;
+                return;
+            }
+        }
+
+        ClearUndoHistory();
+        suppressPortalAtCurrentCell = true;
+        gridNavigator?.TriggerTunnelPulse(srcCell, destCell);
+
+        Vector3 orientDir = exitDir.sqrMagnitude > 0.1f
+            ? exitDir
+            : (currentDirection.sqrMagnitude > 0.1f ? currentDirection : transform.forward);
+        Quaternion exitRotation = Quaternion.LookRotation(orientDir, Vector3.up);
+        Vector3 belowExit = headExit + Vector3.down * 0.18f;
+
+        transform.position = headExit;
+        transform.rotation = exitRotation;
+        UpdateSegmentLayer(gameObject, orientDir);
+
+        var existingTunnelStates = new Dictionary<Transform, TunnelWagonState>(_tunnelWagons);
+        _tunnelWagons.Clear();
+        tunnelExitPosition = headExit;
+
+        for (int i = 0; i < _bodySegments.Count; i++)
+        {
+            Transform wagon = _bodySegments[i];
+            if (wagon == null) continue;
+
+            bool wasAlreadyInTunnel = existingTunnelStates.TryGetValue(wagon, out TunnelWagonState preserved);
+            Vector3 origScale;
+            Collider[] cols;
+            List<TunnelTrailLeg> legs;
+            if (wasAlreadyInTunnel)
+            {
+                origScale = preserved.originalScale;
+                cols = preserved.colliders;
+                if (preserved.entryLegs != null && preserved.entryLegs.Count > 0)
+                {
+                    int cap = Mathf.Min(preserved.entryLegs.Count + 1, 6);
+                    legs = new List<TunnelTrailLeg>(cap) { newLeg };
+                    for (int l = 0; l < preserved.entryLegs.Count && legs.Count < 6; l++)
+                        legs.Add(preserved.entryLegs[l]);
+                }
+                else
+                {
+                    legs = null;
+                    wagon.position = belowExit;
+                    wagon.rotation = exitRotation;
+                    wagon.localScale = Vector3.zero;
+                }
+            }
+            else
+            {
+                origScale = wagon.localScale;
+                cols = wagon.GetComponentsInChildren<Collider>(true);
+                for (int c = 0; c < cols.Length; c++)
+                {
+                    if (cols[c] != null) cols[c].enabled = false;
+                }
+                legs = new List<TunnelTrailLeg> { newLeg };
+            }
+
+            _tunnelWagons[wagon] = new TunnelWagonState
+            {
+                originalScale = origScale,
+                colliders = cols ?? Array.Empty<Collider>(),
+                emergenceProgress = 0f,
+                entryLegs = legs
+            };
+        }
+
+        _cornerTrims.Clear();
+        _gridTrail.Clear();
+        _pointsDropped = 0;
+        _gridTrail.Add(headExit);
+        ResetRouteAfterTeleport();
+
+        float currentD = 0f;
+        for (int i = 0; i < _bodySegments.Count; i++)
+        {
+            Transform wagon = _bodySegments[i];
+            if (wagon == null) continue;
+            currentD -= BaseGap(i == 0);
+            _wagonCurrentDistances[wagon] = currentD;
+        }
+
+        CheckMinerals();
+
+        if (isDeadEnd)
+        {
+            currentOutcome = TrainSimulationOutcome.DeadEnd;
+            if (!SimulationClock.isSimulating && GameManager.Instance != null)
+                GameManager.Instance.TriggerGameOver("Tàu lao vào ngõ cụt!");
+            isMoving = false;
+            isGeometryBlocked = false;
+            hasBufferedInput = false;
+            return;
+        }
+
+        if (isJunction)
+        {
+            currentDirection = Vector3.zero;
+            bufferedDirection = Vector3.zero;
+            hasBufferedInput = false;
+            targetPosition = transform.position;
+            isMoving = false;
+            isGeometryBlocked = false;
+            currentOutcome = TrainSimulationOutcome.WaitingForDirection;
+            return;
+        }
+
+        currentDirection = exitDir;
+        if (hasBufferedInput && bufferedDirection == currentDirection)
+            hasBufferedInput = false;
+        CalculateNextTarget();
+        isMoving = true;
+    }
+
     private static IEnumerator AnimateTunnelScale(
         Transform target,
         Vector3 fromScale,
@@ -2023,7 +2273,8 @@ public partial class TrainController3D : MonoBehaviour
 
         if (validDirs.Count > 1)
         {
-            if (committedDir.sqrMagnitude > 0.5f && validDirs.Contains(committedDir))
+            if (committedDir.sqrMagnitude > 0.5f && validDirs.Contains(committedDir) &&
+                !IsBlockedCorridorChoice(transform.position, committedDir, validDirs))
             {
                 if (activeMoveRecord == null) BeginMoveRecord();
                 currentDirection = committedDir;
@@ -2033,7 +2284,8 @@ public partial class TrainController3D : MonoBehaviour
                 isMoving = true;
                 isGeometryBlocked = false;
             }
-            else if (hasBufferedInput && validDirs.Contains(bufferedDirection))
+            else if (hasBufferedInput && validDirs.Contains(bufferedDirection) &&
+                     !IsBlockedCorridorChoice(transform.position, bufferedDirection, validDirs))
             {
                 if (activeMoveRecord == null) BeginMoveRecord();
                 currentDirection = bufferedDirection;
@@ -2045,6 +2297,9 @@ public partial class TrainController3D : MonoBehaviour
             }
             else
             {
+                if (hasBufferedInput && validDirs.Contains(bufferedDirection) &&
+                    IsBlockedCorridorChoice(transform.position, bufferedDirection, validDirs))
+                    hasBufferedInput = false;
                 isMoving = false;
                 isGeometryBlocked = false;
                 currentOutcome = TrainSimulationOutcome.WaitingForDirection;

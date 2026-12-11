@@ -109,9 +109,20 @@ public class LevelStartCardUI : MonoBehaviour
         cardRect = cardImg.rectTransform;
         cardRect.anchorMin = new Vector2(0.5f, 0.5f);
         cardRect.anchorMax = new Vector2(0.5f, 0.5f);
-        bool hasGate = data.gates != null && data.gates.Length > 0;
+        bool hasReversibleGate = false;
+        bool hasGate = false;
+        if (data.gates != null)
+        {
+            for (int i = 0; i < data.gates.Length; i++)
+            {
+                if (data.gates[i] == null) continue;
+                if (data.gates[i].isReversible) hasReversibleGate = true;
+                else hasGate = true;
+            }
+        }
+        bool hasTunnel = data.teleports != null && data.teleports.Length > 0;
         bool hasBridge = data.bridges != null && data.bridges.Length > 0;
-        bool hasHint = hasGate || hasBridge;
+        bool hasHint = hasReversibleGate || hasTunnel || hasGate || hasBridge;
         cardRect.sizeDelta = new Vector2(720f, hasHint ? 520f : 420f);
         cardRect.anchoredPosition = Vector2.zero;
 
@@ -202,7 +213,10 @@ public class LevelStartCardUI : MonoBehaviour
             TextMeshProUGUI mechTxt = mechGo.AddComponent<TextMeshProUGUI>();
             mechTxt.font = theme.uiFont;
             mechTxt.color = new Color(0.8f, 0.2f, 0.2f);
-            mechTxt.text = hasGate ? LocalizationService.Get("levelstart.hint_gate") : LocalizationService.Get("levelstart.hint_bridge");
+            string hintKey = hasReversibleGate
+                ? "levelstart.hint_reversible_gate"
+                : (hasTunnel ? "levelstart.hint_tunnel" : (hasGate ? "levelstart.hint_gate" : "levelstart.hint_bridge"));
+            mechTxt.text = LocalizationService.Get(hintKey);
             mechTxt.alignment = TextAlignmentOptions.Center;
             mechTxt.raycastTarget = false;
             mechTxt.textWrappingMode = TextWrappingModes.NoWrap;

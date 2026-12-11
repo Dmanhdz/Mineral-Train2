@@ -548,19 +548,53 @@ public static class LevelGridUtility
                                     gateObj.transform.position = railPos;
                                     gateObj.transform.rotation = Quaternion.Euler(0, gConf.rotationY, 0);
                                     
-                                    MineGate mg = gateObj.GetComponent<MineGate>();
-                                    if (mg != null) {
-                                         
-                                        
-                                        runtimeGrid.RegisterGatePresentation(new Vector2Int(x, z), mg);
-                                    }
-
                                     MineGateVisual3D gateVisual = gateObj.GetComponent<MineGateVisual3D>();
                                     if (gateVisual == null) gateVisual = gateObj.AddComponent<MineGateVisual3D>();
+                                    gateVisual.SetReversibleState(
+                                        gConf.isReversible,
+                                        0,
+                                        gConf.isReversible ? Mathf.Max(1, gConf.flipsAfterPasses) : 0,
+                                        false,
+                                        false);
                                     gateVisual.EnsureStructure();
+
+                                    MineGate mg = gateObj.GetComponent<MineGate>();
+                                    if (mg != null)
+                                    {
+                                        runtimeGrid.RegisterGatePresentation(new Vector2Int(x, z), mg);
+                                    }
                                 }
                             }
                         }
+                }
+            }
+
+            if (data.teleports != null)
+            {
+                for (int i = 0; i < data.teleports.Length; i++)
+                {
+                    TeleportConfig tp = data.teleports[i];
+                    if (tp == null) continue;
+
+                    Vector2Int entryCell = new Vector2Int(tp.entryX, tp.entryZ);
+                    SpawnTunnelPortalVisual(
+                        railsParent.transform,
+                        runtimeGrid,
+                        $"TunnelPortal_{i}_A",
+                        entryCell,
+                        GetWorldPosition(tp.entryX, tp.entryZ, heightOffset, gridWidth, gridLength, tileSize),
+                        tp.pairColorIndex,
+                        runtimeGrid.GetTunnelOpeningRotationY(entryCell));
+
+                    Vector2Int exitCell = new Vector2Int(tp.exitX, tp.exitZ);
+                    SpawnTunnelPortalVisual(
+                        railsParent.transform,
+                        runtimeGrid,
+                        $"TunnelPortal_{i}_B",
+                        exitCell,
+                        GetWorldPosition(tp.exitX, tp.exitZ, heightOffset, gridWidth, gridLength, tileSize),
+                        tp.pairColorIndex,
+                        runtimeGrid.GetTunnelOpeningRotationY(exitCell));
                 }
             }
 
@@ -685,6 +719,23 @@ public static class LevelGridUtility
             else Object.DestroyImmediate(buildingRoot);
             return null;
         }
+    }
+
+    private static void SpawnTunnelPortalVisual(
+        Transform parent,
+        RuntimeLevelGrid runtimeGrid,
+        string objectName,
+        Vector2Int cell,
+        Vector3 worldPos,
+        int pairColorIndex,
+        int forcedExitRotationY)
+    {
+        GameObject go = new GameObject(objectName);
+        go.transform.SetParent(parent, false);
+        go.transform.position = worldPos;
+        TunnelPortalObstacleVisual3D visual = go.AddComponent<TunnelPortalObstacleVisual3D>();
+        visual.Configure(pairColorIndex, forcedExitRotationY);
+        runtimeGrid.RegisterTunnelVisual(cell, visual);
     }
 }
 

@@ -11,7 +11,7 @@ using System.Text;
 public static class LevelGameplayFingerprint
 {
     /// <summary>Current rules/simulator version. Increment when gameplay logic changes.</summary>
-    public const int CurrentRulesVersion = 3;
+    public const int CurrentRulesVersion = 5;
 
     /// <summary>
     /// Compute a hex-encoded SHA256 fingerprint from all gameplay-affecting fields.
@@ -137,6 +137,9 @@ public static class LevelGameplayFingerprint
                 if (g == null) { sb.Append("(null)"); continue; }
                 sb.Append('(').Append(g.x).Append(',').Append(g.z)
                   .Append(",r:").Append(NormalizeRotation(g.rotationY))
+                  .Append(",rev:").Append(g.isReversible ? 1 : 0)
+                  .Append(",grp:").Append(g.groupId)
+                  .Append(",flp:").Append(g.flipsAfterPasses)
                   .Append(')');
             }
         }
@@ -156,7 +159,13 @@ public static class LevelGameplayFingerprint
             foreach (var t in sorted)
             {
                 if (t == null) { sb.Append("(null)"); continue; }
-                sb.Append('(').Append(t.entryX).Append(',').Append(t.entryZ).Append(",exit:").Append(t.exitX).Append(',').Append(t.exitZ).Append(')');
+                sb.Append('(').Append(t.entryX).Append(',').Append(t.entryZ)
+                  .Append(",exit:").Append(t.exitX).Append(',').Append(t.exitZ)
+                  .Append(",clr:").Append(t.pairColorIndex)
+                  .Append(",bi:").Append(t.bidirectional ? 1 : 0)
+                  .Append(",er:").Append(t.entryExitRotationY == -1 ? -1 : NormalizeRotation(t.entryExitRotationY))
+                  .Append(",xr:").Append(t.exitExitRotationY == -1 ? -1 : NormalizeRotation(t.exitExitRotationY))
+                  .Append(')');
             }
         }
         sb.Append('|');

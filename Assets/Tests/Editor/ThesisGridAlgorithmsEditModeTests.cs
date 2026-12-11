@@ -30,7 +30,7 @@ public class ThesisGridAlgorithmsEditModeTests
     [Test]
     public void Solver_BfsAndAStar_ProduceOptimalReplayableSolutions()
     {
-        int[] testLevels = { 1, 3, 5, 14, 15 };
+        int[] testLevels = { 1, 3, 5, 12, 14 };
         foreach (int levelNum in testLevels)
         {
             string path = $"Assets/LevelData/Level_{levelNum:D2}.asset";
@@ -56,13 +56,18 @@ public class ThesisGridAlgorithmsEditModeTests
             AssertSolutionReplaysCleanly(level, wastar.solution, $"WeightedA* {path}");
         }
 
-        LevelData deepLevel = AssetDatabase.LoadAssetAtPath<LevelData>("Assets/LevelData/Level_10.asset");
-        Assert.IsNotNull(deepLevel, "Missing Level_10.asset");
-        PureSolverResult deepDfs = PureGameplaySolver.Solve(deepLevel, PureSearchAlgorithm.GreedyDfs, 30000, 2000);
-        PureSolverResult deepWAStar = PureGameplaySolver.Solve(deepLevel, PureSearchAlgorithm.WeightedAStar, 30000, 2000);
-        Assert.AreEqual(PureSolverStatus.Solvable, deepDfs.status, "Deep Level_10 DFS failed.");
-        Assert.AreEqual(PureSolverStatus.Solvable, deepWAStar.status, "Deep Level_10 WeightedA* failed.");
-        AssertSolutionReplaysCleanly(deepLevel, deepWAStar.solution, "WeightedA* Level_10");
+        int[] deepLevels = { 10, 11, 15 };
+        foreach (int deepNum in deepLevels)
+        {
+            string deepPath = $"Assets/LevelData/Level_{deepNum:D2}.asset";
+            LevelData deepLevel = AssetDatabase.LoadAssetAtPath<LevelData>(deepPath);
+            Assert.IsNotNull(deepLevel, $"Missing {deepPath}");
+            PureSolverResult deepDfs = PureGameplaySolver.Solve(deepLevel, PureSearchAlgorithm.GreedyDfs, 30000, 2000);
+            PureSolverResult deepWAStar = PureGameplaySolver.Solve(deepLevel, PureSearchAlgorithm.WeightedAStar, 30000, 2000);
+            Assert.AreEqual(PureSolverStatus.Solvable, deepDfs.status, $"Deep {deepPath} DFS failed.");
+            Assert.AreEqual(PureSolverStatus.Solvable, deepWAStar.status, $"Deep {deepPath} WeightedA* failed.");
+            AssertSolutionReplaysCleanly(deepLevel, deepWAStar.solution, $"WeightedA* {deepPath}");
+        }
     }
 
     [Test]

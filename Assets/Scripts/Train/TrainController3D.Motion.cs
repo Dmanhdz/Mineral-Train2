@@ -152,7 +152,8 @@ public partial class TrainController3D
             Vector3 next = Vector3.zero;
             if (gridNavigator.IsBridge(targetPosition) && choices.Contains(incoming)) next = incoming;
             else if (choices.Count == 1) next = choices[0];
-            else if (hasBufferedInput && choices.Contains(bufferedDirection)) next = bufferedDirection;
+            else if (hasBufferedInput && choices.Contains(bufferedDirection) &&
+                     !IsBlockedCorridorChoice(targetPosition, bufferedDirection, choices)) next = bufferedDirection;
 
             if (headInCorner)
             {
@@ -197,7 +198,8 @@ public partial class TrainController3D
                             laNext = laChoices[0];
                             if (bufferedAvailable && laNext == bufferedDirection) bufferedAvailable = false;
                         }
-                        else if (bufferedAvailable && laChoices.Contains(bufferedDirection))
+                        else if (bufferedAvailable && laChoices.Contains(bufferedDirection) &&
+                                 !IsBlockedCorridorChoice(laOrigin, bufferedDirection, laChoices))
                         {
                             laNext = bufferedDirection;
                             bufferedAvailable = false;
@@ -1635,7 +1637,7 @@ private float _lastCommittedHeadD, _consistSpeed;
             
             if (safe)
             {
-                if (dt > 0f)
+                if (dt > 0f && !_tunnelWagons.ContainsKey(wagon))
                 {
                     float maxAngle = MotionAngularRateLimit * dt;
                     EvaluatePhysicalPoseAtS(RouteDToS(bestD), out _, out Quaternion rotBest);
@@ -1920,13 +1922,32 @@ private float _lastCommittedHeadD, _consistSpeed;
             {
                 if (plan.dist < _routeOriginD - 0.0001f)
                 {
-                    wagon.position = tunnelExitPosition + UnityEngine.Vector3.down * 0.18f;
+                    float distBeforeEntry = _routeOriginD - plan.dist;
+                    if (SampleChainedTunnelLegs(
+                        tunnel.entryLegs,
+                        distBeforeEntry,
+                        tunnelEntryPosition,
+                        tunnelEntryDirection,
+                        out UnityEngine.Vector3 entryPos,
+                        out UnityEngine.Vector3 entryFwd,
+                        out float scaleFactor))
+                    {
+                        wagon.position = entryPos;
+                        wagon.rotation = UnityEngine.Quaternion.LookRotation(entryFwd, UnityEngine.Vector3.up);
+                        wagon.localScale = tunnel.originalScale * scaleFactor;
+                        UpdateSegmentLayer(wagon.gameObject, entryFwd);
+                    }
+                    else
+                    {
+                        wagon.position = tunnelExitPosition + UnityEngine.Vector3.down * 0.18f;
+                        wagon.localScale = UnityEngine.Vector3.zero;
+                    }
                     continue;
                 }
-                tunnel.emergenceProgress = UnityEngine.Mathf.Min(1f, tunnel.emergenceProgress + dt / 0.18f);
+                tunnel.emergenceProgress = UnityEngine.Mathf.Min(1f, tunnel.emergenceProgress + dt / 0.15f);
                 float t = UnityEngine.Mathf.SmoothStep(0f, 1f, tunnel.emergenceProgress);
                 wagon.localScale = tunnel.originalScale * t;
-                wagon.position = new UnityEngine.Vector3(plan.pos.x, UnityEngine.Mathf.Lerp(tunnelExitPosition.y - 0.18f, plan.pos.y, t), plan.pos.z);
+                wagon.position = plan.pos;
                 wagon.rotation = plan.rot;
                 if (tunnel.emergenceProgress >= 1f)
                 {
@@ -1954,6 +1975,143 @@ private float _lastCommittedHeadD, _consistSpeed;
         _trialWagonVelocity.Clear();
         _trialWagonDt.Clear();
         return true;
+    }
+
+    public static bool SampleChainedTunnelLegs(
+        List<TunnelTrailLeg> legs,
+        float distBehindLatestMouth,
+        UnityEngine.Vector3 fallbackOrigin,
+        UnityEngine.Vector3 fallbackDir,
+        out UnityEngine.Vector3 position,
+        out UnityEngine.Vector3 forward,
+        out float scaleFactor)
+    {
+        if (legs == null || legs.Count == 0)
+        {
+            position = fallbackOrigin;
+            forward = fallbackDir.sqrMagnitude > 0.001f ? fallbackDir.normalized : UnityEngine.Vector3.forward;
+            scaleFactor = 0f;
+            return false;
+        }
+
+        float remaining = UnityEngine.Mathf.Max(0f, distBehindLatestMouth);
+        for (int legIdx = 0; legIdx < legs.Count; legIdx++)
+        {
+            TunnelTrailLeg leg = legs[legIdx];
+            if (leg == null) continue;
+            if (remaining <= leg.totalLength || legIdx == legs.Count - 1)
+            {
+                UnityEngine.Vector3 legOrigin = leg.points != null && leg.points.Count > 0 ? leg.points[0] : fallbackOrigin;
+                SampleTunnelEntryTrail(leg.points, remaining, legOrigin, leg.fallbackDir, out position, out forward);
+                float enterScale = UnityEngine.Mathf.SmoothStep(0f, 1f, UnityEngine.Mathf.Clamp01((remaining - 0.04f) / 0.36f));
+                if (legIdx < legs.Count - 1)
+                {
+                    float distFromExit = UnityEngine.Mathf.Max(0f, leg.totalLength - remaining);
+                    float exitScale = UnityEngine.Mathf.SmoothStep(0f, 1f, UnityEngine.Mathf.Clamp01((distFromExit - 0.02f) / 0.36f));
+                    scaleFactor = UnityEngine.Mathf.Min(enterScale, exitScale);
+                }
+                else
+                {
+                    scaleFactor = enterScale;
+                }
+                return true;
+            }
+            remaining -= leg.totalLength;
+        }
+
+        position = fallbackOrigin;
+        forward = fallbackDir.sqrMagnitude > 0.001f ? fallbackDir.normalized : UnityEngine.Vector3.forward;
+        scaleFactor = 0f;
+        return false;
+    }
+
+    public static void SampleTunnelEntryTrail(
+        List<UnityEngine.Vector3> trail,
+        float distBehindMouth,
+        UnityEngine.Vector3 fallbackOrigin,
+        UnityEngine.Vector3 fallbackDir,
+        out UnityEngine.Vector3 position,
+        out UnityEngine.Vector3 forward)
+    {
+        UnityEngine.Vector3 normFallback = fallbackDir.sqrMagnitude > 0.001f ? fallbackDir.normalized : UnityEngine.Vector3.forward;
+        if (trail == null || trail.Count < 2)
+        {
+            position = fallbackOrigin - normFallback * distBehindMouth;
+            forward = normFallback;
+            return;
+        }
+
+        float remaining = UnityEngine.Mathf.Max(0f, distBehindMouth);
+        const float cornerRadius = 0.30f;
+
+        for (int k = 0; k < trail.Count - 1; k++)
+        {
+            UnityEngine.Vector3 a = trail[k];
+            UnityEngine.Vector3 b = trail[k + 1];
+            UnityEngine.Vector3 ab = b - a;
+            float segLen = ab.magnitude;
+            if (segLen < 0.0001f) continue;
+
+            UnityEngine.Vector3 dirToMouth = (a - b) / segLen;
+            if (remaining <= segLen || k == trail.Count - 2)
+            {
+                // Check corner fillet around vertex a (if k >= 1)
+                if (k >= 1 && remaining < cornerRadius && segLen > cornerRadius)
+                {
+                    UnityEngine.Vector3 prev = trail[k - 1];
+                    UnityEngine.Vector3 prevDir = (prev - a);
+                    float prevLen = prevDir.magnitude;
+                    if (prevLen > cornerRadius)
+                    {
+                        prevDir /= prevLen;
+                        if (UnityEngine.Vector3.Angle(prevDir, dirToMouth) > 20f)
+                        {
+                            float t = UnityEngine.Mathf.Clamp01((cornerRadius - remaining) / (2f * cornerRadius));
+                            UnityEngine.Vector3 p0 = a - dirToMouth * cornerRadius;
+                            UnityEngine.Vector3 p2 = a + prevDir * cornerRadius;
+                            float omt = 1f - t;
+                            position = omt * omt * p0 + 2f * omt * t * a + t * t * p2;
+                            UnityEngine.Vector3 tang = 2f * omt * (a - p0) + 2f * t * (p2 - a);
+                            forward = tang.sqrMagnitude > 0.0001f ? tang.normalized : dirToMouth;
+                            return;
+                        }
+                    }
+                }
+
+                // Check corner fillet around vertex b (if k + 2 < trail.Count)
+                if (k + 2 < trail.Count && segLen - remaining < cornerRadius && segLen > cornerRadius)
+                {
+                    UnityEngine.Vector3 next = trail[k + 2];
+                    UnityEngine.Vector3 nextDir = (b - next);
+                    float nextLen = nextDir.magnitude;
+                    if (nextLen > cornerRadius)
+                    {
+                        nextDir /= nextLen;
+                        if (UnityEngine.Vector3.Angle(dirToMouth, nextDir) > 20f)
+                        {
+                            float distFromB = segLen - remaining;
+                            float t = UnityEngine.Mathf.Clamp01((cornerRadius + distFromB) / (2f * cornerRadius));
+                            UnityEngine.Vector3 p0 = b - nextDir * cornerRadius;
+                            UnityEngine.Vector3 p2 = b + dirToMouth * cornerRadius;
+                            float omt = 1f - t;
+                            position = omt * omt * p0 + 2f * omt * t * b + t * t * p2;
+                            UnityEngine.Vector3 tang = 2f * omt * (b - p0) + 2f * t * (p2 - b);
+                            forward = tang.sqrMagnitude > 0.0001f ? tang.normalized : dirToMouth;
+                            return;
+                        }
+                    }
+                }
+
+                position = a - dirToMouth * remaining;
+                forward = dirToMouth;
+                return;
+            }
+
+            remaining -= segLen;
+        }
+
+        position = fallbackOrigin - normFallback * distBehindMouth;
+        forward = normFallback;
     }
 
     private bool NeedsSettling()
@@ -2385,7 +2543,8 @@ if (speed <= 0.0001f)
 						nextDir = choices[0];
 						if (hasBuffered && nextDir == bufferedDir) hasBuffered = false;
 					}
-					else if (hasBuffered && choices.Contains(bufferedDir))
+					else if (hasBuffered && choices.Contains(bufferedDir) &&
+					         !IsBlockedCorridorChoice(currTarget, bufferedDir, choices))
 					{
 						stepResolved = true;
 						nextDir = bufferedDir;

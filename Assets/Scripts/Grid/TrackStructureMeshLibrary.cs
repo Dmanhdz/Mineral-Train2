@@ -47,6 +47,21 @@ public static class TrackStructurePalette
     public static readonly Color BridgeStoneCap = new Color(0.765f, 0.735f, 0.680f, 1f);
     public static readonly Color TunnelShadow = new Color(0.640f, 0.565f, 0.435f, 1f);
 
+    public static readonly Color TunnelPipeStone = new Color(0.550f, 0.580f, 0.630f, 1f);
+    public static readonly Color TunnelPipeDarkInner = new Color(0.060f, 0.080f, 0.120f, 1f);
+    public static readonly Color TunnelBlue = new Color(0.120f, 0.660f, 1.000f, 1f);
+    public static readonly Color TunnelYellow = new Color(1.000f, 0.820f, 0.140f, 1f);
+    public static readonly Color TunnelPurple = new Color(0.680f, 0.280f, 0.960f, 1f);
+
+    public static readonly Color RevGateOrangeArch = new Color(0.950f, 0.460f, 0.090f, 1f);
+    public static readonly Color RevGateOrangeDark = new Color(0.780f, 0.310f, 0.050f, 1f);
+    public static readonly Color RevGateYellowDisc = new Color(1.000f, 0.840f, 0.180f, 1f);
+    public static readonly Color RevGateArrowAmber = new Color(0.960f, 0.560f, 0.060f, 1f);
+    public static readonly Color RevGateDiscFace = new Color(1.000f, 0.975f, 0.870f, 1f);
+    public static readonly Color RevGateArrowVermilion = new Color(0.860f, 0.190f, 0.040f, 1f);
+    public static readonly Color RevGateArrowEmission = new Color(0.320f, 0.060f, 0.010f, 1f);
+    public static readonly Color RevGateArrowOutline = new Color(0.340f, 0.100f, 0.020f, 1f);
+
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int MetallicId = Shader.PropertyToID("_Metallic");
@@ -221,6 +236,90 @@ public static class TrackStructureMeshLibrary
             return cached;
 
         Mesh mesh = BuildOctagonalLanternMesh(Mathf.Max(0.01f, radius), Mathf.Max(0.02f, height));
+        mesh.name = key;
+        mesh.hideFlags = HideFlags.HideAndDontSave;
+        MeshCache[key] = mesh;
+        return mesh;
+    }
+
+    public static Mesh GetCurvedTunnelPipeMesh(
+        float outerRadius,
+        float innerRadius,
+        float bendRadius,
+        int arcSegments = 12,
+        int ringSegments = 18)
+    {
+        int aSegs = Mathf.Clamp(arcSegments, 4, 24);
+        int rSegs = Mathf.Clamp(ringSegments, 8, 32);
+        string key = $"TunnelPipe_{Mm(outerRadius)}_{Mm(innerRadius)}_{Mm(bendRadius)}_{aSegs}_{rSegs}";
+        if (MeshCache.TryGetValue(key, out Mesh cached) && cached != null)
+            return cached;
+
+        Mesh mesh = BuildCurvedTunnelPipeMesh(
+            Mathf.Max(0.08f, outerRadius),
+            Mathf.Clamp(innerRadius, 0.04f, outerRadius * 0.92f),
+            Mathf.Max(0.08f, bendRadius),
+            aSegs,
+            rSegs);
+        mesh.name = key;
+        mesh.hideFlags = HideFlags.HideAndDontSave;
+        MeshCache[key] = mesh;
+        return mesh;
+    }
+
+    public static Mesh GetTunnelLipRingMesh(
+        float outerRadius,
+        float innerRadius,
+        float depth,
+        int ringSegments = 20)
+    {
+        int rSegs = Mathf.Clamp(ringSegments, 8, 36);
+        string key = $"TunnelLip_{Mm(outerRadius)}_{Mm(innerRadius)}_{Mm(depth)}_{rSegs}";
+        if (MeshCache.TryGetValue(key, out Mesh cached) && cached != null)
+            return cached;
+
+        Mesh mesh = BuildTunnelLipRingMesh(
+            Mathf.Max(0.08f, outerRadius),
+            Mathf.Clamp(innerRadius, 0.04f, outerRadius * 0.92f),
+            Mathf.Max(0.02f, depth),
+            rSegs);
+        mesh.name = key;
+        mesh.hideFlags = HideFlags.HideAndDontSave;
+        MeshCache[key] = mesh;
+        return mesh;
+    }
+
+    public static Mesh GetCylinderDiscMesh(float radius, float height, int segments = 24)
+    {
+        int segs = Mathf.Clamp(segments, 8, 36);
+        string key = $"CylDisc_{Mm(radius)}_{Mm(height)}_{segs}";
+        if (MeshCache.TryGetValue(key, out Mesh cached) && cached != null)
+            return cached;
+
+        Mesh mesh = BuildCylinderDiscMesh(Mathf.Max(0.02f, radius), Mathf.Max(0.01f, height), segs);
+        mesh.name = key;
+        mesh.hideFlags = HideFlags.HideAndDontSave;
+        MeshCache[key] = mesh;
+        return mesh;
+    }
+
+    public static Mesh GetSolid3DArrowMesh(
+        float shaftWidth,
+        float shaftLength,
+        float headWidth,
+        float headLength,
+        float height)
+    {
+        string key = $"Arrow3D_{Mm(shaftWidth)}_{Mm(shaftLength)}_{Mm(headWidth)}_{Mm(headLength)}_{Mm(height)}";
+        if (MeshCache.TryGetValue(key, out Mesh cached) && cached != null)
+            return cached;
+
+        Mesh mesh = BuildSolid3DArrowMesh(
+            Mathf.Max(0.02f, shaftWidth),
+            Mathf.Max(0.02f, shaftLength),
+            Mathf.Max(shaftWidth + 0.02f, headWidth),
+            Mathf.Max(0.02f, headLength),
+            Mathf.Max(0.01f, height));
         mesh.name = key;
         mesh.hideFlags = HideFlags.HideAndDontSave;
         MeshCache[key] = mesh;
@@ -553,6 +652,212 @@ public static class TrackStructureMeshLibrary
             AddQuad(verts, tris, lowerRing[i], upperRing[i], upperRing[next], lowerRing[next], radialDir);
             AddQuad(verts, tris, botCap[i], lowerRing[i], lowerRing[next], botCap[next], (radialDir + Vector3.down * 0.6f).normalized);
             AddTri(verts, tris, botCenter, botCap[i], botCap[next], Vector3.down);
+        }
+
+        return FinalizeFlatMesh(verts, tris);
+    }
+
+    private static Mesh BuildCurvedTunnelPipeMesh(
+        float outerRadius,
+        float innerRadius,
+        float bendRadius,
+        int arcSegments,
+        int ringSegments)
+    {
+        var verts = new List<Vector3>();
+        var tris = new List<int>();
+
+        Vector3[,] outerRings = new Vector3[arcSegments + 1, ringSegments];
+        Vector3[,] innerRings = new Vector3[arcSegments + 1, ringSegments];
+
+        float pivotZ = 0.16f;
+        for (int a = 0; a <= arcSegments; a++)
+        {
+            float theta = (a / (float)arcSegments) * (Mathf.PI * 0.5f);
+            float sinT = Mathf.Sin(theta);
+            float cosT = Mathf.Cos(theta);
+
+            Vector3 center = new Vector3(0f, bendRadius * sinT, pivotZ - bendRadius * cosT);
+            Vector3 right = Vector3.right;
+            Vector3 upInPlane = new Vector3(0f, sinT, -cosT);
+
+            for (int r = 0; r < ringSegments; r++)
+            {
+                float phi = (r / (float)ringSegments) * Mathf.PI * 2f;
+                Vector3 radial = right * Mathf.Cos(phi) + upInPlane * Mathf.Sin(phi);
+                outerRings[a, r] = center + radial * outerRadius;
+                innerRings[a, r] = center + radial * innerRadius;
+            }
+        }
+
+        for (int a = 0; a < arcSegments; a++)
+        {
+            float thetaMid = ((a + 0.5f) / arcSegments) * (Mathf.PI * 0.5f);
+            Vector3 upInPlane = new Vector3(0f, Mathf.Sin(thetaMid), -Mathf.Cos(thetaMid));
+
+            for (int r = 0; r < ringSegments; r++)
+            {
+                int next = (r + 1) % ringSegments;
+                float phiMid = ((r + 0.5f) / ringSegments) * Mathf.PI * 2f;
+                Vector3 outwardNormal = (Vector3.right * Mathf.Cos(phiMid) + upInPlane * Mathf.Sin(phiMid)).normalized;
+
+                AddQuad(verts, tris,
+                    outerRings[a, r], outerRings[a + 1, r], outerRings[a + 1, next], outerRings[a, next],
+                    outwardNormal);
+                AddQuad(verts, tris,
+                    innerRings[a, r], innerRings[a, next], innerRings[a + 1, next], innerRings[a + 1, r],
+                    -outwardNormal);
+            }
+        }
+
+        for (int r = 0; r < ringSegments; r++)
+        {
+            int next = (r + 1) % ringSegments;
+            AddQuad(verts, tris,
+                outerRings[0, r], outerRings[0, next], innerRings[0, next], innerRings[0, r],
+                Vector3.down);
+            AddQuad(verts, tris,
+                outerRings[arcSegments, r], innerRings[arcSegments, r], innerRings[arcSegments, next], outerRings[arcSegments, next],
+                Vector3.forward);
+        }
+
+        return FinalizeFlatMesh(verts, tris);
+    }
+
+    private static Mesh BuildTunnelLipRingMesh(
+        float outerRadius,
+        float innerRadius,
+        float depth,
+        int ringSegments)
+    {
+        var verts = new List<Vector3>();
+        var tris = new List<int>();
+
+        float hz = depth * 0.5f;
+        float bevel = Mathf.Min(depth * 0.25f, (outerRadius - innerRadius) * 0.35f);
+        float frontBevelOuter = outerRadius - bevel * 0.45f;
+
+        Vector3[] backOuter = new Vector3[ringSegments];
+        Vector3[] midOuter = new Vector3[ringSegments];
+        Vector3[] frontOuter = new Vector3[ringSegments];
+        Vector3[] backInner = new Vector3[ringSegments];
+        Vector3[] frontInner = new Vector3[ringSegments];
+
+        for (int i = 0; i < ringSegments; i++)
+        {
+            float phi = (i / (float)ringSegments) * Mathf.PI * 2f;
+            float cos = Mathf.Cos(phi);
+            float sin = Mathf.Sin(phi);
+
+            backOuter[i] = new Vector3(cos * outerRadius, sin * outerRadius, -hz);
+            midOuter[i] = new Vector3(cos * outerRadius, sin * outerRadius, hz - bevel);
+            frontOuter[i] = new Vector3(cos * frontBevelOuter, sin * frontBevelOuter, hz);
+            backInner[i] = new Vector3(cos * innerRadius, sin * innerRadius, -hz);
+            frontInner[i] = new Vector3(cos * innerRadius, sin * innerRadius, hz);
+        }
+
+        for (int i = 0; i < ringSegments; i++)
+        {
+            int next = (i + 1) % ringSegments;
+            float phiMid = ((i + 0.5f) / ringSegments) * Mathf.PI * 2f;
+            Vector3 outward = new Vector3(Mathf.Cos(phiMid), Mathf.Sin(phiMid), 0f);
+
+            AddQuad(verts, tris, backOuter[i], midOuter[i], midOuter[next], backOuter[next], outward);
+            AddQuad(verts, tris, midOuter[i], frontOuter[i], frontOuter[next], midOuter[next], (outward + Vector3.forward * 0.6f).normalized);
+            AddQuad(verts, tris, backInner[i], backInner[next], frontInner[next], frontInner[i], -outward);
+            AddQuad(verts, tris, frontOuter[i], frontInner[i], frontInner[next], frontOuter[next], Vector3.forward);
+            AddQuad(verts, tris, backOuter[i], backOuter[next], backInner[next], backInner[i], Vector3.back);
+        }
+
+        return FinalizeFlatMesh(verts, tris);
+    }
+
+    private static Mesh BuildCylinderDiscMesh(float radius, float height, int segments)
+    {
+        var verts = new List<Vector3>();
+        var tris = new List<int>();
+
+        float hh = height * 0.5f;
+        float bevelInset = Mathf.Min(radius * 0.10f, height * 0.35f);
+        float topRadius = Mathf.Max(0.01f, radius - bevelInset);
+        float bevelY = hh - bevelInset * 0.6f;
+
+        Vector3[] bot = new Vector3[segments];
+        Vector3[] mid = new Vector3[segments];
+        Vector3[] top = new Vector3[segments];
+        for (int i = 0; i < segments; i++)
+        {
+            float a = (i / (float)segments) * Mathf.PI * 2f;
+            float c = Mathf.Cos(a);
+            float s = Mathf.Sin(a);
+            bot[i] = new Vector3(c * radius, -hh, s * radius);
+            mid[i] = new Vector3(c * radius, bevelY, s * radius);
+            top[i] = new Vector3(c * topRadius, hh, s * topRadius);
+        }
+
+        Vector3 topCenter = new Vector3(0f, hh, 0f);
+        Vector3 botCenter = new Vector3(0f, -hh, 0f);
+
+        for (int i = 0; i < segments; i++)
+        {
+            int next = (i + 1) % segments;
+            float aMid = ((i + 0.5f) / segments) * Mathf.PI * 2f;
+            Vector3 outward = new Vector3(Mathf.Cos(aMid), 0f, Mathf.Sin(aMid));
+
+            AddTri(verts, tris, topCenter, top[next], top[i], Vector3.up);
+            AddTri(verts, tris, botCenter, bot[i], bot[next], Vector3.down);
+            AddQuad(verts, tris, bot[i], mid[i], mid[next], bot[next], outward);
+            AddQuad(verts, tris, mid[i], top[i], top[next], mid[next], (outward + Vector3.up * 0.7f).normalized);
+        }
+
+        return FinalizeFlatMesh(verts, tris);
+    }
+
+    private static Mesh BuildSolid3DArrowMesh(
+        float shaftWidth,
+        float shaftLength,
+        float headWidth,
+        float headLength,
+        float height)
+    {
+        var verts = new List<Vector3>();
+        var tris = new List<int>();
+
+        float totalLen = shaftLength + headLength;
+        float zBack = -totalLen * 0.5f;
+        float zNeck = zBack + shaftLength;
+        float zTip = zBack + totalLen;
+        float hsw = shaftWidth * 0.5f;
+        float hhw = headWidth * 0.5f;
+        float hh = height * 0.5f;
+
+        Vector2[] poly =
+        {
+            new Vector2(-hsw, zBack),
+            new Vector2(hsw, zBack),
+            new Vector2(hsw, zNeck),
+            new Vector2(hhw, zNeck),
+            new Vector2(0f, zTip),
+            new Vector2(-hhw, zNeck),
+            new Vector2(-hsw, zNeck)
+        };
+
+        // Top & bottom split cleanly into shaft rectangle (0,1,2,6) and head triangle (3,4,5)
+        AddQuad(verts, tris, ToVec3(poly[0], hh), ToVec3(poly[6], hh), ToVec3(poly[2], hh), ToVec3(poly[1], hh), Vector3.up);
+        AddTri(verts, tris, ToVec3(poly[3], hh), ToVec3(poly[5], hh), ToVec3(poly[4], hh), Vector3.up);
+
+        AddQuad(verts, tris, ToVec3(poly[0], -hh), ToVec3(poly[1], -hh), ToVec3(poly[2], -hh), ToVec3(poly[6], -hh), Vector3.down);
+        AddTri(verts, tris, ToVec3(poly[3], -hh), ToVec3(poly[4], -hh), ToVec3(poly[5], -hh), Vector3.down);
+
+        for (int i = 0; i < poly.Length; i++)
+        {
+            int next = (i + 1) % poly.Length;
+            Vector2 edge = poly[next] - poly[i];
+            Vector3 outward = new Vector3(edge.y, 0f, -edge.x).normalized;
+            AddQuad(verts, tris,
+                ToVec3(poly[i], -hh), ToVec3(poly[i], hh),
+                ToVec3(poly[next], hh), ToVec3(poly[next], -hh),
+                outward);
         }
 
         return FinalizeFlatMesh(verts, tris);

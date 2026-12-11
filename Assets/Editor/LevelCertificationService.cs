@@ -282,4 +282,41 @@ public static class LevelCertificationService
         message = $"Solution exhausted after {solution.Count} decisions without reaching completion.";
         return false;
     }
+
+    public static void RecertifyAllCatalogLevelsBatch()
+    {
+        LevelCatalog catalog = AssetDatabase.LoadAssetAtPath<LevelCatalog>("Assets/Scripts/LevelCatalog.asset");
+        if (catalog == null || catalog.levels == null || catalog.levels.Count == 0)
+            throw new System.InvalidOperationException("LevelCatalog.asset not found or empty.");
+
+        int passed = 0;
+        var failures = new List<string>();
+        foreach (LevelData level in catalog.levels)
+        {
+            if (level == null) continue;
+            CertificationResult res = Certify(level, 200000);
+            if (res.status != CertificationStatus.Valid)
+            {
+                string errDetail = res.validationErrors != null && res.validationErrors.Count > 0
+                    ? " | " + string.Join("; ", res.validationErrors)
+                    : string.Empty;
+                failures.Add($"Level {level.levelNumber} ({level.name}): {res.status} - {res.message}{errDetail}");
+                Debug.LogError($"[Recertify] FAIL {level.name}: {res.status} - {res.message}{errDetail}");
+                continue;
+            }
+
+            WriteCertification(level, res);
+            passed++;
+            Debug.Log($"[Recertify] PASS {level.name}: {res.solution.Count} decisions, {res.visitedStates} states, {res.elapsedMs}ms");
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        SolverBenchmarkWindow.ExportReportsOnlyBatch();
+
+        if (failures.Count > 0)
+            throw new System.Exception($"Recertification failed for {failures.Count} level(s):\n{string.Join("\n", failures)}");
+
+        Debug.Log($"[Recertify] All {passed} catalog levels certified under rules v{LevelGameplayFingerprint.CurrentRulesVersion} and benchmark exported.");
+    }
 }

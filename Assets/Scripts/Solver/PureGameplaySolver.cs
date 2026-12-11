@@ -491,12 +491,12 @@ public static class PureGameplaySolver
             int minToMineral = int.MaxValue;
             foreach (KeyValuePair<PureGridCell, MineralType> m in simulator.State.remainingMinerals)
             {
-                int toMineral = ManhattanDistance(head, m.Key);
+                int toMineral = simulator.Definition.PortalAwareDistance(head, m.Key);
                 if (toMineral < minToMineral) minToMineral = toMineral;
                 int toStation = int.MaxValue;
                 foreach (PureGridCell stationCell in unfinishedStationCells)
                 {
-                    int d = ManhattanDistance(m.Key, stationCell);
+                    int d = simulator.Definition.PortalAwareDistance(m.Key, stationCell);
                     if (d < toStation) toStation = d;
                 }
                 int trip = toMineral + (toStation == int.MaxValue ? 0 : toStation);
@@ -508,7 +508,7 @@ public static class PureGameplaySolver
         int nearestStation = int.MaxValue;
         foreach (PureGridCell stationCell in unfinishedStationCells)
         {
-            int d = ManhattanDistance(head, stationCell);
+            int d = simulator.Definition.PortalAwareDistance(head, stationCell);
             if (d < nearestStation) nearestStation = d;
         }
         return nearestStation == int.MaxValue ? 0 : nearestStation;

@@ -102,6 +102,10 @@ public sealed class PureGameplayDefinition
     private readonly Dictionary<PureGridCell, PureGridDirection> bridgeAxes;
     private readonly Dictionary<PureGridCell, PureGateDefinition> gates;
     private readonly Dictionary<PureGridCell, PureStationDefinition> stations;
+    private readonly Dictionary<PureGridCell, PureTunnelLink> tunnelLinks;
+    private readonly List<PureGridCell> portalEndpoints;
+    private readonly int[,] portalDist;
+    private readonly List<PureGridCell> reversibleGateCells;
 
     public int Width { get; }
     public int Length { get; }
@@ -110,6 +114,10 @@ public sealed class PureGameplayDefinition
     public IReadOnlyList<IReadOnlyList<PureMineralDefinition>> Waves { get; }
     public IReadOnlyDictionary<PureGridCell, PureGateDefinition> Gates => gates;
     public IReadOnlyDictionary<PureGridCell, PureStationDefinition> Stations => stations;
+    public IReadOnlyDictionary<PureGridCell, PureTunnelLink> TunnelLinks => tunnelLinks;
+    public IReadOnlyList<PureGridCell> ReversibleGateCells => reversibleGateCells;
+    public bool HasReversibleGates => reversibleGateCells.Count > 0;
+    public bool HasTunnels => tunnelLinks.Count > 0;
 
     private PureGameplayDefinition(
         LevelData data,
@@ -118,6 +126,10 @@ public sealed class PureGameplayDefinition
         Dictionary<PureGridCell, PureGridDirection> bridgeAxes,
         Dictionary<PureGridCell, PureGateDefinition> gates,
         Dictionary<PureGridCell, PureStationDefinition> stations,
+        Dictionary<PureGridCell, PureTunnelLink> tunnelLinks,
+        List<PureGridCell> portalEndpoints,
+        int[,] portalDist,
+        List<PureGridCell> reversibleGateCells,
         List<IReadOnlyList<PureMineralDefinition>> waves)
     {
         Width = data.gridWidth;
@@ -128,6 +140,10 @@ public sealed class PureGameplayDefinition
         this.bridgeAxes = bridgeAxes;
         this.gates = gates;
         this.stations = stations;
+        this.tunnelLinks = tunnelLinks;
+        this.portalEndpoints = portalEndpoints;
+        this.portalDist = portalDist;
+        this.reversibleGateCells = reversibleGateCells;
         Waves = waves;
     }
 
@@ -181,9 +197,80 @@ public sealed class PureGameplayDefinition
 
         if (data.fixedWaves == null || data.fixedWaves.Length == 0)
             errors.Add("SIMULATOR_REQUIRES_FIXED_WAVES: Random mineral placement cannot be simulated deterministically.");
-        if (data.teleports != null && data.teleports.Length > 0)
-            errors.Add("SIMULATOR_UNSUPPORTED_TELEPORTS: Runtime teleport gameplay is not implemented yet.");
-        
+
+        Dictionary<PureGridCell, PureTunnelLink> tunnelLinks = new Dictionary<PureGridCell, PureTunnelLink>();
+        List<PureGridCell> portalEndpoints = new List<PureGridCell>();
+        Dictionary<PureGridCell, int> endpointIndex = new Dictionary<PureGridCell, int>();
+        List<(int fromIdx, int toIdx)> portalEdges = new List<(int, int)>();
+
+        foreach (TeleportConfig tp in data.teleports ?? Array.Empty<TeleportConfig>())
+        {
+            if (tp == null)
+            {
+                errors.Add("SIMULATOR_TELEPORT_NULL: Teleport config cannot be null.");
+                continue;
+            }
+
+            PureGridCell entryCell = new PureGridCell(tp.entryX, tp.entryZ);
+            PureGridCell exitCell = new PureGridCell(tp.exitX, tp.exitZ);
+            if (GetCell(normalizedRows, data.gridWidth, data.gridLength, entryCell) != '0')
+                errors.Add($"SIMULATOR_TELEPORT_INVALID: Entry {entryCell} must be '0' track.");
+            if (GetCell(normalizedRows, data.gridWidth, data.gridLength, exitCell) != '0')
+                errors.Add($"SIMULATOR_TELEPORT_INVALID: Exit {exitCell} must be '0' track.");
+            if (entryCell.Equals(exitCell))
+                errors.Add($"SIMULATOR_TELEPORT_SAME_CELL: Entry and exit cannot be {entryCell}.");
+            if (tunnelLinks.ContainsKey(entryCell) || tunnelLinks.ContainsKey(exitCell))
+                errors.Add($"SIMULATOR_TELEPORT_DUPLICATE: Duplicate portal endpoint at {entryCell} or {exitCell}.");
+
+            PureGridDirection? exitOpening = ResolveTunnelOpeningDirection(normalizedRows, data.gridWidth, data.gridLength, exitCell, tp.exitExitRotationY);
+            PureGridDirection? entryOpening = ResolveTunnelOpeningDirection(normalizedRows, data.gridWidth, data.gridLength, entryCell, tp.entryExitRotationY);
+
+            tunnelLinks[entryCell] = new PureTunnelLink(exitCell, exitOpening, tp.pairColorIndex, entryOpening);
+            if (tp.bidirectional)
+                tunnelLinks[exitCell] = new PureTunnelLink(entryCell, entryOpening, tp.pairColorIndex, exitOpening);
+
+            if (!endpointIndex.TryGetValue(entryCell, out int u))
+            {
+                u = portalEndpoints.Count;
+                endpointIndex[entryCell] = u;
+                portalEndpoints.Add(entryCell);
+            }
+            if (!endpointIndex.TryGetValue(exitCell, out int v))
+            {
+                v = portalEndpoints.Count;
+                endpointIndex[exitCell] = v;
+                portalEndpoints.Add(exitCell);
+            }
+            portalEdges.Add((u, v));
+            if (tp.bidirectional)
+                portalEdges.Add((v, u));
+        }
+
+        int m = portalEndpoints.Count;
+        int[,] portalDist = new int[m, m];
+        for (int i = 0; i < m; i++)
+        {
+            for (int j = 0; j < m; j++)
+            {
+                portalDist[i, j] = Math.Abs(portalEndpoints[i].x - portalEndpoints[j].x) +
+                                   Math.Abs(portalEndpoints[i].z - portalEndpoints[j].z);
+            }
+        }
+        foreach (var edge in portalEdges)
+            portalDist[edge.fromIdx, edge.toIdx] = 0; // Zero cost across portal so A* stays strictly admissible
+
+        for (int k = 0; k < m; k++)
+        {
+            for (int i = 0; i < m; i++)
+            {
+                for (int j = 0; j < m; j++)
+                {
+                    int via = portalDist[i, k] + portalDist[k, j];
+                    if (via < portalDist[i, j])
+                        portalDist[i, j] = via;
+                }
+            }
+        }
 
         Dictionary<PureGridCell, PureGridDirection> bridgeAxes = new Dictionary<PureGridCell, PureGridDirection>();
         foreach (BridgeConfig bridge in data.bridges ?? Array.Empty<BridgeConfig>())
@@ -196,14 +283,24 @@ public sealed class PureGameplayDefinition
         }
 
         Dictionary<PureGridCell, PureGateDefinition> gates = new Dictionary<PureGridCell, PureGateDefinition>();
+        List<PureGridCell> reversibleGateCells = new List<PureGridCell>();
         foreach (GateConfig gate in data.gates ?? Array.Empty<GateConfig>())
         {
             if (gate == null) continue;
             PureGridCell cell = new PureGridCell(gate.x, gate.z);
             if (GetCell(normalizedRows, data.gridWidth, data.gridLength, cell) != '5')
                 errors.Add($"SIMULATOR_GATE_CELL_INVALID: Gate at {cell} must point to cell '5'.");
-            gates[cell] = new PureGateDefinition(cell, PureGridDirectionExtensions.FromRotation(gate.rotationY));
+            int flipsAfter = gate.isReversible ? Math.Max(1, gate.flipsAfterPasses) : 0;
+            gates[cell] = new PureGateDefinition(
+                cell,
+                PureGridDirectionExtensions.FromRotation(gate.rotationY),
+                gate.isReversible,
+                gate.groupId,
+                flipsAfter);
+            if (gate.isReversible)
+                reversibleGateCells.Add(cell);
         }
+        reversibleGateCells.Sort();
 
         Dictionary<PureGridCell, PureStationDefinition> stations = new Dictionary<PureGridCell, PureStationDefinition>();
         foreach (BoatQueueConfig queue in data.boatQueues ?? Array.Empty<BoatQueueConfig>())
@@ -252,6 +349,10 @@ public sealed class PureGameplayDefinition
             bridgeAxes,
             gates,
             stations,
+            tunnelLinks,
+            portalEndpoints,
+            portalDist,
+            reversibleGateCells,
             waves);
         return true;
     }
@@ -277,6 +378,59 @@ public sealed class PureGameplayDefinition
     {
         return bridgeAxes.TryGetValue(cell, out PureGridDirection axis) &&
                (axis == direction || axis == direction.Opposite());
+    }
+
+    private static PureGridDirection? ResolveTunnelOpeningDirection(
+        string[] rows,
+        int width,
+        int length,
+        PureGridCell cell,
+        int configuredRotationY)
+    {
+        if (configuredRotationY >= 0)
+            return PureGridDirectionExtensions.FromRotation(configuredRotationY);
+
+        PureGridDirection? singleNeighborDir = null;
+        int neighborCount = 0;
+        foreach (PureGridDirection dir in Enum.GetValues(typeof(PureGridDirection)))
+        {
+            PureGridCell neighbor = cell + dir;
+            if (IsTrack(rows, width, length, neighbor))
+            {
+                neighborCount++;
+                singleNeighborDir = dir;
+            }
+        }
+        return neighborCount == 1 ? singleNeighborDir : (PureGridDirection?)null;
+    }
+
+    public bool TryGetTunnelLink(PureGridCell cell, out PureTunnelLink link)
+    {
+        return tunnelLinks.TryGetValue(cell, out link);
+    }
+
+    public int PortalAwareDistance(PureGridCell a, PureGridCell b)
+    {
+        int best = Math.Abs(a.x - b.x) + Math.Abs(a.z - b.z);
+        int count = portalEndpoints.Count;
+        if (count == 0) return best;
+
+        for (int i = 0; i < count; i++)
+        {
+            PureGridCell pi = portalEndpoints[i];
+            int distA = Math.Abs(a.x - pi.x) + Math.Abs(a.z - pi.z);
+            if (distA >= best) continue;
+
+            for (int j = 0; j < count; j++)
+            {
+                PureGridCell pj = portalEndpoints[j];
+                int distB = Math.Abs(pj.x - b.x) + Math.Abs(pj.z - b.z);
+                int total = distA + portalDist[i, j] + distB;
+                if (total < best)
+                    best = total;
+            }
+        }
+        return best;
     }
 
     private static bool IsTrack(string[] rows, int width, int length, PureGridCell cell)
@@ -344,15 +498,70 @@ public sealed class PureStationDefinition
     }
 }
 
+public readonly struct PureTunnelLink
+{
+    public readonly PureGridCell destinationCell;
+    public readonly PureGridDirection? forcedExitDirection;
+    public readonly int pairColorIndex;
+    public readonly PureGridDirection? entryOpeningDirection;
+
+    public PureTunnelLink(
+        PureGridCell destinationCell,
+        PureGridDirection? forcedExitDirection,
+        int pairColorIndex,
+        PureGridDirection? entryOpeningDirection = null)
+    {
+        this.destinationCell = destinationCell;
+        this.forcedExitDirection = forcedExitDirection;
+        this.pairColorIndex = pairColorIndex;
+        this.entryOpeningDirection = entryOpeningDirection;
+    }
+}
+
 public sealed class PureGateDefinition
 {
     public readonly PureGridCell cell;
     public readonly PureGridDirection initialDirection;
+    public readonly bool isReversible;
+    public readonly int groupId;
+    public readonly int flipsAfterPasses;
 
-    public PureGateDefinition(PureGridCell cell, PureGridDirection initialDirection)
+    public PureGateDefinition(
+        PureGridCell cell,
+        PureGridDirection initialDirection,
+        bool isReversible = false,
+        int groupId = 0,
+        int flipsAfterPasses = 2)
     {
         this.cell = cell;
         this.initialDirection = initialDirection;
+        this.isReversible = isReversible;
+        this.groupId = groupId;
+        this.flipsAfterPasses = flipsAfterPasses;
+    }
+}
+
+public sealed class PureGateRuntimeState
+{
+    public PureGridDirection currentDirection;
+    public int passCount;
+    public bool isFlipped;
+
+    public PureGateRuntimeState(PureGateDefinition definition)
+    {
+        currentDirection = definition.initialDirection;
+        passCount = 0;
+        isFlipped = false;
+    }
+
+    public PureGateRuntimeState Clone()
+    {
+        return new PureGateRuntimeState(new PureGateDefinition(default, currentDirection))
+        {
+            currentDirection = currentDirection,
+            passCount = passCount,
+            isFlipped = isFlipped
+        };
     }
 }
 
@@ -360,6 +569,7 @@ public sealed class PureGameplayState
 {
     public PureGridCell headCell;
     public PureGridDirection direction;
+    public bool hasDirection = true;
     public bool headIsOverpass;
     public int currentWaveIndex;
     public bool isComplete;
@@ -372,6 +582,8 @@ public sealed class PureGameplayState
     
     public readonly Dictionary<PureGridCell, PureStationRuntimeState> stations =
         new Dictionary<PureGridCell, PureStationRuntimeState>();
+    public readonly Dictionary<PureGridCell, PureGateRuntimeState> gates =
+        new Dictionary<PureGridCell, PureGateRuntimeState>();
 
     internal PureGameplayState Clone()
     {
@@ -379,6 +591,7 @@ public sealed class PureGameplayState
         {
             headCell = headCell,
             direction = direction,
+            hasDirection = hasDirection,
             headIsOverpass = headIsOverpass,
             currentWaveIndex = currentWaveIndex,
             isComplete = isComplete,
@@ -392,6 +605,8 @@ public sealed class PureGameplayState
         
         foreach (KeyValuePair<PureGridCell, PureStationRuntimeState> station in stations)
             clone.stations[station.Key] = station.Value.Clone();
+        foreach (KeyValuePair<PureGridCell, PureGateRuntimeState> gate in gates)
+            clone.gates[gate.Key] = gate.Value.Clone();
         return clone;
     }
 }
@@ -485,7 +700,7 @@ public sealed class PureGameplaySimulator
 
     public List<PureGridDirection> GetAvailableDirections()
     {
-        return GetAvailableDirectionsAt(state.headCell, state.direction);
+        return GetAvailableDirectionsAt(state.headCell, state.direction, state.hasDirection);
     }
 
     public PureMoveResult TryAdvance(PureGridDirection requestedDirection)
@@ -539,10 +754,12 @@ public sealed class PureGameplaySimulator
 
             state.headCell = nextCell;
             state.direction = direction;
+            state.hasDirection = true;
             state.headIsOverpass = definition.IsOverpassDirection(nextCell, direction);
             result.traversedCells.Add(nextCell);
             result.endCell = nextCell;
 
+            NotifyGateEntered(nextCell);
             
             CollectMineral(nextCell, vacatedTail, result);
 
@@ -562,7 +779,10 @@ public sealed class PureGameplaySimulator
                 return result;
             }
 
-            if (stationInteraction)
+            List<PureGridDirection> stationNextDirections = stationInteraction
+                ? GetAvailableDirectionsAt(state.headCell, state.direction, state.hasDirection)
+                : null;
+            if (stationInteraction && stationNextDirections.Count != 1)
             {
                 state.moves++;
                 result.accepted = true;
@@ -571,24 +791,72 @@ public sealed class PureGameplaySimulator
                 return result;
             }
 
-            List<PureGridDirection> nextDirections = GetAvailableDirectionsAt(state.headCell, state.direction);
-            if (nextDirections.Count == 0)
+            List<PureGridDirection> nextDirections;
+            if (definition.TryGetTunnelLink(nextCell, out PureTunnelLink tunnelLink))
             {
-                state.isGameOver = true;
-                state.moves++;
-                result.accepted = true;
-                result.stopReason = PureSimulationStopReason.DeadEnd;
-                result.message = $"No legal continuation from {state.headCell}.";
-                return result;
-            }
+                PureGridCell dest = tunnelLink.destinationCell;
+                if (BodyOccupies(dest, false))
+                {
+                    state.isGameOver = true;
+                    state.moves++;
+                    result.accepted = true;
+                    result.stopReason = PureSimulationStopReason.GameOver;
+                    result.message = $"Train collided with its body at tunnel exit {dest}.";
+                    return result;
+                }
 
-            if (nextDirections.Count > 1)
+                state.headCell = dest;
+                state.headIsOverpass = false;
+                for (int i = 0; i < state.bodySegments.Count; i++)
+                    state.bodySegments[i] = new PureBodySegmentState(dest, false);
+
+                result.traversedCells.Add(dest);
+                result.endCell = dest;
+
+                CollectMineral(dest, new PureBodySegmentState(dest, false), result);
+
+                nextDirections = ResolveTunnelExitDirections(dest, direction, tunnelLink.forcedExitDirection);
+                if (nextDirections.Count == 0)
+                {
+                    state.isGameOver = true;
+                    state.moves++;
+                    result.accepted = true;
+                    result.stopReason = PureSimulationStopReason.DeadEnd;
+                    result.message = $"No legal continuation from tunnel exit {dest}.";
+                    return result;
+                }
+
+                if (nextDirections.Count > 1)
+                {
+                    state.hasDirection = false;
+                    state.moves++;
+                    result.accepted = true;
+                    result.stopReason = PureSimulationStopReason.Junction;
+                    result.message = $"Decision point at tunnel exit {dest}.";
+                    return result;
+                }
+            }
+            else
             {
-                state.moves++;
-                result.accepted = true;
-                result.stopReason = PureSimulationStopReason.Junction;
-                result.message = $"Decision point at {state.headCell}.";
-                return result;
+                nextDirections = GetAvailableDirectionsAt(state.headCell, state.direction, state.hasDirection);
+                if (nextDirections.Count == 0)
+                {
+                    state.isGameOver = true;
+                    state.moves++;
+                    result.accepted = true;
+                    result.stopReason = PureSimulationStopReason.DeadEnd;
+                    result.message = $"No legal continuation from {state.headCell}.";
+                    return result;
+                }
+
+                if (nextDirections.Count > 1)
+                {
+                    state.moves++;
+                    result.accepted = true;
+                    result.stopReason = PureSimulationStopReason.Junction;
+                    result.message = $"Decision point at {state.headCell}.";
+                    return result;
+                }
             }
 
             string automaticStateKey = GetStateKey();
@@ -610,7 +878,7 @@ public sealed class PureGameplaySimulator
     {
         StringBuilder key = new StringBuilder();
         key.Append(state.headCell.x).Append(',').Append(state.headCell.z).Append('|');
-        key.Append((int)state.direction).Append('|').Append(state.currentWaveIndex).Append('|');
+        key.Append(state.hasDirection ? (int)state.direction : -1).Append('|').Append(state.currentWaveIndex).Append('|');
         key.Append(state.isComplete ? '1' : '0').Append(state.isGameOver ? '1' : '0').Append('|');
         foreach (MineralType type in state.cargo) key.Append((int)type).Append(',');
         key.Append('|');
@@ -631,32 +899,103 @@ public sealed class PureGameplaySimulator
             key.Append(cell.x).Append(',').Append(cell.z).Append(':')
                 .Append(station.currentBoatIndex).Append(',').Append(station.currentBoatLoad).Append(';');
         }
+        if (definition.HasReversibleGates)
+        {
+            key.Append("|G:");
+            foreach (PureGridCell cell in definition.ReversibleGateCells)
+            {
+                if (state.gates.TryGetValue(cell, out PureGateRuntimeState gs))
+                    key.Append(gs.isFlipped ? '1' : '0').Append(gs.passCount).Append(';');
+            }
+        }
         return key.ToString();
     }
 
     private List<PureGridDirection> GetAvailableDirectionsAt(
         PureGridCell cell,
-        PureGridDirection currentDirection)
+        PureGridDirection currentDirection,
+        bool stripReverse = true)
     {
         List<PureGridDirection> valid = new List<PureGridDirection>(4);
         PureGridDirection reverse = currentDirection.Opposite();
         foreach (PureGridDirection direction in Enum.GetValues(typeof(PureGridDirection)))
         {
-            if (direction == reverse) continue;
+            if (stripReverse && direction == reverse) continue;
             PureGridCell target = cell + direction;
             if (!definition.IsTrack(target) || !CanEnter(target, direction)) continue;
             valid.Add(direction);
         }
 
-        if (definition.IsBridge(cell) && valid.Contains(currentDirection))
+        if (stripReverse && definition.IsBridge(cell) && valid.Contains(currentDirection))
             return new List<PureGridDirection> { currentDirection };
         return valid;
     }
 
-        private bool CanEnter(PureGridCell target, PureGridDirection direction)
+    private List<PureGridDirection> ResolveTunnelExitDirections(
+        PureGridCell dest,
+        PureGridDirection incomingDir,
+        PureGridDirection? forcedExit)
     {
+        List<PureGridDirection> exits = GetAvailableDirectionsAt(dest, incomingDir, stripReverse: false);
+        if (forcedExit.HasValue && exits.Contains(forcedExit.Value))
+            return new List<PureGridDirection> { forcedExit.Value };
+        if (exits.Contains(incomingDir))
+            return new List<PureGridDirection> { incomingDir };
+        return exits;
+    }
+
+    private bool CanEnter(PureGridCell target, PureGridDirection direction)
+    {
+        if (definition.TryGetTunnelLink(target, out PureTunnelLink tunnelLink) &&
+            tunnelLink.entryOpeningDirection.HasValue &&
+            direction != tunnelLink.entryOpeningDirection.Value.Opposite())
+        {
+            return false;
+        }
+
         if (!definition.Gates.TryGetValue(target, out PureGateDefinition gate)) return true;
+        if (state.gates.TryGetValue(target, out PureGateRuntimeState gateState))
+            return direction == gateState.currentDirection;
         return direction == gate.initialDirection;
+    }
+
+    private void NotifyGateEntered(PureGridCell cell)
+    {
+        if (!definition.Gates.TryGetValue(cell, out PureGateDefinition gate) || !gate.isReversible)
+            return;
+        if (!state.gates.TryGetValue(cell, out PureGateRuntimeState gateState))
+            return;
+
+        int quota = Math.Max(1, gate.flipsAfterPasses);
+        gateState.passCount = Math.Min(gateState.passCount + 1, quota);
+
+        // Kiểu B: only flip when ALL reversible gates in this groupId have reached quota
+        bool allReached = true;
+        foreach (PureGridCell gCell in definition.ReversibleGateCells)
+        {
+            PureGateDefinition otherDef = definition.Gates[gCell];
+            if (otherDef.groupId != gate.groupId) continue;
+            int otherQuota = Math.Max(1, otherDef.flipsAfterPasses);
+            if (!state.gates.TryGetValue(gCell, out PureGateRuntimeState otherState) || otherState.passCount < otherQuota)
+            {
+                allReached = false;
+                break;
+            }
+        }
+
+        if (!allReached) return;
+
+        foreach (PureGridCell gCell in definition.ReversibleGateCells)
+        {
+            PureGateDefinition otherDef = definition.Gates[gCell];
+            if (otherDef.groupId != gate.groupId) continue;
+            if (state.gates.TryGetValue(gCell, out PureGateRuntimeState otherState))
+            {
+                otherState.isFlipped = !otherState.isFlipped;
+                otherState.currentDirection = otherState.currentDirection.Opposite();
+                otherState.passCount = 0;
+            }
+        }
     }
 
         private void CollectMineral(
@@ -743,6 +1082,7 @@ public sealed class PureGameplaySimulator
         {
             headCell = definition.StartCell,
             direction = definition.StartDirection,
+            hasDirection = true,
             headIsOverpass = definition.IsOverpassDirection(
                 definition.StartCell,
                 definition.StartDirection)
@@ -750,6 +1090,8 @@ public sealed class PureGameplaySimulator
         
         foreach (PureGridCell cell in definition.Stations.Keys)
             initial.stations[cell] = new PureStationRuntimeState(definition.Stations[cell]);
+        foreach (KeyValuePair<PureGridCell, PureGateDefinition> gate in definition.Gates)
+            initial.gates[gate.Key] = new PureGateRuntimeState(gate.Value);
 
         initial.currentWaveIndex = 0;
         if (definition.Waves.Count > 0)
